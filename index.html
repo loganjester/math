@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Tools</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--mute:#5f5f5f;--rule:#d4d4d4;--link:#1d5fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#eee;--mute:#a5a5a5;--rule:#3a3a3a;--link:#6ea2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px max(4vw,16px)}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+li{border-bottom:1px solid var(--rule);padding:14px 0}
+a{color:var(--link);font-weight:700;font-size:18px;text-decoration:none}
+a:hover{text-decoration:underline}
+li p{margin:2px 0 0;color:var(--mute)}
+footer{margin-top:24px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Math Tools</h1>
+<p class="sub">Interactive tools for calculus classes. Each one runs in the browser and can be embedded in Canvas.</p>
+<ul>
+  <li><a href="vector-explorer/">Vector-valued function explorer</a>
+    <p>Type a 2D parametrization and see the position, velocity and acceleration vectors drawn to true scale as t moves.</p></li>
+  <li><a href="volumes-by-slicing/">Volumes by slicing</a>
+    <p>Cut a solid into thin pieces, add up the pieces, and watch the sum close in on the integral. Known cross sections and solids of revolution.</p></li>
+</ul>
+<footer>Logan Jester</footer>
+</main>
+</body>
+</html>
