@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Area</title>
+<style>
+:root{
+  --paper:#F5F7F8; --panel:#FFFFFF; --ink:#1D2940; --muted:#5B6578; --line:#D3DAE3;
+  --grid:#E4E9EF; --region:#2A9D8F; --slice:#E09F3E; --hot:#C0365A; --focus:#2F6FDB;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#131923; --panel:#1A222E; --ink:#E5EAF1; --muted:#9AA6B8; --line:#2E3A4B;
+    --grid:#222C3A; --region:#3DB9A9; --slice:#F0B357; --hot:#F2708F; --focus:#7AA7FF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131923; --panel:#1A222E; --ink:#E5EAF1; --muted:#9AA6B8; --line:#2E3A4B;
+  --grid:#222C3A; --region:#3DB9A9; --slice:#F0B357; --hot:#F2708F; --focus:#7AA7FF;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+.app{max-width:1180px;margin:0 auto;padding:18px}
+h1,h2,.formula{font-family:Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
+h1{font-size:30px;line-height:1.1;margin:0;font-weight:600;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--muted);max-width:62ch}
+h2{font-size:17px;margin:0 0 8px;font-weight:600}
+.main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.main{grid-template-columns:1fr}}
+.controls{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+label .val{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=text],select{
+  width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:6px 8px;
+}
+input[type=text]{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--region)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.err{font-size:13px;color:var(--hot);margin:6px 0 0}
+.err:empty{display:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:7px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg.full{display:flex}
+.seg.full button{flex:1;padding:6px 8px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.views{display:flex;flex-direction:column;gap:12px;min-width:0}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+figcaption{font-size:12.5px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--line)}
+.readout{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 22px}
+@media (max-width:640px){.readout{grid-template-columns:1fr}}
+.formula{font-size:21px;line-height:1.6;overflow-x:auto;padding-bottom:2px}
+.formula .note{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:6px;max-width:62ch}
+.intg{display:inline-flex;align-items:center;vertical-align:middle;margin-right:2px}
+.isym{font-size:1.75em;line-height:1;font-style:italic;margin-right:1px}
+.ilim{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.6em;line-height:1.25;height:2.4em}
+.ilim span:first-child{margin-top:-.55em;margin-left:.15em}
+.ilim span:last-child{margin-left:-.25em;margin-bottom:-.45em}
+.half{display:inline-flex;flex-direction:column;align-items:center;font-size:.72em;line-height:1;vertical-align:middle;margin-right:2px}
+.half span:first-child{border-bottom:1px solid currentColor;padding:0 2px 1px}
+.half span:last-child{padding-top:1px}
+.nums{display:grid;gap:8px;align-content:start}
+.num{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.num span:first-child{color:var(--muted);font-size:13.5px}
+.num b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.num small{display:block;font-size:13px;color:var(--muted);font-weight:400;text-align:right}
+.probe{grid-column:1/-1;font-size:14px;margin:0;padding:8px 10px;border-left:3px solid var(--hot);background:color-mix(in srgb,var(--hot) 7%,transparent)}
+.warn{grid-column:1/-1;font-size:13.5px;margin:0;color:var(--hot)}
+.warn:empty{display:none}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:baseline;margin-right:4px}
+.special{margin-top:4px}
+.special .lbl{font-size:12.5px;color:var(--muted);margin:8px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:13px;overflow:hidden;background:var(--paper)}
+.chip > span{padding:3px 8px;font-variant-numeric:tabular-nums}
+.chip button{font:inherit;font-size:11.5px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--muted);padding:3px 7px;cursor:pointer}
+.chip button:hover{color:var(--ink);background:var(--panel)}
+.none{font-size:12.5px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Area in polar coordinates</h1>
+      <p>As θ sweeps from one angle to another, the radius traces out a region. Each thin slice is a sector with area ½r²&thinsp;dθ, and adding them up gives the integral.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Kind of region">
+      <button type="button" data-key="mode" data-val="one">Inside one curve</button>
+      <button type="button" data-key="mode" data-val="two">Between two curves</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="controls">
+      <div class="card">
+        <h2>Curves</h2>
+        <label for="preset">Start from an example</label>
+        <select id="preset"></select>
+        <label for="fIn" id="fLbl">r = f(θ) =</label>
+        <input id="fIn" type="text" spellcheck="false" autocomplete="off">
+        <div id="gWrap">
+          <label for="gIn">Inner curve r = g(θ) =</label>
+          <input id="gIn" type="text" spellcheck="false" autocomplete="off">
+          <div class="btnrow"><button type="button" class="btn" id="swapBtn">Swap outer and inner</button></div>
+        </div>
+        <div class="row2">
+          <div><label for="aIn">From θ =</label><input id="aIn" type="text" spellcheck="false" autocomplete="off"></div>
+          <div><label for="bIn">To θ =</label><input id="bIn" type="text" spellcheck="false" autocomplete="off"></div>
+        </div>
+        <p class="hint">Type θ as theta or t. Use + − * / ^, sqrt, sin, cos, tan, abs, pi. Examples: 1+cos(t), 2sin(3t), pi/6.</p>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+
+      <div class="card">
+        <h2>Sweep</h2>
+        <label for="thIn">θ <span class="val" id="thOut"></span></label>
+        <input id="thIn" type="range" min="0" max="1000" value="1000">
+        <div class="btnrow">
+          <button type="button" class="btn" id="playBtn">Play the sweep</button>
+          <button type="button" class="btn" id="startBtn">Back to start</button>
+        </div>
+        <p class="hint">You can also drag on the graph to move θ.</p>
+        <label>Show the region as</label>
+        <div class="seg full" role="group" aria-label="Display">
+          <button type="button" data-key="view" data-val="smooth">Swept region</button>
+          <button type="button" data-key="view" data-val="sectors">Sectors</button>
+        </div>
+        <div id="nWrap">
+          <label for="nIn">Number of sectors <span class="val" id="nOut"></span></label>
+          <input id="nIn" type="range" min="1" max="60" value="8">
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Useful angles</h2>
+        <p class="hint" style="margin-top:0">For 0 ≤ θ &lt; 2π. Click start or end to use one as a limit.</p>
+        <div class="special" id="special"></div>
+      </div>
+    </aside>
+
+    <div class="views">
+      <figure>
+        <canvas id="cv" tabindex="0" aria-label="Polar graph of the region being swept out. Drag or use the arrow keys to move θ."></canvas>
+        <figcaption id="cap"></figcaption>
+      </figure>
+      <section class="readout" aria-live="polite">
+        <div class="formula" id="formula"></div>
+        <div class="nums">
+          <div class="num"><span id="sofarLbl">Area swept so far</span><b id="aSoFar"></b></div>
+          <div class="num"><span id="totLbl">Total from the integral</span><b id="aTotal"></b></div>
+          <div class="num" id="sumRow"><span id="sumLbl">Sum of the sectors</span><b id="aSum"></b></div>
+          <div class="num" id="errRow"><span>Sectors off by</span><b id="aErr"></b></div>
+        </div>
+        <p class="probe" id="probe"></p>
+        <p class="warn" id="warn"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const PI=Math.PI,TAU=2*Math.PI;
+
+/* ---------------- expression parser (θ is theta or t) ---------------- */
+const NAMES=['asin','acos','atan','sqrt','sin','cos','tan','sec','csc','cot','exp','abs','ln','log','theta','pi','e','t'];
+const FN={sin:Math.sin,cos:Math.cos,tan:Math.tan,sec:t=>1/Math.cos(t),csc:t=>1/Math.sin(t),cot:t=>1/Math.tan(t),
+  asin:Math.asin,acos:Math.acos,atan:Math.atan,sqrt:Math.sqrt,exp:Math.exp,abs:Math.abs,ln:Math.log,log:Math.log10};
+function clean(src){return String(src).replace(/π/g,'pi').replace(/θ/g,'theta').replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/\*\*/g,'^').replace(/\s+/g,'').toLowerCase();}
+function tokenize(src){
+  const s=clean(src);
+  if(!s) throw new Error('Enter an expression.');
+  const out=[];let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j),v=Number(t);
+      if(!isFinite(v))throw new Error('Check the number “'+t+'”.');out.push({t:'num',v});i=j;}
+    else if(/[a-z]/.test(c)){let j=i;while(j<s.length&&/[a-z]/.test(s[j]))j++;let w=s.slice(i,j);
+      while(w.length){const nm=NAMES.find(n=>w.startsWith(n));
+        if(!nm)throw new Error('“'+s.slice(i,j)+'” isn’t a name this app knows. Use t or theta for θ, pi, or a function such as sin, cos, sqrt.');
+        out.push({t:'id',v:nm==='theta'?'t':nm});w=w.slice(nm.length);}
+      i=j;}
+    else if('+-*/^()'.includes(c)){out.push({t:c});i++;}
+    else throw new Error('The character “'+c+'” can’t be used here.');
+  }
+  return out;
+}
+function compile(src){
+  const tk=tokenize(src);let p=0;
+  const peek=()=>tk[p];
+  const want=t=>{const k=tk[p++];if(!k||k.t!==t)throw new Error('A closing parenthesis is missing.');};
+  function expr(){let a=term();while(peek()&&(peek().t==='+'||peek().t==='-')){const op=tk[p++].t,b=term(),A=a;a=op==='+'?x=>A(x)+b(x):x=>A(x)-b(x);}return a;}
+  function term(){let a=unary();for(;;){const k=peek();if(!k)break;const A=a;let b;
+      if(k.t==='*'||k.t==='/'){p++;b=unary();a=k.t==='*'?x=>A(x)*b(x):x=>A(x)/b(x);}
+      else if(k.t==='num'||k.t==='id'||k.t==='('){b=power();a=x=>A(x)*b(x);}
+      else break;}
+    return a;}
+  function unary(){const k=peek();if(k&&k.t==='-'){p++;const a=unary();return x=>-a(x);}if(k&&k.t==='+'){p++;return unary();}return power();}
+  function power(){const base=primary();if(peek()&&peek().t==='^'){p++;const ex=unary();return x=>Math.pow(base(x),ex(x));}return base;}
+  function primary(){const k=tk[p++];if(!k)throw new Error('The expression ends too early.');
+    if(k.t==='num'){const v=k.v;return ()=>v;}
+    if(k.t==='('){const a=expr();want(')');return a;}
+    if(k.t==='id'){
+      if(k.v==='t')return x=>x;
+      if(k.v==='pi')return ()=>PI;
+      if(k.v==='e')return ()=>Math.E;
+      const f=FN[k.v];let ex=null,arg;
+      if(peek()&&peek().t==='^'){p++;ex=unary();}
+      if(peek()&&peek().t==='('){p++;arg=expr();want(')');}
+      else{if(!peek())throw new Error(k.v+' needs an input, like '+k.v+'(t).');arg=power();}
+      return ex?x=>Math.pow(f(arg(x)),ex(x)):x=>f(arg(x));
+    }
+    throw new Error('Something is missing before “'+k.t+'”.');}
+  const fn=expr();
+  if(p<tk.length){const k=tk[p];throw new Error('Something is off near “'+(k.v!==undefined?k.v:k.t)+'”.');}
+  return fn;
+}
+function constant(src,label){
+  const f=compile(src);const v=f(0.37);
+  if(!isFinite(v))throw new Error(label+' must be a number.');
+  if(Math.abs(f(1.91)-v)>1e-12)throw new Error(label+' must be a number, not an expression in θ.');
+  return v;
+}
+function needsParen(src){return /[+\-]/.test(clean(src).slice(1));}
+function pretty(src){
+  let s=clean(src);
+  s=s.replace(/\^\(([^()]*)\)/g,'^{$1}');
+  s=s.replace(/sqrt/g,'√').replace(/pi/g,'π').replace(/\*/g,'·').replace(/-/g,'−');
+  s=s.replace(/(?<![a-z])(theta|t)(?![a-z])/g,'θ');
+  s=s.replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\^(−?[0-9.]+|[a-zπθ]+)/g,'<sup>$1</sup>');
+  s=s.replace(/θ/g,'<i>θ</i>');
+  return s;
+}
+
+/* ---------------- number formatting ---------------- */
+function fmt(v,d){if(!isFinite(v))return '—';if(Math.abs(v)<1e-10)return '0';
+  const s=Math.abs(v)>=1000?v.toFixed(1):String(parseFloat(v.toPrecision(d||5)));return s.replace('-','−');}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}
+// nice multiple of π, as display text and as input text
+function piFrac(v,tol){
+  if(Math.abs(v)<(tol||1e-9))return {txt:'0',src:'0'};
+  for(const d of [1,2,3,4,6,8,12]){const n=Math.round(v/PI*d);
+    if(n!==0&&Math.abs(v-n*PI/d)<(tol||1e-9)){const g=gcd(n,d),nn=n/g,dd=g?d/g:d;
+      const num=(nn===1?'':nn===-1?'−':String(nn).replace('-','−'))+'π';
+      const src=(nn===1?'':nn===-1?'-':String(nn))+'pi'+(dd===1?'':'/'+dd);
+      return {txt:dd===1?num:num+'/'+dd,src};}}
+  return null;
+}
+function angTxt(v){const p=piFrac(v,1e-7);return p?p.txt:fmt(v,4);}
+function recognize(v){
+  if(!isFinite(v)||Math.abs(v)<1e-9)return '';
+  const tol=5e-7*Math.max(1,Math.abs(v));
+  const tryRat=(w,pi)=>{for(let d=1;d<=48;d++){const n=Math.round(w*d);if(n!==0&&Math.abs(w-n/d)<tol/(pi?PI:1)){
+      const g=gcd(n,d),nn=n/g,dd=d/g;
+      if(pi){const num=(nn===1?'':nn===-1?'−':String(nn).replace('-','−'))+'π';return dd===1?num:num+'/'+dd;}
+      return dd===1?String(nn).replace('-','−'):String(nn).replace('-','−')+'/'+dd;}}return '';};
+  return tryRat(v/PI,true)||tryRat(v,false);
+}
+
+/* ---------------- presets ---------------- */
+const PRESETS={
+  one:[
+    {name:'Cardioid r = 1 + cos θ, all the way around',f:'1+cos(t)',a:'0',b:'2pi'},
+    {name:'Circle r = 2cos θ, from 0 to π',f:'2cos(t)',a:'0',b:'pi'},
+    {name:'Circle r = 2cos θ, from 0 to 2π (traced twice)',f:'2cos(t)',a:'0',b:'2pi'},
+    {name:'One petal of r = cos 2θ',f:'cos(2t)',a:'-pi/4',b:'pi/4'},
+    {name:'Rose r = 2sin 3θ, from 0 to π',f:'2sin(3t)',a:'0',b:'pi'},
+    {name:'Limaçon r = 1 + 2cos θ, from 0 to 2π',f:'1+2cos(t)',a:'0',b:'2pi'},
+    {name:'Inner loop of r = 1 + 2cos θ',f:'1+2cos(t)',a:'2pi/3',b:'4pi/3'},
+    {name:'Spiral r = θ, from 0 to 2π',f:'t',a:'0',b:'2pi'},
+    {name:'Lemniscate r² = 4cos 2θ, right loop',f:'2sqrt(cos(2t))',a:'-pi/4',b:'pi/4'}
+  ],
+  two:[
+    {name:'Inside r = 3sin θ, outside r = 1 + sin θ',f:'3sin(t)',g:'1+sin(t)',a:'pi/6',b:'5pi/6'},
+    {name:'Inside r = 3cos θ, outside r = 1 + cos θ',f:'3cos(t)',g:'1+cos(t)',a:'-pi/3',b:'pi/3'},
+    {name:'Inside r = 1 + cos θ, outside r = 1',f:'1+cos(t)',g:'1',a:'-pi/2',b:'pi/2'},
+    {name:'Inside r = 2, outside r = 2 − 2sin θ',f:'2',g:'2-2sin(t)',a:'0',b:'pi'},
+    {name:'Inside r = 2cos 2θ, outside r = 1',f:'2cos(2t)',g:'1',a:'-pi/6',b:'pi/6'},
+    {name:'Between r = 2θ and r = θ, one turn',f:'2t',g:'t',a:'0',b:'2pi'},
+    {name:'Wrong limits: r = 3sin θ, r = 1 + sin θ, 0 to π',f:'3sin(t)',g:'1+sin(t)',a:'0',b:'pi'}
+  ]
+};
+
+/* ---------------- state ---------------- */
+const S={mode:'one',view:'smooth',n:8,u:1,fStr:'',gStr:'',aStr:'',bStr:''};
+let F=t=>1+Math.cos(t),G=t=>0,A=0,B=TAU;
+let TF=null,TG=null;const TN=8192;
+let geo={};  // drawing frame
+let stats={max:0,min:0};
+const th=()=>A+(B-A)*S.u;
+
+function buildTables(){
+  TF=new Float64Array(TN+1);TG=new Float64Array(TN+1);
+  for(let i=0;i<=TN;i++){const t=A+(B-A)*i/TN;TF[i]=F(t);TG[i]=S.mode==='two'?G(t):0;}
+}
+function look(T,t){let u=(t-A)/(B-A)*TN;if(u<0)u=0;if(u>TN)u=TN;const i=Math.min(TN-1,Math.floor(u)),w=u-i;return T[i]+(T[i+1]-T[i])*w;}
+function simpson(fn,lo,hi,N){if(hi<=lo)return 0;if(N%2)N++;const h=(hi-lo)/N;const val=t=>{const v=fn(t);return isFinite(v)?v:0;};
+  let s=val(lo)+val(hi);for(let i=1;i<N;i++)s+=(i%2?4:2)*val(lo+i*h);return s*h/3;}
+const integrand=t=>{const f=F(t);if(S.mode==='one')return .5*f*f;const g=G(t);return .5*((isFinite(f)?f*f:0)-(isFinite(g)?g*g:0));};
+function area(lo,hi){return simpson(integrand,lo,hi,Math.max(200,Math.ceil(4000*(hi-lo)/(B-A))));}
+function sectors(){
+  const n=S.n,d=(B-A)/n,out=[];let sum=0;
+  for(let i=0;i<n;i++){const t0=A+i*d,t1=t0+d,m=t0+d/2,f=F(m),g=S.mode==='two'?G(m):0;
+    const v=.5*((isFinite(f)?f*f:0)-(isFinite(g)?g*g:0))*d;out.push({t0,t1,m,f,g,v});sum+=v;}
+  return {list:out,sum,d};
+}
+
+/* ---------------- roots ---------------- */
+function findZeros(h){
+  const M=3600,lo=0,hi=TAU,res=[];
+  const add=t=>{t=((t%TAU)+TAU)%TAU;if(TAU-t<1e-7)t=0;if(!res.some(r=>Math.abs(r-t)<1e-4||Math.abs(Math.abs(r-t)-TAU)<1e-4))res.push(t);};
+  let pt=lo,pv=h(lo),ppv=NaN;
+  if(Math.abs(pv)<1e-12)add(lo);
+  for(let i=1;i<=M;i++){const t=lo+(hi-lo)*i/M,v=h(t);
+    if(isFinite(pv)&&isFinite(v)){
+      if(Math.abs(v)<1e-12)add(t);
+      else if(pv*v<0){let a=pt,b=t,fa=pv;for(let k=0;k<60;k++){const m=(a+b)/2,fm=h(m);if(fa*fm<=0)b=m;else{a=m;fa=fm;}}
+        // reject jumps through an asymptote
+        const m=(a+b)/2;if(Math.abs(h(m))<1e-6)add(m);}
+      else if(isFinite(ppv)&&Math.abs(pv)<Math.abs(ppv)&&Math.abs(pv)<Math.abs(v)&&Math.abs(pv)<0.05){
+        // touch without a sign change: minimize |h| near pt
+        let a=pt-(hi-lo)/M,b=t;for(let k=0;k<80;k++){const m1=a+(b-a)/3,m2=b-(b-a)/3;if(Math.abs(h(m1))<Math.abs(h(m2)))b=m2;else a=m1;}
+        const m=(a+b)/2;if(Math.abs(h(m))<1e-7)add(m);}
+    }
+    else if(isFinite(pv)!==isFinite(v)){
+      // edge of the domain (e.g. a square root reaching 0): find the boundary and keep it if h is ~0 there
+      let a=pt,b=t;const aIn=isFinite(pv);for(let k=0;k<60;k++){const m=(a+b)/2;if(isFinite(h(m))===aIn)a=m;else b=m;}
+      const e=aIn?a:b,he=h(e);if(isFinite(he)&&Math.abs(he)<1e-3)add(e);}
+    ppv=pv;pv=v;pt=t;}
+  return res.sort((x,y)=>x-y);
+}
+function srcFor(v){const p=piFrac(v,1e-6);return p?p.src:String(parseFloat(v.toPrecision(6)));}
+
+/* ---------------- colors / canvas ---------------- */
+function colors(){const cs=getComputedStyle(document.documentElement);const g=n=>cs.getPropertyValue(n).trim();
+  return {ink:g('--ink'),muted:g('--muted'),line:g('--line'),grid:g('--grid'),panel:g('--panel'),region:g('--region'),slice:g('--slice'),hot:g('--hot')};}
+function rgb(hex){hex=hex.replace('#','');if(hex.length===3)hex=hex.split('').map(c=>c+c).join('');const n=parseInt(hex,16);return [(n>>16)&255,(n>>8)&255,n&255];}
+function alpha(hex,a){const [r,g,b]=rgb(hex);return `rgba(${r},${g},${b},${a})`;}
+function niceStep(range,target){const raw=range/target,p=Math.pow(10,Math.floor(Math.log10(raw)));for(const m of [1,2,5,10])if(raw<=m*p)return m*p;return 10*p;}
+
+function frame(){
+  const cv=$('cv');const W=cv.clientWidth||600;const H=Math.round(Math.min(640,Math.max(300,W*.82)));
+  const dpr=window.devicePixelRatio||1;cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  // scale from the interval and one full turn
+  let R=0;const scan=(lo,hi)=>{for(let i=0;i<=1500;i++){const t=lo+(hi-lo)*i/1500;const f=Math.abs(F(t));if(isFinite(f))R=Math.max(R,f);
+    if(S.mode==='two'){const g=Math.abs(G(t));if(isFinite(g))R=Math.max(R,g);}}};
+  scan(A,B);const Rint=R;scan(0,TAU);if(R>3*Rint&&Rint>0)R=3*Rint; if(!(R>0))R=1;
+  const pad=30;const scale=(Math.min(W,H)/2-pad)/R;
+  geo={W,H,dpr,R,scale,cx:W/2,cy:H/2};
+}
+const X=(x)=>geo.cx+x*geo.scale, Y=(y)=>geo.cy-y*geo.scale;
+
+/* ---------------- swept-region image ---------------- */
+let off=document.createElement('canvas');
+function coverage(q){
+  const {W,H,scale,cx,cy,R}=geo;const w=Math.max(1,Math.round(W*q)),h=Math.max(1,Math.round(H*q));
+  off.width=w;off.height=h;const octx=off.getContext('2d');const img=octx.createImageData(w,h);const D=img.data;
+  const cs=colors();const reg=rgb(cs.region),hot=rgb(cs.hot);
+  const tc=th(),two=S.mode==='two',lim=R*1.02;let mx=0,mn=0;
+  if(tc>A){
+    for(let py=0;py<h;py++){const my=(cy-(py+.5)/q)/scale;
+      for(let px=0;px<w;px++){const mxx=((px+.5)/q-cx)/scale;const rho=Math.hypot(mxx,my);if(rho>lim)continue;
+        const phi=Math.atan2(my,mxx);const k0=Math.ceil((A-phi)/PI-1e-12),k1=Math.floor((tc-phi)/PI);
+        let c=0;
+        for(let k=k0;k<=k1;k++){const t=phi+k*PI,s=(k&1)?-rho:rho;
+          const f=look(TF,t);if(f>0?(s>0&&s<=f):(f<0&&s<0&&s>=f))c++;
+          if(two){const g=look(TG,t);if(g>0?(s>0&&s<=g):(g<0&&s<0&&s>=g))c--;}}
+        if(c===0)continue;if(c>mx)mx=c;if(c<mn)mn=c;
+        const o=(py*w+px)*4;
+        if(c>0){D[o]=reg[0];D[o+1]=reg[1];D[o+2]=reg[2];D[o+3]=c===1?80:c===2?150:200;}
+        else{D[o]=hot[0];D[o+1]=hot[1];D[o+2]=hot[2];D[o+3]=c===-1?90:160;}
+      }}
+  }
+  octx.putImageData(img,0,0);stats={max:mx,min:mn};
+  return off;
+}
+
+/* ---------------- drawing ---------------- */
+let quality=1;
+function draw(){
+  const cv=$('cv');const {W,H,dpr,R,scale,cx,cy}=geo;
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const cs=colors();const tc=th();
+  // polar grid
+  const step=niceStep(R,4);const rEdge=Math.hypot(W,H)/2/scale;
+  ctx.lineWidth=1;ctx.strokeStyle=cs.grid;
+  for(let r=step;r<=rEdge;r+=step){ctx.beginPath();ctx.arc(cx,cy,r*scale,0,TAU);ctx.stroke();}
+  for(let j=0;j<12;j++){const a=j*PI/6;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*rEdge*scale,cy-Math.sin(a)*rEdge*scale);ctx.stroke();}
+  ctx.strokeStyle=cs.muted;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+  ctx.font='11px system-ui,sans-serif';ctx.fillStyle=cs.muted;ctx.textAlign='center';ctx.textBaseline='top';
+  for(let r=step;r*scale<W/2-12;r+=step)ctx.fillText(fmt(r,4),cx+r*scale,cy+4);
+  // angle labels on a ring just inside the frame
+  const ringR=Math.min(W,H)/2-12;ctx.textBaseline='middle';
+  for(let j=0;j<12;j++){if(j===0||j===6)continue;const a=j*PI/6;const lx=cx+Math.cos(a)*ringR,ly=cy-Math.sin(a)*ringR;
+    const t=angTxt(a);const tw=ctx.measureText(t).width+6;ctx.fillStyle=alpha(cs.panel,.85);ctx.fillRect(lx-tw/2,ly-8,tw,16);ctx.fillStyle=cs.muted;ctx.fillText(t,lx,ly);}
+  ctx.textAlign='right';ctx.fillText('θ = 0',W-6,cy-10);ctx.textAlign='left';ctx.fillText('π',6,cy-10);
+  // region
+  if(S.view==='smooth'){const im=coverage(quality);ctx.imageSmoothingEnabled=true;ctx.drawImage(im,0,0,W,H);}
+  else drawSectors(ctx,cs,tc);
+  // rays at the limits
+  ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.strokeStyle=alpha(cs.ink,.45);
+  for(const a of [A,B]){ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*R*1.08*scale,cy-Math.sin(a)*R*1.08*scale);ctx.stroke();}
+  ctx.setLineDash([]);
+  // curves: faint full turn, bold traced part
+  const ctxLo=Math.min(A,0),ctxHi=Math.max(B,TAU);
+  const curve=(fn,lo,hi,width,col,dash)=>{const N=Math.max(200,Math.ceil(900*(hi-lo)/TAU));ctx.beginPath();let pen=false,px=0,py=0;
+    for(let i=0;i<=N;i++){const t=lo+(hi-lo)*i/N,r=fn(t);if(!isFinite(r)||Math.abs(r)>rEdge*3){pen=false;continue;}
+      const x=X(r*Math.cos(t)),y=Y(r*Math.sin(t));if(pen&&Math.hypot(x-px,y-py)<W)ctx.lineTo(x,y);else ctx.moveTo(x,y);pen=true;px=x;py=y;}
+    ctx.setLineDash(dash||[]);ctx.lineWidth=width;ctx.strokeStyle=col;ctx.stroke();ctx.setLineDash([]);};
+  curve(F,ctxLo,ctxHi,1.3,alpha(cs.ink,.3));
+  if(S.mode==='two')curve(G,ctxLo,ctxHi,1.3,alpha(cs.ink,.3),[5,4]);
+  if(tc>A){curve(F,A,tc,2.4,cs.ink);if(S.mode==='two')curve(G,A,tc,2.4,cs.ink,[7,4]);}
+  // current ray, angle arc and radius
+  const ex=Math.max(R*1.12,.5);
+  ctx.setLineDash([2,4]);ctx.strokeStyle=cs.hot;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(X(ex*Math.cos(tc)),Y(ex*Math.sin(tc)));ctx.stroke();ctx.setLineDash([]);
+  const tm=tc-TAU*Math.floor(tc/TAU);ctx.beginPath();ctx.arc(cx,cy,22,0,-tm,true);ctx.lineWidth=1.4;ctx.stroke();
+  ctx.font='italic 13px Georgia,serif';ctx.fillStyle=cs.hot;ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('θ',cx+30*Math.cos(tm/2),cy-30*Math.sin(tm/2));
+  const pt=(fn,lab,dy)=>{const r=fn(tc);if(!isFinite(r))return;const x=X(r*Math.cos(tc)),y=Y(r*Math.sin(tc));
+    ctx.strokeStyle=cs.hot;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();
+    ctx.fillStyle=cs.hot;ctx.beginPath();ctx.arc(x,y,4.5,0,TAU);ctx.fill();
+    ctx.font='italic 600 14px Georgia,serif';ctx.fillText(lab,x+8,y+dy);};
+  if(S.mode==='two'){const f=F(tc),g=G(tc);const gFirst=Math.abs(g)>Math.abs(f);
+    if(gFirst){pt(G,'g',-10);pt(F,'f',10);}else{pt(F,'f',-10);pt(G,'g',10);}}
+  else pt(F,'r',-10);
+  // pole
+  ctx.fillStyle=cs.ink;ctx.beginPath();ctx.arc(cx,cy,2.5,0,TAU);ctx.fill();
+}
+function sectorPath(ctx,r0,r1,t0,t1){
+  // annular sector between |r0| and |r1| (r0 may be 0)
+  const {cx,cy,scale}=geo;ctx.beginPath();
+  ctx.arc(cx,cy,r1*scale,-t0,-t1,true);
+  if(r0>0)ctx.arc(cx,cy,r0*scale,-t1,-t0,false);else ctx.lineTo(cx,cy);
+  ctx.closePath();
+}
+function drawSectors(ctx,cs,tc){
+  const sc=sectors();const two=S.mode==='two';
+  sc.list.forEach(s=>{
+    if(s.t0>=tc-1e-12)return;
+    const cur=tc>s.t0&&tc<=s.t1+1e-12&&S.u<1;
+    const paint=(pos)=>{ctx.fillStyle=alpha(pos?(cur?cs.slice:cs.region):cs.hot,cur?.55:.32);ctx.fill();ctx.strokeStyle=pos?(cur?cs.slice:cs.region):cs.hot;ctx.lineWidth=1;ctx.stroke();};
+    const f=s.f,g=two?s.g:0;
+    if(!isFinite(f))return;
+    const orient=v=>v<0?PI:0;
+    if(!two||!isFinite(g)||g===0||(f>0)===(g>0)){
+      const big=Math.abs(f),small=two&&isFinite(g)?Math.abs(g):0,o=orient(f!==0?f:g);
+      if(big>=small){sectorPath(ctx,small,big,s.t0+o,s.t1+o);paint(true);}
+      else{sectorPath(ctx,big,small,s.t0+o,s.t1+o);paint(false);}
+    }else{
+      sectorPath(ctx,0,Math.abs(f),s.t0+orient(f),s.t1+orient(f));paint(true);
+      sectorPath(ctx,0,Math.abs(g),s.t0+orient(g),s.t1+orient(g));paint(false);
+    }
+  });
+  // coverage stats for warnings still come from the exact pass
+  coverageStatsOnly();
+}
+function coverageStatsOnly(){
+  // quick low-resolution pass so the warnings still work in sector view
+  const keep=off;off=document.createElement('canvas');coverage(.25);off=keep;
+}
+
+/* ---------------- readout ---------------- */
+const HALF='<span class="half"><span>1</span><span>2</span></span>';
+function integ(lo,hi,body){return `<span class="intg"><span class="isym">∫</span><span class="ilim"><span>${hi}</span><span>${lo}</span></span></span>${body}<span>&thinsp;d<i>θ</i></span>`;}
+function renderReadout(){
+  const tc=th(),two=S.mode==='two';
+  const la=pretty(S.aStr),lb=pretty(S.bStr);
+  let html,notes=[];
+  if(!two){
+    html='<i>A</i> = '+HALF+integ(la,lb,`[${pretty(S.fStr)}]<sup>2</sup>`);
+    notes.push('Each thin slice is a sector of a circle with radius <i>r</i> and angle d<i>θ</i>, so its area is ½<i>r</i><sup>2</sup>&thinsp;d<i>θ</i>.');
+  }else{
+    html='<i>A</i> = '+HALF+integ(la,lb,`([${pretty(S.fStr)}]<sup>2</sup> − [${pretty(S.gStr)}]<sup>2</sup>)`);
+    notes.push('Each thin slice is a sector out to the outer curve with a smaller sector to the inner curve taken away: ½(<i>f</i><sup>2</sup> − <i>g</i><sup>2</sup>)&thinsp;d<i>θ</i>. Square each radius first, then subtract. Squaring the difference, ½(<i>f</i> − <i>g</i>)<sup>2</sup>, gives the wrong answer.');
+  }
+  $('formula').innerHTML=html+notes.map(n=>`<span class="note">${n}</span>`).join('');
+  const tot=area(A,B),sofar=area(A,tc);
+  $('sofarLbl').innerHTML=`Swept from <i>θ</i> = ${angTxt(A)} to ${angTxt(tc)}`;
+  $('aSoFar').textContent=fmt(sofar,6);
+  $('totLbl').innerHTML=`Total, <i>θ</i> = ${angTxt(A)} to ${angTxt(B)}`;
+  const rec=recognize(tot);
+  $('aTotal').innerHTML=fmt(tot,7)+(rec&&rec!==fmt(tot,7)?`<small>= ${rec}</small>`:'');
+  const showS=S.view==='sectors';$('sumRow').hidden=!showS;$('errRow').hidden=!showS;
+  if(showS){const sc=sectors();$('sumLbl').textContent=`Sum of all ${S.n} sector${S.n===1?'':'s'}`;$('aSum').textContent=fmt(sc.sum,7);
+    const e=sc.sum-tot;$('aErr').innerHTML=fmt(e,3)+(Math.abs(tot)>1e-12?`<small>${fmt(Math.abs(e/tot)*100,2)}% of the area</small>`:'');}
+  // probe
+  const f=F(tc);let p=`At <i>θ</i> = ${angTxt(tc)}${piFrac(tc,1e-7)?'':' ('+fmt(tc*180/PI,4)+'°)'}: `;
+  const where=r=>`the point (<i>x</i>, <i>y</i>) = (${fmt(r*Math.cos(tc),3)}, ${fmt(r*Math.sin(tc),3)})`;
+  if(!two){
+    if(!isFinite(f))p+='<i>r</i> is undefined here, so no area is added at this angle.';
+    else{p+=`<i>r</i> = ${fmt(f,4)}, ${where(f)}.`;
+      if(f<-1e-9)p+=' Since <i>r</i> is negative, the point is plotted '+fmt(-f,4)+' units in the opposite direction, on the ray <i>θ</i> + π. The slice still adds ½<i>r</i><sup>2</sup>&thinsp;d<i>θ</i>, a positive amount.';
+      else if(Math.abs(f)<1e-9)p+=' The curve passes through the pole here.';}
+  }else{
+    const g=G(tc);
+    p+=`outer <i>f</i> = ${fmt(f,4)}, inner <i>g</i> = ${fmt(g,4)}.`;
+    if(isFinite(f)&&isFinite(g)){
+      if(f*f<g*g-1e-9)p+=' Here the “inner” curve is farther from the pole than the “outer” one, so ½(<i>f</i><sup>2</sup> − <i>g</i><sup>2</sup>) is negative and this slice is subtracted.';
+      else if(f<-1e-9||g<-1e-9)p+=' One of the radii is negative, so that point is plotted on the opposite ray.';
+      else p+=` The slice here has area about ½(${fmt(f,3)}<sup>2</sup> − ${fmt(g,3)}<sup>2</sup>)&thinsp;d<i>θ</i> = ${fmt(.5*(f*f-g*g),3)}&thinsp;d<i>θ</i>.`;}
+  }
+  $('probe').innerHTML=p;
+  // warnings
+  const w=[];
+  if(stats.max>=2)w.push('Darker shading: part of the region has been swept more than once, and the integral counts it every time. To get the area of the region itself, pick limits that trace it exactly once.');
+  if(stats.min<0)w.push(two?'Red shading: on part of the interval g(θ) is farther from the pole than f(θ), so that part is subtracted. Check where the curves meet and adjust the limits, or swap the curves.':'');
+  let bad=false;for(let i=0;i<=TN;i+=8){if(!isFinite(TF[i])||(two&&!isFinite(TG[i]))){bad=true;break;}}
+  if(bad)w.push('The curve is undefined for part of this interval (for example, a square root of a negative number), so those angles add no area.');
+  $('warn').textContent=w.filter(Boolean).join(' ');
+}
+function renderSpecial(){
+  const two=S.mode==='two';const groups=[];
+  if(!two)groups.push({lbl:'Where r = 0 (the curve hits the pole)',z:findZeros(F)});
+  else{groups.push({lbl:'Where f(θ) = g(θ)',z:findZeros(t=>F(t)-G(t))});
+    groups.push({lbl:'Where f(θ) = 0',z:findZeros(F)});groups.push({lbl:'Where g(θ) = 0',z:findZeros(G)});}
+  let html='';
+  groups.forEach(gp=>{html+=`<div class="lbl">${gp.lbl}</div>`;
+    if(!gp.z.length)html+='<div class="none">none</div>';
+    else html+='<div class="chips">'+gp.z.map(t=>`<span class="chip"><span>${angTxt(t)}</span><button type="button" data-set="a" data-v="${srcFor(t)}" aria-label="Use ${angTxt(t)} as the start">start</button><button type="button" data-set="b" data-v="${srcFor(t)}" aria-label="Use ${angTxt(t)} as the end">end</button></span>`).join('')+'</div>';});
+  if(two)html+='<p class="hint">Curves can also cross at the pole, or where one of them has a negative r, without f(θ) = g(θ) at the same angle. Check the picture.</p>';
+  $('special').innerHTML=html;
+  $('special').querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.set==='a'?'aIn':'bIn').value=b.dataset.v;$('preset').value='custom';applyCurves(true);}));
+}
+
+/* ---------------- UI ---------------- */
+function syncUI(){
+  document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(S[b.dataset.key]===b.dataset.val)));
+  const two=S.mode==='two';$('gWrap').hidden=!two;$('fLbl').textContent=two?'Outer curve r = f(θ) =':'r = f(θ) =';
+  $('nWrap').hidden=S.view!=='sectors';$('nOut').textContent=S.n;
+  $('thIn').value=Math.round(S.u*1000);
+  const tc=th();const p=piFrac(tc,1e-7);$('thOut').textContent=p?p.txt:fmt(tc,4)+'  ('+fmt(tc*180/PI,4)+'°)';
+  $('cap').innerHTML=(two?'Solid curve: outer, f. Dashed curve: inner, g. ':'')+
+    `<span class="swatch" style="background:var(--region)"></span>swept region (darker where swept more than once)`+
+    (two?` &nbsp; <span class="swatch" style="background:var(--hot)"></span>subtracted`:'')+
+    ` &nbsp; Red segment: the radius at the current θ.`;
+}
+function refresh(opts){
+  opts=opts||{};
+  if(opts.full){buildTables();renderSpecial();}
+  frame();syncUI();draw();renderReadout();
+}
+function fillPresets(){
+  const sel=$('preset');sel.innerHTML='';
+  PRESETS[S.mode].forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.name;sel.appendChild(o);});
+  const o=document.createElement('option');o.value='custom';o.textContent='My own curves';sel.appendChild(o);
+}
+function loadPreset(i){const p=PRESETS[S.mode][i];$('fIn').value=p.f;$('gIn').value=p.g||'';$('aIn').value=p.a;$('bIn').value=p.b;$('preset').value=i;S.u=1;applyCurves(true);}
+function applyCurves(resetSweep){
+  try{
+    const f=compile($('fIn').value);const g=S.mode==='two'?compile($('gIn').value):()=>0;
+    const a=constant($('aIn').value,'The starting angle'),b=constant($('bIn').value,'The ending angle');
+    if(!(b>a))throw new Error('The ending angle has to be larger than the starting angle.');
+    if(b-a>8*PI+1e-9)throw new Error('Keep the interval to at most 8π.');
+    let ok=false;for(let i=0;i<=400;i++){const t=a+(b-a)*i/400;if(isFinite(f(t))){ok=true;break;}}
+    if(!ok)throw new Error('f(θ) isn’t defined anywhere on this interval.');
+    F=f;G=g;A=a;B=b;
+    S.fStr=$('fIn').value;S.gStr=$('gIn').value;S.aStr=$('aIn').value;S.bStr=$('bIn').value;
+    $('err').textContent='';
+    if(resetSweep)S.u=1;
+    refresh({full:true});
+  }catch(e){$('err').textContent=e.message;}
+}
+let tmr=null;const debounce=fn=>{clearTimeout(tmr);tmr=setTimeout(fn,300);};
+
+$('preset').addEventListener('change',e=>{if(e.target.value!=='custom')loadPreset(+e.target.value);});
+['fIn','gIn','aIn','bIn'].forEach(id=>$(id).addEventListener('input',()=>{$('preset').value='custom';debounce(()=>applyCurves(false));}));
+$('swapBtn').addEventListener('click',()=>{const t=$('fIn').value;$('fIn').value=$('gIn').value;$('gIn').value=t;$('preset').value='custom';applyCurves(false);});
+document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.key,v=b.dataset.val;if(S[k]===v)return;S[k]=v;
+  if(k==='mode'){stopPlay();fillPresets();loadPreset(0);}else refresh();}));
+$('nIn').addEventListener('input',e=>{S.n=+e.target.value;refresh();});
+
+// sweep control
+function setTheta(t,snap){
+  t=Math.max(A,Math.min(B,t));
+  if(snap){const st=PI/12,n=Math.round(t/st),tn=n*st;if(Math.abs(t-tn)<(B-A)/300&&tn>=A-1e-12&&tn<=B+1e-12)t=tn;
+    if(Math.abs(t-A)<(B-A)/300)t=A;if(Math.abs(t-B)<(B-A)/300)t=B;}
+  S.u=(t-A)/(B-A);
+}
+let settle=null;
+function quick(){quality=.5;syncUI();draw();renderReadout();clearTimeout(settle);settle=setTimeout(()=>{quality=1;draw();},140);}
+$('thIn').addEventListener('input',e=>{stopPlay();setTheta(A+(B-A)*(+e.target.value)/1000,true);quick();});
+$('startBtn').addEventListener('click',()=>{stopPlay();S.u=0;refresh();});
+let playing=null;
+function stopPlay(){if(playing){cancelAnimationFrame(playing);playing=null;$('playBtn').textContent='Play the sweep';quality=1;draw();}}
+$('playBtn').addEventListener('click',()=>{
+  if(playing){stopPlay();return;}
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){S.u=1;refresh();return;}
+  const start=S.u>=.999?0:S.u;const dur=Math.max(3000,6000*(B-A)/TAU)*(1-start);const t0=performance.now();
+  $('playBtn').textContent='Pause';quality=.5;
+  const stepF=now=>{const k=Math.min(1,(now-t0)/dur);S.u=start+(1-start)*k;syncUI();draw();renderReadout();
+    if(k<1)playing=requestAnimationFrame(stepF);else{playing=null;$('playBtn').textContent='Play the sweep';quality=1;draw();}};
+  playing=requestAnimationFrame(stepF);
+});
+// drag on the graph
+const cv=$('cv');let dragging=false;
+function fromPointer(e){const r=cv.getBoundingClientRect();const x=e.clientX-r.left-geo.cx,y=geo.cy-(e.clientY-r.top);
+  if(Math.hypot(x,y)<4)return;const phi=Math.atan2(y,x);const tc=th();const k=Math.round((tc-phi)/TAU);
+  setTheta(phi+k*TAU,true);quick();}
+cv.addEventListener('pointerdown',e=>{stopPlay();dragging=true;cv.setPointerCapture(e.pointerId);fromPointer(e);});
+cv.addEventListener('pointermove',e=>{if(dragging)fromPointer(e);});
+const end=()=>{dragging=false;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();stopPlay();
+  const st=PI/24;const tc=th();const n=d>0?Math.floor(tc/st+1e-9)+1:Math.ceil(tc/st-1e-9)-1;setTheta(n*st,false);quick();});
+let rz=null;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>refresh(),120);});
+if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>refresh());
+
+// start
+fillPresets();loadPreset(0);
+})();
+</script>
+</body>
+</html>
