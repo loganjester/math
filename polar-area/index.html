@@ -379,7 +379,11 @@ let off=document.createElement('canvas');
 function coverage(q){
   const {W,H,scale,cx,cy,R}=geo;const w=Math.max(1,Math.round(W*q)),h=Math.max(1,Math.round(H*q));
   off.width=w;off.height=h;const octx=off.getContext('2d');const img=octx.createImageData(w,h);const D=img.data;
-  const cs=colors();const reg=rgb(cs.region),hot=rgb(cs.hot);
+  const cs=colors();const reg=rgb(cs.region),hot=rgb(cs.hot),ink=rgb(cs.ink);
+  // each extra layer: blend toward the ink color (darker in light mode, lighter in dark mode) and raise opacity
+  const mixc=(c,k)=>c.map((v,i)=>Math.round(v+(ink[i]-v)*k));
+  const posL=[null,[reg,70],[mixc(reg,.35),190],[mixc(reg,.6),235]];
+  const negL=[null,[hot,85],[mixc(hot,.35),200]];
   const tc=th(),two=S.mode==='two',lim=R*1.02;let mx=0,mn=0;
   if(tc>A){
     for(let py=0;py<h;py++){const my=(cy-(py+.5)/q)/scale;
@@ -391,8 +395,8 @@ function coverage(q){
           if(two){const g=look(TG,t);if(g>0?(s>0&&s<=g):(g<0&&s<0&&s>=g))c--;}}
         if(c===0)continue;if(c>mx)mx=c;if(c<mn)mn=c;
         const o=(py*w+px)*4;
-        if(c>0){D[o]=reg[0];D[o+1]=reg[1];D[o+2]=reg[2];D[o+3]=c===1?80:c===2?150:200;}
-        else{D[o]=hot[0];D[o+1]=hot[1];D[o+2]=hot[2];D[o+3]=c===-1?90:160;}
+        const L=c>0?posL[Math.min(c,3)]:negL[Math.min(-c,2)];
+        D[o]=L[0][0];D[o+1]=L[0][1];D[o+2]=L[0][2];D[o+3]=L[1];
       }}
   }
   octx.putImageData(img,0,0);stats={max:mx,min:mn};
@@ -554,7 +558,7 @@ function syncUI(){
   $('thIn').value=Math.round(S.u*1000);
   const tc=th();const p=piFrac(tc,1e-7);$('thOut').textContent=p?p.txt:fmt(tc,4)+'  ('+fmt(tc*180/PI,4)+'°)';
   $('cap').innerHTML=(two?'Solid curve: outer, f. Dashed curve: inner, g. ':'')+
-    `<span class="swatch" style="background:var(--region)"></span>swept region (darker where swept more than once)`+
+    `<span class="swatch" style="background:color-mix(in srgb,var(--region) 30%,var(--panel))"></span>swept once &nbsp; <span class="swatch" style="background:color-mix(in srgb,var(--region) 65%,var(--ink))"></span>swept again`+
     (two?` &nbsp; <span class="swatch" style="background:var(--hot)"></span>subtracted`:'')+
     ` &nbsp; Red segment: the radius at the current θ.`;
 }
