@@ -4,229 +4,384 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Improper Integrals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>try{var t=localStorage.getItem('ii-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>
+/* ===== Design tokens: "Calculus Discovery" (from the Stitch design system) ===== */
 :root{
-  --paper:#F5F7F8; --panel:#FFFFFF; --ink:#1D2940; --muted:#5B6578; --line:#D3DAE3;
-  --grid:#E4E9EF; --region:#2A9D8F; --slice:#E09F3E; --hot:#C0365A; --focus:#2F6FDB; --good:#2E7D4F;
+  --bg:#F8FAFC; --panel:#FFFFFF; --panel-low:#F1F5F9; --panel-mid:#E2E8F0;
+  --ink:#0F172A; --ink2:#334155; --muted:#64748B; --line:#CBD5E1; --line-soft:#E2E8F0;
+  --primary:#1D4ED8; --on-primary:#FFFFFF; --primary-c:#DBEAFE; --on-primary-c:#1E3A8A;
+  --teal:#0F766E; --teal-c:#CCFBF1; --on-teal-c:#115E59;
+  --ochre:#92400E; --ochre-c:#FEF3C7; --on-ochre-c:#78350F;
+  --success:#15803D; --success-c:#DCFCE7; --on-success-c:#14532D;
+  --error:#B91C1C; --error-c:#FEE2E2; --on-error-c:#7F1D1D;
+  /* graph roles (read by the canvas code) */
+  --paper:#F8FAFC; --grid:#E9EEF4; --region:#0F766E; --slice:#D97706; --hot:#DC2626; --focus:#2563EB; --good:#16A34A;
+  --f-head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --bar-h:56px;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#131923; --panel:#1A222E; --ink:#E5EAF1; --muted:#9AA6B8; --line:#2E3A4B;
-    --grid:#222C3A; --region:#3DB9A9; --slice:#F0B357; --hot:#F2708F; --focus:#7AA7FF; --good:#5CC08A;
+    --bg:#0F1419; --panel:#161D24; --panel-low:#1E262F; --panel-mid:#28323D;
+    --ink:#F1F5F9; --ink2:#CBD5E1; --muted:#94A3B8; --line:#334155; --line-soft:#28323D;
+    --primary:#93C5FD; --on-primary:#0F172A; --primary-c:#1A2C55; --on-primary-c:#DBEAFE;
+    --teal:#5EEAD4; --teal-c:#0F3B38; --on-teal-c:#CCFBF1;
+    --ochre:#FCD34D; --ochre-c:#3A2A10; --on-ochre-c:#FEF3C7;
+    --success:#86EFAC; --success-c:#123824; --on-success-c:#DCFCE7;
+    --error:#FCA5A5; --error-c:#4A1717; --on-error-c:#FEE2E2;
+    --paper:#0F1419; --grid:#232D38; --region:#5EEAD4; --slice:#FCD34D; --hot:#FCA5A5; --focus:#93C5FD; --good:#86EFAC;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#131923; --panel:#1A222E; --ink:#E5EAF1; --muted:#9AA6B8; --line:#2E3A4B;
-  --grid:#222C3A; --region:#3DB9A9; --slice:#F0B357; --hot:#F2708F; --focus:#7AA7FF; --good:#5CC08A;
+  --bg:#0F1419; --panel:#161D24; --panel-low:#1E262F; --panel-mid:#28323D;
+  --ink:#F1F5F9; --ink2:#CBD5E1; --muted:#94A3B8; --line:#334155; --line-soft:#28323D;
+  --primary:#93C5FD; --on-primary:#0F172A; --primary-c:#1A2C55; --on-primary-c:#DBEAFE;
+  --teal:#5EEAD4; --teal-c:#0F3B38; --on-teal-c:#CCFBF1;
+  --ochre:#FCD34D; --ochre-c:#3A2A10; --on-ochre-c:#FEF3C7;
+  --success:#86EFAC; --success-c:#123824; --on-success-c:#DCFCE7;
+  --error:#FCA5A5; --error-c:#4A1717; --on-error-c:#FEE2E2;
+  --paper:#0F1419; --grid:#232D38; --region:#5EEAD4; --slice:#FCD34D; --hot:#FCA5A5; --focus:#93C5FD; --good:#86EFAC;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{
-  background:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:24px 24px;
-  color:var(--ink);
-  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-.app{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
-h1,h2,h3,.serif{font-family:Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
-h1{font-size:32px;line-height:1.1;margin:0;font-weight:600;letter-spacing:-.01em}
-header.top p{margin:4px 0 0;color:var(--muted);max-width:60ch}
-.who{display:flex;flex-direction:column;gap:4px;min-width:220px}
-.who label{font-size:13px;color:var(--muted)}
-input[type=text],textarea,select{
-  font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;
-}
-textarea{min-height:92px;resize:vertical;line-height:1.5}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
-@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
-.layout>*{min-width:0}
-nav.stations{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
-nav.stations ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-nav.stations button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;width:100%;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:14.5px;line-height:1.25}
-nav.stations button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-nav.stations button[aria-current="step"]{background:var(--ink);color:var(--panel)}
-nav.stations .num{font-family:Charter,Georgia,serif;font-weight:600;text-align:center;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;line-height:20px;font-size:12.5px}
-nav.stations .done .num{background:var(--good);border-color:var(--good);color:#fff}
-nav.stations .prog{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
-nav.stations .tag{display:block;font-size:11px;opacity:.7}
-nav.stations .navfoot{border-top:1px solid var(--line);margin-top:6px;padding:8px 8px 2px;font-size:12.5px;color:var(--muted)}
-.bar{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;margin-top:5px}
-.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
-@media (max-width:860px){
-  nav.stations{position:static}
-  nav.stations ol{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
-  nav.stations li{flex:0 0 auto}
-  nav.stations button{grid-template-columns:22px auto;max-width:190px}
-  nav.stations .prog,nav.stations .tag{display:none}
-}
-main{min-width:0}
-section.station{display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px clamp(16px,3vw,34px) 26px}
-section.station.on{display:block}
-.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
-section.station h2{font-size:28px;line-height:1.15;margin:0 0 10px;font-weight:600}
-section.station h3{font-size:19px;margin:26px 0 8px;font-weight:600}
-.lede{font-size:17.5px;max-width:68ch;margin:0 0 14px}
+html{scroll-padding-top:110px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-head)}
 p,li{max-width:72ch}
-.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid var(--slice);color:var(--ink);background:color-mix(in srgb,var(--slice) 16%,transparent);vertical-align:middle;margin-left:6px}
-/* callouts */
-.callout{border-left:4px solid var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0}
-.callout>.ttl{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px;display:flex;align-items:center;gap:6px}
-.callout p{margin:6px 0}
-.callout.pitfall{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 7%,transparent)}
-.callout.pitfall>.ttl{color:var(--hot)}
-.callout.beauty{border-color:var(--slice);background:color-mix(in srgb,var(--slice) 11%,transparent)}
-.callout.connect{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 7%,transparent)}
-.callout.connect>.ttl{color:var(--focus)}
-.callout.def>.ttl{color:var(--ink)}
-.ttl svg{width:16px;height:16px;flex:0 0 auto}
-/* activity cards */
-.task,.predict,.reflect{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0;background:var(--panel)}
-.cardhead{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:var(--muted)}
-.cardhead svg{width:16px;height:16px}
-.task .cardhead{color:var(--region)}
-.predict{border-style:dashed;border-color:var(--focus)}
-.predict .cardhead{color:var(--focus)}
-.reflect{border-color:color-mix(in srgb,var(--slice) 60%,var(--line))}
-.reflect .cardhead{color:color-mix(in srgb,var(--slice) 70%,var(--ink))}
-.reflect.talk .cardhead{color:var(--focus)}
-.q{margin:0 0 10px}
-.opts{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}
-.opts label{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:7px;padding:7px 10px;cursor:pointer;background:var(--paper)}
-.opts label:hover{border-color:var(--muted)}
-.opts input{margin-top:5px;accent-color:var(--focus)}
-.opts label.sel{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 8%,var(--panel))}
-.opts label.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--panel))}
-.opts label.no{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 7%,var(--panel))}
-.answer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.answer input[type=text]{max-width:220px;font-family:ui-monospace,Menlo,Consolas,monospace}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
-.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
-.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:6px 12px;cursor:pointer}
-.btn:hover{border-color:var(--muted)}
-.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
-.btn.primary:hover{opacity:.9}
-.btn:disabled{opacity:.5;cursor:default}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.syntax{font-size:12.5px;color:var(--muted)}
-.feedback{margin-top:10px;font-size:15px}
-.feedback:empty{display:none}
-.feedback .verdict{font-weight:700}
-.feedback.right{border-left:3px solid var(--good);padding:6px 0 6px 12px}
-.feedback.right .verdict{color:var(--good)}
-.feedback.wrong{border-left:3px solid var(--hot);padding:6px 0 6px 12px}
-.feedback.wrong .verdict{color:var(--hot)}
-.feedback.shown{border-left:3px solid var(--muted);padding:6px 0 6px 12px}
-.feedback p{margin:4px 0}
-.fb,.hint,.sol{display:none}
-.hintbox,.solbox{margin-top:10px;padding:8px 12px;border-radius:7px;font-size:15px}
-.hintbox{background:color-mix(in srgb,var(--focus) 7%,transparent)}
-.solbox{background:color-mix(in srgb,var(--ink) 5%,transparent)}
-.hintbox p,.solbox p{margin:4px 0}
-.locked-note{font-size:14px;color:var(--focus);margin-top:6px}
-[data-after]:not(.shown){display:none!important}
-.recall{font-weight:600}
-.saved{font-size:12px;color:var(--muted);margin-top:4px;min-height:1em}
-.tblrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.tblrow label{display:flex;align-items:center;gap:6px;font-size:15px}
-.tblrow input{width:84px!important}
-/* widgets */
-.widget{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0;background:var(--panel)}
-.widget canvas{display:block;width:100%;touch-action:none}
-.wctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;padding:12px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 55%,var(--panel))}
-.wctl .ctl{display:flex;flex-direction:column;gap:3px;min-width:180px;flex:1}
-.wctl .ctl.tight{flex:0 0 auto;min-width:0}
-.wctl label{font-size:13px;color:var(--muted)}
-.wctl label .val{float:right;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:10px}
-input[type=range]{width:100%;accent-color:var(--region)}
-.wout{padding:12px 14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline;font-size:15px}
-.wout .big{font-size:19px}
-.wout .k{color:var(--muted);font-size:13.5px}
-.wout .k .katex{font-size:1.2em;color:var(--ink)}
-.stat{display:flex;flex-direction:column}
-.stat b{font-size:18px;font-variant-numeric:tabular-nums;font-weight:600}
-.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:600}
-.chip.conv{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
-.chip.div{background:color-mix(in srgb,var(--hot) 13%,transparent);color:var(--hot)}
-.chip.none{background:color-mix(in srgb,var(--muted) 15%,transparent);color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:7px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-.sw{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
-table.data{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;width:100%;max-width:560px}
-table.data th,table.data td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:right}
-table.data th:first-child,table.data td:first-child{text-align:left}
-table.data th{font-weight:600;color:var(--muted);font-size:13px}
-table.data td.wait{color:var(--muted);font-style:italic;font-size:13px}
-.tablewrap{padding:10px 14px;border-top:1px solid var(--line);overflow-x:auto}
-.station-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
-.time{font-size:13px;color:var(--muted);margin:0 0 12px}
-details.teacher{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:10px 16px}
-details.teacher summary{cursor:pointer;font-weight:600}
-.journal-item{border-bottom:1px solid var(--line);padding:10px 0}
-.journal-item .jq{font-size:14px;color:var(--muted)}
-.journal-item .ja{white-space:pre-wrap}
-.journal-item .ja.empty{color:var(--muted);font-style:italic}
-.katex{font-size:1.06em}
-.katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+code{font-family:var(--f-mono);font-size:.92em;background:var(--panel-low);border:1px solid var(--line-soft);border-radius:4px;padding:0 4px}
+svg.i{width:18px;height:18px;flex:0 0 auto;vertical-align:middle}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 [hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.opts label,.seg button,nav.stations button,.step{transition:background-color 120ms ease-out,border-color 120ms ease-out,color 120ms ease-out}
+  .reveal{animation:reveal 200ms cubic-bezier(.2,0,0,1)}
+  @keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+
+/* ===== App bar ===== */
+.appbar{position:sticky;top:0;z-index:30;min-height:var(--bar-h);display:flex;align-items:center;gap:10px 14px;padding:8px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{width:36px;height:36px;border-radius:8px;background:#0F766E;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.logo svg{width:24px;height:24px}
+.apptitle{font-family:var(--f-head);font-weight:600;font-size:17px;letter-spacing:-.2px;white-space:nowrap}
+.apptitle .short{display:none}
+.course{font-size:12px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--panel-low);white-space:nowrap}
+.spacer{flex:1}
+.who{display:flex;align-items:center;gap:10px}
+.who label{font-size:13.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.who input{width:190px}
+.iconbtn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer;flex:0 0 auto}
+.iconbtn:hover{border-color:var(--muted)}
+
+/* ===== Shell ===== */
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:start}
+.shell>*{min-width:0}
+aside.side{position:sticky;top:var(--bar-h);height:calc(100vh - var(--bar-h));overflow:auto;border-right:1px solid var(--line);padding:18px 14px 24px;background:var(--bg)}
+.sidehead{display:flex;justify-content:space-between;align-items:baseline;padding:0 8px 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.sidehead .n{font-family:var(--f-mono);font-weight:500;letter-spacing:0;text-transform:none}
+nav.stations ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+nav.stations li.jr{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+nav.stations button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;border:1px solid transparent;cursor:pointer}
+nav.stations button:hover{background:var(--panel-low)}
+nav.stations button[aria-current="step"]{background:var(--panel);border-color:var(--primary)}
+nav.stations .bdg{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--f-mono);border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+nav.stations .bdg svg{width:15px;height:15px}
+nav.stations li.done .bdg{background:var(--success-c);border-color:transparent;color:var(--success)}
+nav.stations button[aria-current="step"] .bdg{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+nav.stations li.jr .bdg{border:0;background:transparent;color:var(--ink2)}
+nav.stations .tx{display:flex;flex-direction:column;line-height:1.3}
+nav.stations .t1{font-size:14px;font-weight:600;color:var(--ink)}
+nav.stations button[aria-current="step"] .t1{color:var(--primary)}
+nav.stations .t2{font-size:12.5px;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.tag{font-size:11px;font-weight:600;color:var(--ink2);background:var(--panel-mid);border-radius:4px;padding:0 6px}
+nav.stations .strip{display:none}
+.sidefoot{margin:14px 8px 0;font-size:12.5px;color:var(--muted)}
+.bar{height:5px;border-radius:3px;background:var(--panel-mid);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--success);width:0;transition:width .3s}
+
+/* ===== Cycle stepper ===== */
+.cycle{position:sticky;top:var(--bar-h);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-soft)}
+.cycle-in{max-width:816px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.cycle .lab{color:var(--ink2);font-weight:600;margin-right:4px}
+.cycle .sep{color:var(--line)}
+.step{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-weight:600;color:var(--muted)}
+.step:hover{color:var(--ink)}
+.step svg{width:13px;height:13px}
+.step.done{background:var(--success-c);color:var(--success)}
+.step.now{background:var(--primary-c);color:var(--primary)}
+.step:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.cycle .mins{margin-left:auto;font-family:var(--f-mono);color:var(--muted)}
+
+/* ===== Content ===== */
+main.content{max-width:816px;margin:0 auto;padding:34px 24px 72px}
+section.station{display:none}
+section.station.on{display:block}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+section.station h2{font-size:36px;line-height:44px;letter-spacing:-.75px;margin:0 0 12px;font-weight:700}
+section.station h3{font-size:20px;line-height:28px;letter-spacing:-.25px;margin:36px 0 8px;font-weight:600}
+.lede{font-size:17px;line-height:28px;color:var(--ink2);margin:0 0 20px}
+.time{display:none}
+.time.note{display:block;font-size:14px;color:var(--ink2);background:var(--panel-low);border-radius:6px;padding:8px 12px;margin:0 0 16px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink2);background:var(--panel-mid);border-radius:4px;padding:1px 7px;vertical-align:middle;margin-left:6px}
+
+/* ===== Callouts ===== */
+.callout{border:1px solid var(--line);background:var(--panel-low);border-radius:8px;padding:14px 18px;margin:20px 0;color:var(--ink)}
+.callout .ttl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 0 6px}
+.callout .ttl .lab{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.callout .ttl .lab svg{width:16px;height:16px}
+.callout .ttl .tt{font-family:var(--f-head);font-weight:600;font-size:16px}
+.callout p{margin:6px 0}
+.callout.pitfall{background:var(--ochre-c);border-color:color-mix(in srgb,var(--slice) 55%,transparent);color:var(--on-ochre-c)}
+.callout.pitfall .ttl .lab{color:var(--ochre)}
+.callout.beauty{background:var(--teal-c);border-color:color-mix(in srgb,var(--teal) 45%,transparent);color:var(--on-teal-c)}
+.callout.beauty .ttl .lab{color:var(--teal)}
+.callout.connect{background:var(--primary-c);border-color:color-mix(in srgb,var(--primary) 40%,transparent);color:var(--on-primary-c)}
+.callout.connect .ttl .lab{color:var(--primary)}
+
+/* ===== Activity cards ===== */
+.task,.predict,.reflect{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin:20px 0}
+.cardhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.cardhead .ct{font-family:var(--f-head);font-weight:600;font-size:16px}
+.cardhead svg.i{width:20px;height:20px}
+.predict .cardhead svg.i{color:var(--primary)}
+.task .cardhead svg.i{color:var(--teal)}
+.reflect .cardhead svg.i{color:var(--ink2)}
+.reflect.talk .cardhead svg.i{color:var(--teal)}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--ink2);background:var(--panel);white-space:nowrap}
+.pill svg{width:12px;height:12px}
+.pill.info{background:var(--primary-c);color:var(--on-primary-c);border-color:transparent}
+.pill.ok{background:var(--success-c);color:var(--success);border-color:transparent}
+.pill.teal{background:var(--teal-c);color:var(--on-teal-c);border-color:transparent}
+.pill.quiet{border-color:transparent;background:transparent;color:var(--muted)}
+.pill:empty{display:none}
+.q{margin:0 0 12px}
+.predict.armed{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
+.predict.locked{background:var(--panel-low)}
+.predict.locked .opts li:not(.chosen){display:none}
+.predict.locked .opts label{background:var(--panel);border-color:var(--primary);cursor:default}
+.predict.locked .opts input{display:none}
+.predict.locked .opts label::before{content:"Your prediction:";font-weight:600;color:var(--ink2);white-space:nowrap}
+.locked-note{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--success);margin:10px 0 0}
+.locked-note.warn{color:var(--error)}
+.reflect.talk{background:color-mix(in srgb,var(--teal-c) 45%,var(--panel));border-color:color-mix(in srgb,var(--teal) 40%,transparent)}
+.recall{font-weight:600;background:var(--panel-low);border-radius:4px;padding:0 4px}
+.opts{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-direction:column;gap:8px}
+.opts label{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;background:var(--panel)}
+.opts label:hover{border-color:var(--muted)}
+.opts input{margin-top:5px;accent-color:var(--primary);flex:0 0 auto}
+.opts label.sel{border-color:var(--primary);background:var(--primary-c)}
+.opts label.ok{border-color:var(--success);background:var(--success-c)}
+.opts label.no{border-color:var(--error);background:var(--error-c)}
+input[type=text],textarea,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+input[type=text]::placeholder,textarea::placeholder{color:var(--muted)}
+textarea{min-height:100px;resize:vertical;line-height:1.55}
+.answer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.answer input[type=text]{max-width:220px;font-family:var(--f-mono);font-size:15px}
+.ctlrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 14px var(--f-body);border:0;background:transparent;color:var(--ink);padding:7px 14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.seg button:disabled{cursor:default}
+.btn{font:600 14px var(--f-body);display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--muted)}
+.btn svg{width:16px;height:16px}
+.btn.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--error);border-color:color-mix(in srgb,var(--error) 60%,transparent)}
+.btn.sm{font-size:12.5px;padding:5px 10px}
+.btn:disabled{background:var(--panel-mid);border-color:var(--panel-mid);color:var(--muted);cursor:default;filter:none}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.syntax{font-size:12.5px;color:var(--muted)}
+.tblrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.tblrow label{display:flex;align-items:center;gap:8px;font-size:15px}
+.tblrow input{width:84px!important;font-family:var(--f-mono)}
+.tblrow input.good{border-color:var(--success);background:var(--success-c)}
+.tblrow input.bad{border-color:var(--error);background:var(--error-c)}
+/* feedback panel */
+.feedback{margin-top:14px;border-radius:6px;padding:11px 14px;font-size:15px}
+.feedback.empty{display:none}
+.feedback.idle{padding:0;background:none}
+.feedback.wrong{background:var(--error-c);color:var(--on-error-c)}
+.feedback.right{background:var(--success-c);color:var(--on-success-c)}
+.feedback.shown{background:var(--panel-low);color:var(--ink)}
+.feedback p{margin:3px 0}
+.feedback .verdict{font-weight:700}
+.fbx{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;margin-top:8px}
+.fbx:empty{display:none}
+.feedback.idle .fbx{justify-content:flex-start;margin-top:12px}
+.fbx .hintbox,.fbx .solbox{flex-basis:100%}
+.fb,.hint,.sol{display:none}
+.hintbox{background:var(--primary-c);color:var(--on-primary-c);border-radius:6px;padding:9px 12px;font-size:15px}
+.solbox{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.hintbox p,.solbox p{margin:4px 0}
+.boxlab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+[data-after]:not(.shown){display:none!important}
+
+/* ===== Widgets ===== */
+.widget{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:20px 0;background:var(--panel)}
+.whead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px 2px}
+.wtitle{font-family:var(--f-head);font-weight:600;font-size:16px}
+.whead .chip{margin-left:auto}
+.whead .legend{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12.5px;color:var(--ink2);padding:0;border:0}
+.plot{margin:10px 16px 0;border:1px solid var(--line-soft);border-radius:6px;overflow:hidden;background:var(--panel)}
+.widget canvas{display:block;width:100%;touch-action:pan-y}
+.wctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;padding:14px 16px}
+.wctl+.wctl{padding-top:0}
+.wctl .ctl{display:flex;flex-direction:column;gap:4px;min-width:180px;flex:1}
+.wctl .ctl.tight{flex:0 0 auto;min-width:0}
+.wctl label{font-size:13px;font-weight:600;color:var(--ink2)}
+.wctl label .val{float:right;color:var(--ink);font:500 13px var(--f-mono);margin-left:10px}
+input[type=range]{width:100%;accent-color:var(--primary)}
+.wout{padding:12px 16px 14px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;font-size:15px}
+.wout .big{font-size:18px}
+.wout .big b{font-family:var(--f-mono);font-weight:500}
+.wout .k{color:var(--ink2);font-size:12.5px}
+.wout .k .katex{font-size:1.2em;color:var(--ink)}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b{font:500 17px var(--f-mono)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:600}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.conv{background:var(--success-c);color:var(--success)}
+.chip.div{background:var(--error-c);color:var(--error)}
+.chip.none{background:var(--ochre-c);color:var(--ochre)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:7px 16px;font-size:12.5px;color:var(--ink2)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+table.data{border-collapse:collapse;font-size:14px;width:100%;max-width:600px}
+table.data th,table.data td{border-bottom:1px solid var(--line-soft);padding:6px 10px;text-align:right}
+table.data td{font-family:var(--f-mono);font-size:13.5px}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{font-weight:600;color:var(--ink2);font-size:12.5px}
+table.data td.wait{color:var(--muted);font:italic 13px var(--f-body)}
+.tablewrap{padding:4px 16px 14px;overflow-x:auto}
+
+/* ===== Station footer nav ===== */
+.station-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ===== Journal ===== */
+.jhead{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:22px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.jcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin:18px 0}
+.jcard .jt{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--line-soft)}
+.jcard .jt h3{margin:0;font-size:19px}
+.jcard .jt .st{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.jcard .jt .st.ok{color:var(--success)}
+.jitem{padding:10px 0}
+.jitem+.jitem{border-top:1px dashed var(--line-soft)}
+.jitem .jl{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.jitem .jq{font-size:13.5px;color:var(--muted);margin:2px 0 4px}
+.jitem .jq .katex{font-size:1em}
+.jitem .ja{white-space:pre-wrap}
+.jitem .ja.empty{color:var(--muted);font-style:italic}
+.jitem.pred .ja{background:var(--panel-low);border-radius:6px;padding:7px 12px}
+details.teacher{margin-top:28px;border:1px solid var(--line);border-radius:8px;padding:12px 18px;background:var(--panel)}
+details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}
+
+/* ===== Phone and tablet ===== */
+@media (max-width:1023px){
+  .appbar{position:static;flex-wrap:wrap;padding:10px 16px}
+  .apptitle .full{display:none}.apptitle .short{display:inline}
+  .course{display:none}
+  .who{order:5;flex-basis:100%}
+  .who input{width:auto;flex:1}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  aside.side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:8px 0}
+  .sidehead,.sidefoot{display:none}
+  nav.stations ol{flex-direction:row;overflow-x:auto;gap:6px;padding:2px 16px 6px;scrollbar-width:thin}
+  nav.stations li{flex:0 0 auto}
+  nav.stations li.jr{margin:0;padding:0;border:0}
+  nav.stations button{grid-template-columns:auto auto;gap:6px;padding:5px 10px 5px 6px;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+  nav.stations button[aria-current="step"]{background:var(--primary);border-color:var(--primary)}
+  nav.stations button[aria-current="step"] .strip{color:var(--on-primary)}
+  nav.stations .bdg{width:20px;height:20px;font-size:10.5px}
+  nav.stations li:not(.done) .bdg,nav.stations button[aria-current="step"] .bdg{display:none}
+  nav.stations li.jr .bdg{display:none}
+  nav.stations button{padding:5px 10px}
+  nav.stations li.done button:not([aria-current]){padding-left:6px}
+  nav.stations .tx{display:none}
+  nav.stations .strip{display:inline;font-size:13px;font-weight:600;white-space:nowrap}
+  .cycle{top:0}
+  .cycle-in{padding:8px 16px}
+  .cycle .lab{display:none}
+  main.content{padding:24px 16px 56px}
+  section.station h2{font-size:28px;line-height:34px;letter-spacing:-.5px}
+  .task,.predict,.reflect{padding:16px}
+  .wout{flex-direction:column;align-items:stretch;gap:10px}
+  .wout .big{overflow-x:auto}
+  .wctl .ctl{min-width:100%}
+  .station-nav .btn{flex:1;justify-content:center}
+}
 @media print{
   body{background:#fff;color:#000}
-  nav.stations,header.top .who,.station-nav,.noprint{display:none!important}
-  .layout{display:block}
+  .appbar,aside.side,.cycle,.station-nav,.noprint{display:none!important}
+  .shell{display:block}
+  main.content{max-width:none;padding:0}
   section.station{display:none!important}
-  section.station#s9{display:block!important;border:0}
+  section.station#s9{display:block!important}
+  .jcard{break-inside:avoid;border-color:#bbb}
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-inf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 12c-2-2.7-3.6-4-5.3-4a4 4 0 0 0 0 8c1.7 0 3.3-1.3 5.3-4Zm0 0c2 2.7 3.6 4 5.3 4a4 4 0 0 0 0-8c-1.7 0-3.3 1.3-5.3 4Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8 12.5 2.7 2.7L16 9.5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4Z"/></symbol>
   <symbol id="i-talk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h11v8H9l-4 3v-3H4V5Zm11 3h5v8h-1v3l-4-3h-5v-3"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.5"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M10 2l1.8 6.2L18 10l-6.2 1.8L10 18l-1.8-6.2L2 10l6.2-1.8zM18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="19" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="M7.2 12h2.6M13.7 10.5l3.6-4M13.7 13.5l3.6 4"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4V4Zm16 0h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6V4Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8 11V8a4 4 0 0 1 7.7-1.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5M4 4v4.5h4.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
 </svg>
-<div class="app">
-  <header class="top">
-    <div>
-      <h1>Improper integrals: taming infinity</h1>
-      <p>Can a region that goes on forever have a finite area? Work through the stations in order, alone or with your table. Predict first, explore, check yourself, and write down what you notice.</p>
-    </div>
-    <div class="who">
-      <label for="nameIn">Your name (for your journal)</label>
-      <input id="nameIn" type="text" autocomplete="name" placeholder="First and last name">
-    </div>
-  </header>
-  <div class="layout">
-    <nav class="stations" aria-label="Stations">
-      <ol id="navList"></ol>
-      <div class="navfoot">
-        <div><span id="totProg">0</span> checks done</div>
-        <div class="bar"><i id="totBar"></i></div>
-      </div>
-    </nav>
-    <main id="main">
+<header class="appbar">
+  <div class="logo" aria-hidden="true"><svg><use href="#i-inf"/></svg></div>
+  <div class="apptitle"><span class="full">Improper integrals: taming infinity</span><span class="short">Taming infinity</span></div>
+  <span class="course">AP Calculus BC</span>
+  <div class="spacer"></div>
+  <div class="who"><label for="nameIn">Your name</label><input id="nameIn" type="text" autocomplete="name" placeholder="First and last name"></div>
+  <button type="button" class="iconbtn" id="themeBtn" aria-label="Switch to dark mode"><svg class="i"><use href="#i-moon"/></svg></button>
+</header>
+<div class="shell">
+  <aside class="side">
+    <div class="sidehead"><span>Lesson stations</span><span class="n" id="doneCount">0 / 9 done</span></div>
+    <nav class="stations" aria-label="Stations"><ol id="navList"></ol></nav>
+    <div class="sidefoot"><span id="totProg">0</span> checks done<div class="bar"><i id="totBar"></i></div></div>
+  </aside>
+  <div class="mainwrap">
+    <div class="cycle" id="cycle" aria-label="Where you are in this station"><div class="cycle-in" id="cycleIn"></div></div>
+    <main id="main" class="content">
 
 <!-- ===================== STATION 0 ===================== -->
-<section class="station" id="s0" data-title="Can infinity have an area?" data-short="The question">
+<section class="station" id="s0" data-strip="Question" data-title="Can infinity have an area?" data-short="The question">
   <p class="kicker">Station 0 · The question</p>
   <h2>Can a region that never ends have a finite area?</h2>
   <p class="time">About 5 minutes</p>
+  <div class="callout connect"><p class="ttl">How this works · Four steps, every station</p><p>Work through the stations in order, alone or with your table. Each one follows the same cycle: <strong>predict</strong>, <strong>explore</strong> with a graph, <strong>check</strong> yourself, and <strong>reflect</strong> in writing. The bar at the top shows where you are, and everything you write is collected in your journal at the end.</p></div>
   <p class="lede">To the right of \(x = 1\), the curves \(y = \frac{1}{x}\) and \(y = \frac{1}{x^2}\) both sink toward the \(x\)-axis forever. Neither shaded region ever ends.</p>
-  <div class="widget" data-widget="s0"></div>
+  <div class="widget" data-widget="s0" data-wtitle="Two regions that never end"></div>
 
   <div class="predict" data-pred="p0a">
     <p class="q">The region under \(y = \frac{1}{x^2}\) from \(x = 1\) onward has…</p>
@@ -255,12 +410,12 @@ details.teacher summary{cursor:pointer;font-weight:600}
 </section>
 
 <!-- ===================== STATION 1 ===================== -->
-<section class="station" id="s1" data-title="Chasing the tail" data-short="Type I">
+<section class="station" id="s1" data-strip="Tail" data-title="Chasing the tail" data-short="Type I">
   <p class="kicker">Station 1 · Infinite intervals</p>
   <h2>Chasing the tail</h2>
   <p class="time">About 15 minutes</p>
   <p class="lede">We can't integrate all the way to infinity in one step. But we can integrate up to a finish line at \(x = b\), and then move the finish line farther and farther out.</p>
-  <div class="widget" data-widget="s1"></div>
+  <div class="widget" data-widget="s1" data-wtitle="Moving the finish line"></div>
   <p>Slide \(b\) out to a million for each curve. The table fills in as you go.</p>
 
   <div class="task" data-check="c1a" data-type="value" data-answer="1">
@@ -327,7 +482,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
 </section>
 
 <!-- ===================== STATION 2 ===================== -->
-<section class="station" id="s2" data-title="The tipping point" data-short="p-integrals">
+<section class="station" id="s2" data-strip="Tipping point" data-title="The tipping point" data-short="p-integrals">
   <p class="kicker">Station 2 · The p-integrals</p>
   <h2>The tipping point</h2>
   <p class="time">About 12 minutes</p>
@@ -344,7 +499,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
   </div>
 
   <div data-after="p2a">
-    <div class="widget" data-widget="s2"></div>
+    <div class="widget" data-widget="s2" data-wtitle="The family y = 1/x<sup>p</sup>"></div>
     <p>Start on <strong>From 1 to ∞</strong>. Drag \(p\) slowly through 1 and watch the values at \(b = 10\), \(10^3\), \(10^6\).</p>
 
     <div class="task" data-check="c2a" data-type="choice">
@@ -408,7 +563,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
         <p class="ttl">Beauty · The mirror</p>
         <p>Why are the two tipping points mirror images? Reflect the tail of \(y = \frac{1}{x^2}\) across the line \(y = x\). The curve becomes its inverse, \(y = \frac{1}{\sqrt{x}}\), and the infinitely <em>long</em> region becomes an infinitely <em>tall</em> one.</p>
       </div>
-      <div class="widget" data-widget="s2m"></div>
+      <div class="widget" data-widget="s2m" data-wtitle="The mirror: fold across y = x"></div>
       <p>Reflection doesn't change area, so both regions have area 1: \(\int_1^{\infty}\frac{dx}{x^2} = 1\) and \(\int_0^{1}\left(\frac{1}{\sqrt x} - 1\right)dx = 2 - 1 = 1\). In general the inverse of \(x^{-p}\) is \(x^{-1/p}\), and \(p &gt; 1\) exactly when \(\frac{1}{p} &lt; 1\). The two tests are one fact seen from two directions.</p>
 
       <div class="task" data-check="c2f" data-type="choice">
@@ -436,7 +591,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
 </section>
 
 <!-- ===================== STATION 3 ===================== -->
-<section class="station" id="s3" data-title="Hidden asymptotes" data-short="Type II">
+<section class="station" id="s3" data-strip="Asymptotes" data-title="Hidden asymptotes" data-short="Type II">
   <p class="kicker">Station 3 · Unbounded integrands</p>
   <h2>Hidden asymptotes</h2>
   <p class="time">About 13 minutes</p>
@@ -451,7 +606,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
     <div class="sol"><p>Split at 0: \(\int_{0}^{1}\frac{dx}{x^2} = \lim_{\varepsilon\to0^+}\left(\frac1\varepsilon - 1\right) = \infty\). One piece diverges, so the whole integral diverges.</p></div>
   </div>
 
-  <div class="widget" data-widget="s3"></div>
+  <div class="widget" data-widget="s3" data-wtitle="Sneaking up on the asymptote"></div>
   <p>Each piece stops a distance \(\varepsilon\) short of the asymptote. Shrink \(\varepsilon\) and watch each piece separately. Then try the other two integrals in the menu.</p>
 
   <div class="callout def">
@@ -504,7 +659,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
 </section>
 
 <!-- ===================== STATION 4 ===================== -->
-<section class="station" id="s4" data-title="Both directions at once" data-short="−∞ to ∞">
+<section class="station" id="s4" data-strip="Both ways" data-title="Both directions at once" data-short="−∞ to ∞">
   <p class="kicker">Station 4 · Doubly infinite</p>
   <h2>Both directions at once</h2>
   <p class="time">About 8 minutes</p>
@@ -519,7 +674,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
     </ul>
   </div>
   <div data-after="p4">
-    <div class="widget" data-widget="s4"></div>
+    <div class="widget" data-widget="s4" data-wtitle="Racing out in both directions"></div>
     <p>Press <strong>Grow together</strong>, then <strong>Right side twice as fast</strong>. Both grow out to cover the whole line. Do they agree?</p>
 
     <div class="callout def">
@@ -572,7 +727,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
 </section>
 
 <!-- ===================== STATION 5 ===================== -->
-<section class="station" id="s5" data-title="Racing to zero" data-short="Techniques">
+<section class="station" id="s5" data-strip="Racing" data-title="Racing to zero" data-short="Techniques">
   <p class="kicker">Station 5 · Techniques and growth rates</p>
   <h2>Racing to zero</h2>
   <p class="time">About 12 minutes</p>
@@ -588,7 +743,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
 
   <h3>A pattern hiding in plain sight</h3>
   <p>The widget shows \(y = x^n e^{-x}\). The power \(x^n\) pushes the curve up, and \(e^{-x}\) pulls it down. Who wins? Slide \(b\) far to the right to estimate \(\int_0^\infty x^n e^{-x}\,dx\) for each \(n\).</p>
-  <div class="widget" data-widget="s5"></div>
+  <div class="widget" data-widget="s5" data-wtitle="Who wins: x<sup>n</sup> or e<sup>−x</sup>?"></div>
   <div class="task" data-check="c5b" data-type="table">
     <p class="q">Record \(\displaystyle\int_0^{\infty} x^n e^{-x}\,dx\) for each \(n\). Round to whole numbers.</p>
     <ul class="cells">
@@ -645,17 +800,17 @@ details.teacher summary{cursor:pointer;font-weight:600}
 </section>
 
 <!-- ===================== STATION 6 ===================== -->
-<section class="station" id="s6" data-title="Deciding without computing" data-short="Going further" data-optional>
+<section class="station" id="s6" data-strip="Comparison" data-title="Deciding without computing" data-short="Going further" data-optional>
   <p class="kicker">Station 6 · Comparison <span class="badge">Going further</span></p>
   <h2>Deciding without computing</h2>
   <p class="time">Optional · 10 to 15 minutes. Comparison for integrals goes beyond the AP exam, but this exact idea is the Integral Test for series in February.</p>
   <p class="lede">\(\int_1^{\infty} e^{-x^2}\,dx\) has no antiderivative you can write down. You can still decide whether it converges, by comparing it to an integral you already understand.</p>
 
-  <div class="widget" data-widget="s6"></div>
+  <div class="widget" data-widget="s6" data-wtitle="Comparison lab"></div>
   <p>Pick a function \(f\), then try each comparison function \(g\). The widget checks which curve is on top and whether \(\int g\) converges, then tells you whether the comparison settles anything.</p>
 
   <div class="callout def">
-    <p class="ttl">The comparison idea</p>
+    <p class="ttl">Key idea · Comparison</p>
     <p>Suppose \(0 \le f(x) \le g(x)\) for all \(x \ge a\).</p>
     <p>If \(\int_a^\infty g\) converges, then \(\int_a^\infty f\) converges. <em>Smaller than finite is finite.</em></p>
     <p>If \(\int_a^\infty f\) diverges, then \(\int_a^\infty g\) diverges. <em>Bigger than infinite is infinite.</em></p>
@@ -686,7 +841,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
 
   <h3>Integrals and sums: the staircase</h3>
   <p>Rectangles of width 1 and height \(\frac{1}{n^p}\) form a staircase whose total area is the sum \(1 + \frac{1}{2^p} + \frac{1}{3^p} + \cdots\). Slide the staircase under (or over) the curve \(y = \frac{1}{x^p}\).</p>
-  <div class="widget" data-widget="s6s"></div>
+  <div class="widget" data-widget="s6s" data-wtitle="The staircase"></div>
   <div class="callout beauty">
     <p class="ttl">Beauty · The Basel problem</p>
     <p>The picture shows \(1 + \frac14 + \frac19 + \frac1{16} + \cdots\) is less than 2: the steps after the first fit under \(\frac{1}{x^2}\), whose tail has area exactly 1. The exact sum stumped Europe's best mathematicians for nearly a century until Leonhard Euler found it in 1734:</p>
@@ -703,12 +858,20 @@ details.teacher summary{cursor:pointer;font-weight:600}
 </section>
 
 <!-- ===================== STATION 7 ===================== -->
-<section class="station" id="s7" data-title="Gabriel's horn" data-short="A paradox">
+<section class="station" id="s7" data-strip="Horn" data-title="Gabriel's horn" data-short="A paradox">
   <p class="kicker">Station 7 · A paradox</p>
   <h2>Gabriel's horn</h2>
   <p class="time">About 8 minutes</p>
   <p class="lede">Revolve the curve \(y = \frac1x\), \(x \ge 1\), about the \(x\)-axis. You get an infinitely long horn. How much paint does it hold, and how much would it take to paint it?</p>
-  <div class="widget" data-widget="s7"></div>
+  <div class="predict" data-pred="p7">
+    <p class="q">If a solid has a finite volume, then its surface area…</p>
+    <ul class="opts">
+      <li data-key="fin">must be finite too, since finite paint fills it, so finite paint can coat it</li>
+      <li data-key="inf">could still be infinite</li>
+      <li data-key="dep">depends on the shape, but it's finite for any shape you could actually build</li>
+    </ul>
+  </div>
+  <div class="widget" data-widget="s7" data-wtitle="Gabriel’s horn, built out to x = b"></div>
 
   <div class="task" data-check="c7a" data-type="classify" data-answer="pi">
     <p class="q">Find the volume of the entire horn.</p>
@@ -730,11 +893,14 @@ details.teacher summary{cursor:pointer;font-weight:600}
   </div>
 
   <div class="callout beauty">
-    <p class="ttl">The painter's paradox</p>
+    <p class="ttl">Mathematical beauty · The painter's paradox</p>
     <p>You can fill the horn with \(\pi\) cubic units of paint, yet no amount of paint could ever coat its inside surface. Evangelista Torricelli found this shape in the 1640s, and it unsettled mathematicians and philosophers of his day.</p>
   </div>
   <div class="reflect talk" data-refl="t7">
     <p class="q">Resolve the paradox with your table. Is it really a contradiction? (Think about how thick a coat of paint has to be, and how wide the horn is far out, say at \(x = 10^{9}\).)</p>
+  </div>
+  <div class="reflect" data-refl="r7">
+    <p class="q">You predicted <span class="recall" data-recall="p7">(no prediction)</span>. Volume used \(\int_1^\infty \frac{dx}{x^2}\) and surface area used \(\int_1^\infty \frac{dx}{x}\). Use the \(p\)-integrals to explain why your intuition about the horn did or didn't hold up.</p>
   </div>
   <div class="callout connect">
     <p class="ttl">Connection · Friday's lesson</p>
@@ -743,7 +909,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
 </section>
 
 <!-- ===================== STATION 8 ===================== -->
-<section class="station" id="s8" data-title="Pitfall gallery" data-short="Checkpoint">
+<section class="station" id="s8" data-strip="Gallery" data-title="Pitfall gallery" data-short="Checkpoint">
   <p class="kicker">Station 8 · Mixed checkpoint</p>
   <h2>Pitfall gallery</h2>
   <p class="time">10 minutes in class; finish any remaining ones at home</p>
@@ -818,14 +984,14 @@ details.teacher summary{cursor:pointer;font-weight:600}
 </section>
 
 <!-- ===================== JOURNAL ===================== -->
-<section class="station" id="s9" data-title="Your journal" data-short="Save &amp; submit">
-  <p class="kicker">Journal</p>
-  <h2>Your journal</h2>
+<section class="station" id="s9" data-strip="Journal" data-title="Your journal" data-short="Save &amp; submit">
+  <p class="kicker" id="jKicker">Discovery journal</p>
+  <h2>Your mathematical notes</h2>
   <p class="lede noprint">Everything you wrote today, in one place. Your work is saved in this browser only, so download or print it before you leave.</p>
-  <div class="btnrow noprint">
-    <button type="button" class="btn primary" id="dlBtn">Download as a text file</button>
-    <button type="button" class="btn" id="printBtn">Print or save as PDF</button>
-    <button type="button" class="btn" id="resetBtn">Start over…</button>
+  <div class="jhead noprint">
+    <button type="button" class="btn primary" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Download as text</button>
+    <button type="button" class="btn" id="printBtn"><svg class="i"><use href="#i-print"/></svg>Print or save as PDF</button>
+    <button type="button" class="btn danger" id="resetBtn"><svg class="i"><use href="#i-reset"/></svg><span>Start over</span></button>
   </div>
   <div id="journal"></div>
 
@@ -843,7 +1009,7 @@ details.teacher summary{cursor:pointer;font-weight:600}
       <tr><td>65–75</td><td>8 · Pitfall gallery</td><td>Exit reflection; rest of gallery with HW 6 and 7</td></tr>
     </table>
     <p>Station 6 (comparison and the staircase) is marked optional: comparison for integrals isn't tested on the AP exam, but it's a strong preview of the Integral Test in Lesson 19 and works well for students who finish early. Station 7 (Gabriel's horn) makes a good opener for Friday's arc length lesson.</p>
-    <p>Progress and writing are stored in each student's browser (no accounts, nothing is sent anywhere). Students submit by downloading the journal or printing it to PDF and uploading to Canvas. A direct link to any station works: add <code>#s3</code> to the address, for example.</p>
+    <p>Each station follows the same predict, explore, check, reflect cycle, shown in the bar at the top. Progress and writing are stored in each student's browser (no accounts, nothing is sent anywhere). Students submit by downloading the journal or printing it to PDF and uploading to Canvas. A direct link to any station works: add <code>#s3</code> to the address, for example.</p>
   </details>
 </section>
 
@@ -921,37 +1087,51 @@ function readAnswer(src){
 }
 function close(a,b){return Math.abs(a-b)<=Math.max(1e-6,0.004*Math.abs(b));}
 
+
 /* ================= icons + callouts ================= */
-const ICON={def:'i-book',pitfall:'i-warn',beauty:'i-star',connect:'i-link'};
+const ico=(id,cls)=>`<svg class="i${cls?' '+cls:''}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const CALL={def:['i-book','Definition'],pitfall:['i-warn','Common pitfall'],beauty:['i-star','Mathematical beauty'],connect:['i-link','Connection']};
+const LABMAP={'pitfall':'Common pitfall','beauty':'Mathematical beauty'};
 document.querySelectorAll('.callout').forEach(c=>{
-  const kind=['def','pitfall','beauty','connect'].find(k=>c.classList.contains(k));
-  const t=c.querySelector('.ttl');if(kind&&t)t.insertAdjacentHTML('afterbegin',`<svg aria-hidden="true"><use href="#${ICON[kind]}"/></svg>`);
+  const kind=Object.keys(CALL).find(k=>c.classList.contains(k));const t=c.querySelector('.ttl');if(!kind||!t)return;
+  const raw=t.innerHTML;const i=raw.indexOf(' · ');
+  let lab=CALL[kind][1],tt=raw;
+  if(i>=0){lab=raw.slice(0,i);tt=raw.slice(i+3);lab=LABMAP[lab.toLowerCase()]||lab;}
+  t.innerHTML=`<span class="lab">${ico(CALL[kind][0])}${lab}</span><span class="tt">${tt}</span>`;
 });
-function head(icon,text){return `<p class="cardhead"><svg aria-hidden="true"><use href="#${icon}"/></svg>${text}</p>`;}
+function head(icon,text,pill){return `<div class="cardhead">${ico(icon)}<span class="ct">${text}</span><span class="pill${pill&&pill.cls?' '+pill.cls:''}">${pill?pill.html:''}</span></div>`;}
+function setPill(el,cls,html){const p=el.querySelector(':scope > .cardhead .pill');if(!p)return;p.className='pill'+(cls?' '+cls:'');p.innerHTML=html||'';}
 
 /* ================= predictions ================= */
 const predictText={};
 function setupPredict(el){
   const id=el.dataset.pred;const opts=[...el.querySelectorAll('.opts li')];
-  el.insertAdjacentHTML('afterbegin',head('i-eye','Predict first'));
+  el.insertAdjacentHTML('afterbegin',head('i-bulb','Predict before you explore',{cls:'info',html:'Safe guess'}));
   const name='pr-'+id;
   opts.forEach(li=>{const k=li.dataset.key;li.innerHTML=`<label><input type="radio" name="${name}" value="${k}"><span>${li.innerHTML}</span></label>`;
     predictText[id+':'+k]=li;});
   const row=document.createElement('div');row.className='btnrow';
-  row.innerHTML='<button type="button" class="btn primary">Lock in my prediction</button>';
+  row.innerHTML='<button type="button" class="btn primary" disabled>Lock in my prediction</button><span class="syntax">There’s no penalty for guessing wrong.</span>';
   const note=document.createElement('p');note.className='locked-note';note.hidden=true;
   el.append(row,note);
   const btn=row.querySelector('button');
   const radios=[...el.querySelectorAll('input[type=radio]')];
-  const mark=()=>radios.forEach(r=>r.closest('label').classList.toggle('sel',r.checked));
+  const mark=()=>{radios.forEach(r=>r.closest('label').classList.toggle('sel',r.checked));const any=radios.some(r=>r.checked);
+    if(!el.classList.contains('locked')){btn.disabled=!any;el.classList.toggle('armed',any);setPill(el,'info',any?'Ready':'Safe guess');}};
   radios.forEach(r=>r.addEventListener('change',mark));
   function lock(k,quiet){
-    radios.forEach(r=>{r.checked=r.value===k;r.disabled=true;});mark();
-    btn.hidden=true;note.hidden=false;note.textContent='Locked in. Keep going to find out.';
-    document.querySelectorAll(`[data-after="${id}"]`).forEach(a=>a.classList.add('shown'));
-    fillRecalls();if(!quiet)refreshWidgets();
+    radios.forEach(r=>{r.checked=r.value===k;r.disabled=true;});
+    el.classList.add('locked');el.classList.remove('armed');
+    opts.forEach(li=>li.classList.toggle('chosen',li.dataset.key===k));
+    radios.forEach(r=>r.closest('label').classList.remove('sel'));
+    row.hidden=true;note.hidden=false;
+    const unlocks=document.querySelectorAll(`[data-after="${id}"]`).length>0;
+    note.innerHTML=ico('i-unlock')+(unlocks?'Exploration unlocked below':'Locked in. Keep going to find out.');
+    setPill(el,'',ico('i-lock')+'Locked');
+    document.querySelectorAll(`[data-after="${id}"]`).forEach(a=>{a.classList.add('shown');if(!quiet)a.classList.add('reveal');});
+    fillRecalls();if(!quiet){refreshWidgets();updateCycle();}
   }
-  btn.addEventListener('click',()=>{const r=radios.find(r=>r.checked);if(!r){note.hidden=false;note.textContent='Choose one first. There’s no penalty for guessing wrong.';return;}
+  btn.addEventListener('click',()=>{const r=radios.find(r=>r.checked);if(!r)return;
     st.pred[id]=r.value;save();lock(r.value);updateProgress();});
   if(st.pred[id])lock(st.pred[id],true);
 }
@@ -964,36 +1144,41 @@ function fillRecalls(){
 /* ================= reflections ================= */
 function setupReflect(el){
   const id=el.dataset.refl;const talk=el.classList.contains('talk');
-  el.insertAdjacentHTML('afterbegin',head(talk?'i-talk':'i-pen',talk?'Talk it over':'Reflect'));
+  el.insertAdjacentHTML('afterbegin',talk?head('i-talk','Talk it over with your table',{cls:'teal',html:'Pause and discuss'}):head('i-pen','Reflect in your journal'));
   const ta=document.createElement('textarea');ta.setAttribute('aria-label',talk?'Notes from your discussion':'Your reflection');
-  ta.placeholder=talk?'Notes from your discussion…':'Write in full sentences…';
+  ta.placeholder=talk?'Jot down your table’s shared thinking…':'Write in full sentences…';
   ta.value=st.refl[id]||'';
-  const sv=document.createElement('div');sv.className='saved';
-  el.append(ta,sv);
+  el.append(ta);
+  const savedPill=()=>{if(talk)return;setPill(el,(st.refl[id]||'').trim()?'ok':'',(st.refl[id]||'').trim()?ico('i-check')+'Saved':'');};
+  savedPill();
   let t=null;
-  ta.addEventListener('input',()=>{st.refl[id]=ta.value;save();sv.textContent='Saving…';clearTimeout(t);t=setTimeout(()=>{sv.textContent='Saved in this browser';updateProgress();},500);});
+  ta.addEventListener('input',()=>{st.refl[id]=ta.value;save();if(!talk)setPill(el,'quiet','Saving…');clearTimeout(t);
+    t=setTimeout(()=>{if(talk)setPill(el,'teal',(st.refl[id]||'').trim()?ico('i-check')+'Notes saved':'Pause and discuss');else savedPill();updateProgress();},500);});
+  if(talk&&(st.refl[id]||'').trim())setPill(el,'teal',ico('i-check')+'Notes saved');
 }
 
 /* ================= checks ================= */
 const checks={};
 function setupCheck(el){
   const id=el.dataset.check,type=el.dataset.type;
-  el.insertAdjacentHTML('afterbegin',head('i-check','Check yourself'));
+  el.insertAdjacentHTML('afterbegin',head('i-checkc','Check yourself'));
   const fbs=[...el.querySelectorAll(':scope > .fb')];
   const hint=el.querySelector(':scope > .hint'),sol=el.querySelector(':scope > .sol');
-  const out=document.createElement('div');out.className='feedback';out.setAttribute('aria-live','polite');
-  const extra=document.createElement('div');
+  const box=document.createElement('div');box.className='feedback empty';box.setAttribute('aria-live','polite');
+  const out=document.createElement('div');const extra=document.createElement('div');extra.className='fbx';
+  box.append(out,extra);
   const S=st.checks[id]||(st.checks[id]={status:'',tries:0,val:null});
   let ui={};
   const ansAttr=el.dataset.answer;
+  const goBtn='<button type="button" class="btn primary" data-go>Check answer</button>';
   if(type==='value'||type==='classify'){
     const wrap=document.createElement('div');
-    let html='';
-    if(type==='classify')html+=`<div class="seg" role="group" aria-label="Converges or diverges"><button type="button" data-c="conv" aria-pressed="false">Converges</button><button type="button" data-c="div" aria-pressed="false">Diverges</button></div>`;
     const hasVal=type==='value'||!('novalue' in el.dataset);
-    html+=`<div class="answer" style="margin-top:${type==='classify'?'10px':'0'}"${type==='classify'?' hidden':''}>`+
-      (hasVal?`<label class="syntax" for="in-${id}">${type==='classify'?'Value:':'Answer:'}</label><input type="text" id="in-${id}" spellcheck="false" autocomplete="off" placeholder="${type==='value'?'e.g. 1/2, pi, inf':'e.g. 1/2, pi/2, 3+ln(2)'}">`:'')+
-      `</div><div class="btnrow"><button type="button" class="btn primary" data-go>Check</button><span class="syntax">${hasVal?'Exact answers or decimals are fine: 1/3, pi/4, sqrt(2), ln(2), 2^(1/3).':''}</span></div>`;
+    let html='<div class="ctlrow">';
+    if(type==='classify')html+=`<div class="seg" role="group" aria-label="Converges or diverges"><button type="button" data-c="conv" aria-pressed="false">Converges</button><button type="button" data-c="div" aria-pressed="false">Diverges</button></div>`;
+    html+=`<div class="answer"${type==='classify'?' hidden':''}>`+
+      (hasVal?`<label class="sr" for="in-${id}">${type==='classify'?'Value':'Answer'}</label><input type="text" id="in-${id}" spellcheck="false" autocomplete="off" placeholder="${type==='value'?'Exact value, or inf':'Exact value'}">`:'')+
+      `</div>${goBtn}</div>`+(hasVal?`<p class="syntax" style="margin:8px 0 0">Exact answers or decimals: 1/3, pi/4, sqrt(2), ln(2), 2^(1/3).</p>`:'');
     wrap.innerHTML=html;el.append(wrap);
     ui.inp=wrap.querySelector('input');ui.ans=wrap.querySelector('.answer');ui.seg=wrap.querySelector('.seg');ui.go=wrap.querySelector('[data-go]');ui.hasVal=hasVal;
     ui.choice=null;
@@ -1006,43 +1191,43 @@ function setupCheck(el){
     lis.forEach(li=>{li.innerHTML=`<label><input type="${type==='choice'?'radio':'checkbox'}" name="ck-${id}" value="${li.dataset.key}"><span>${li.innerHTML}</span></label>`;});
     ui.inputs=[...el.querySelectorAll('.opts input')];
     ui.inputs.forEach(r=>r.addEventListener('change',()=>ui.inputs.forEach(x=>{const l=x.closest('label');l.classList.toggle('sel',x.checked);l.classList.remove('ok','no');})));
-    const row=document.createElement('div');row.className='btnrow';row.innerHTML='<button type="button" class="btn primary" data-go>Check</button>';el.append(row);ui.go=row.querySelector('button');
+    const row=document.createElement('div');row.className='btnrow';row.innerHTML=goBtn;el.append(row);ui.go=row.querySelector('button');
   }else if(type==='table'){
     const cells=[...el.querySelectorAll('.cells li')];const ul=el.querySelector('.cells');
     const row=document.createElement('div');row.className='tblrow';
-    cells.forEach((li,i)=>{const lab=document.createElement('label');lab.innerHTML=li.innerHTML+' <input type="text" spellcheck="false" autocomplete="off" aria-label="value">';lab.querySelector('input').dataset.answer=li.dataset.answer;row.append(lab);});
+    cells.forEach(li=>{const lab=document.createElement('label');lab.innerHTML=li.innerHTML+' <input type="text" spellcheck="false" autocomplete="off" aria-label="value">';lab.querySelector('input').dataset.answer=li.dataset.answer;row.append(lab);});
     ul.replaceWith(row);ui.inputs=[...row.querySelectorAll('input')];
-    const br=document.createElement('div');br.className='btnrow';br.innerHTML='<button type="button" class="btn primary" data-go>Check</button>';el.append(br);ui.go=br.querySelector('button');
+    const br=document.createElement('div');br.className='btnrow';br.innerHTML=goBtn;el.append(br);ui.go=br.querySelector('button');
   }
-  el.append(out,extra);
+  el.append(box);
   const fbFor=w=>fbs.find(f=>f.dataset.when===w);
   const numFb=v=>fbs.find(f=>{const w=f.dataset.when;if(!/^[-0-9.]/.test(w))return false;const n=Number(w);return isFinite(n)&&close(v,n);});
-  function show(kind,msgEl,lead){
-    out.className='feedback '+(kind==='right'?'right':kind==='shown'?'shown':'wrong');
-    const verdict=kind==='right'?'Correct.':kind==='shown'?'Solution shown.':'Not yet.';
+  let kind='';
+  function sync(){box.className='feedback '+(kind||(extra.children.length?'idle':'empty'));}
+  function show(k,msgEl,lead){
+    kind=k==='right'?'right':k==='shown'?'shown':'wrong';
+    const verdict=k==='right'?'Correct.':k==='shown'?'Solution shown.':'Not yet.';
     out.innerHTML=`<p><span class="verdict">${verdict}</span> ${lead||''}</p>`+(msgEl?msgEl.innerHTML:'');
+    sync();
   }
+  const mkBtn=(t,fn,cls)=>{const b=document.createElement('button');b.type='button';b.className='btn sm'+(cls?' '+cls:'');b.textContent=t;b.addEventListener('click',fn);return b;};
+  const mkBox=(cls,lab,html)=>{const d=document.createElement('div');d.className=cls+' reveal';d.innerHTML=`<span class="boxlab">${lab}</span>${html}`;return d;};
   function renderExtras(){
     extra.innerHTML='';
     if(S.status==='right'||S.status==='shown'){
-      if(sol&&S.status==='shown'){extra.innerHTML=`<div class="solbox">${sol.innerHTML}</div>`;}
-      else if(sol&&S.status==='right'){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='See a worked solution';
-        b.addEventListener('click',()=>{b.replaceWith(Object.assign(document.createElement('div'),{className:'solbox',innerHTML:sol.innerHTML}));});
-        const r=document.createElement('div');r.className='btnrow';r.append(b);extra.append(r);}
-      return;
+      if(sol&&S.status==='shown')extra.append(mkBox('solbox','Worked solution',sol.innerHTML));
+      else if(sol&&S.status==='right'){const b=mkBtn('See a worked solution',()=>b.replaceWith(mkBox('solbox','Worked solution',sol.innerHTML)));extra.append(b);}
+      sync();return;
     }
-    const r=document.createElement('div');r.className='btnrow';
-    if(hint&&S.tries>=1){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Show a hint';
-      b.addEventListener('click',()=>{b.replaceWith(Object.assign(document.createElement('div'),{className:'hintbox',innerHTML:hint.innerHTML}));});r.append(b);}
-    if(S.tries>=2){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=sol?'Show the solution':'Show the answer';
-      b.addEventListener('click',()=>{S.status='shown';save();revealAnswer();show('shown',null);renderExtras();updateProgress();});r.append(b);}
-    if(r.children.length)extra.append(r);
+    if(hint&&S.tries>=1){const b=mkBtn('Show a hint',()=>b.replaceWith(mkBox('hintbox','Hint',hint.innerHTML)));extra.append(b);}
+    if(S.tries>=2){extra.append(mkBtn(sol?'Show the solution':'Show the answer',()=>{S.status='shown';save();revealAnswer();show('shown',null);renderExtras();lockIfDone();updateProgress();},'primary'));}
+    sync();
   }
   function revealAnswer(){
     if(type==='choice'||type==='multi'){
       el.querySelectorAll('.opts li').forEach(li=>{const inp=li.querySelector('input');const l=li.querySelector('label');
         l.classList.remove('sel','no');if('correct' in li.dataset){inp.checked=true;l.classList.add('ok');}else inp.checked=false;});
-    }else if(type==='table'){ui.inputs.forEach(i=>{i.value=i.dataset.answer;});}
+    }else if(type==='table'){ui.inputs.forEach(i=>{i.value=i.dataset.answer;i.className='good';});}
     else{
       const div=ansAttr==='div',conv=ansAttr==='conv';
       if(ui.seg){ui.seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===(div?'div':'conv'))));ui.choice=div?'div':'conv';ui.ans.hidden=div||!ui.hasVal;}
@@ -1057,6 +1242,7 @@ function setupCheck(el){
       el.querySelectorAll('input').forEach(i=>i.disabled=true);
       if(ui.seg)ui.seg.querySelectorAll('button').forEach(b=>b.disabled=true);
     }
+    pillUpdate();
   }
   function grade(){
     if(S.status==='right'||S.status==='shown')return;
@@ -1074,7 +1260,7 @@ function setupCheck(el){
       msg=ok?fbFor('right'):fbFor('any');
     }else if(type==='table'){
       let bad=0;value=ui.inputs.map(i=>i.value);
-      ui.inputs.forEach(i=>{const a=readAnswer(i.value);const good=a.kind==='num'&&close(a.v,Number(i.dataset.answer));i.style.borderColor=good?'var(--good)':'var(--hot)';if(!good)bad++;});
+      ui.inputs.forEach(i=>{const a=readAnswer(i.value);const good=a.kind==='num'&&close(a.v,Number(i.dataset.answer));i.className=good?'good':'bad';if(!good)bad++;});
       ok=bad===0;lead=ok?'':`${bad} of ${ui.inputs.length} still need work.`;msg=ok?fbFor('right'):fbFor('any');
     }else{
       const truth=ansAttr==='div'?{kind:'div'}:ansAttr==='conv'?{kind:'conv'}:{kind:'num',v:evalExpr(ansAttr)};
@@ -1087,11 +1273,11 @@ function setupCheck(el){
           if(said.kind==='div')said={kind:'div'};}
       }else{said=readAnswer(ui.inp.value);if(said.kind==='empty'){show('wrong',null,'Enter an answer first.');return;}}
       if(said.kind==='bad'){show('wrong',null,'I couldn’t read that answer. Try a number or an expression like 1/2, pi/4, 3+2^(1/3), or inf.');return;}
-      value=ui.inp?ui.inp.value:'';value=(ui.choice||'')+'|'+value;
+      value=(ui.choice||'')+'|'+(ui.inp?ui.inp.value:'');
       if(truth.kind==='div'){ok=said.kind==='div';if(!ok){msg=(said.kind==='num'&&numFb(said.v))||fbFor('conv')||fbFor('any');}}
       else if(truth.kind==='conv'){ok=said.kind==='conv';if(!ok)msg=fbFor('div')||fbFor('any');}
       else{
-        if(said.kind==='div'){ok=false;msg=fbFor('div')||fbFor('any');lead=type==='classify'?'':'';}
+        if(said.kind==='div'){ok=false;msg=fbFor('div')||fbFor('any');}
         else{ok=close(said.v,truth.v);if(!ok){msg=numFb(said.v)||fbFor('any');if(!msg)lead=type==='classify'?'It does converge, but not to that value.':'';}}
       }
       if(ok)msg=fbFor('right');
@@ -1101,44 +1287,94 @@ function setupCheck(el){
     else{S.tries++;S.status='';show('wrong',msg,lead);}
     save();renderExtras();lockIfDone();updateProgress();
   }
+  function pillUpdate(){
+    if(S.status==='right')setPill(el,'ok',ico('i-check')+'Correct');
+    else if(S.status==='shown')setPill(el,'','Solution shown');
+    else{const sec=el.closest('section');const all=[...sec.querySelectorAll('[data-check]')];setPill(el,'quiet',`Check ${all.indexOf(el)+1} of ${all.length}`);}
+  }
   ui.go.addEventListener('click',grade);
-  // restore
   if(S.status==='right'||S.status==='shown'){revealAnswer();show(S.status,S.status==='right'?fbFor('right'):null);}
   renderExtras();lockIfDone();
   checks[id]=S;
 }
 
-/* ================= stations + nav ================= */
+/* ================= stations, nav, cycle ================= */
 const stations=[...document.querySelectorAll('section.station')];
+const numbered=stations.filter(s=>s.id!=='s9');
+function isDone(id){const c=st.checks[id];return !!c&&(c.status==='right'||c.status==='shown');}
 function stationStats(sec){
   const cks=[...sec.querySelectorAll('[data-check]')].map(e=>e.dataset.check);
-  const done=cks.filter(id=>st.checks[id]&&(st.checks[id].status==='right'||st.checks[id].status==='shown')).length;
+  const done=cks.filter(isDone).length;
   const refl=[...sec.querySelectorAll('[data-refl]')].map(e=>e.dataset.refl);
   const wrote=refl.filter(id=>(st.refl[id]||'').trim().length>0).length;
   const preds=[...sec.querySelectorAll('[data-pred]')].map(e=>e.dataset.pred);
   const pd=preds.filter(id=>st.pred[id]).length;
-  return {cks:cks.length,done,refl:refl.length,wrote,preds:preds.length,pd};
+  const complete=done===cks.length&&wrote===refl.length&&pd===preds.length;
+  return {cks:cks.length,done,refl:refl.length,wrote,preds:preds.length,pd,complete};
 }
 function buildNav(){
   const ol=$('navList');ol.innerHTML='';
-  stations.forEach((s,i)=>{const li=document.createElement('li');
-    const n=s.id==='s9'?'✎':String(i);
-    li.innerHTML=`<button type="button" data-go="${s.id}"><span class="num">${n}</span><span>${s.dataset.title}<span class="tag">${s.dataset.short}</span></span><span class="prog"></span></button>`;
+  stations.forEach((s,i)=>{const li=document.createElement('li');const jr=s.id==='s9';if(jr)li.className='jr';
+    li.innerHTML=`<button type="button" data-go="${s.id}"><span class="bdg">${jr?ico('i-book'):i}</span>`+
+      `<span class="tx"><span class="t1">${jr?'Journal':i+' · '+s.dataset.title}</span><span class="t2"></span></span><span class="strip">${jr?'Journal':i+' · '+s.dataset.strip}</span></button>`;
     li.querySelector('button').addEventListener('click',()=>go(s.id,true));ol.append(li);});
 }
 function updateProgress(){
-  let tot=0,done=0;
-  stations.forEach(s=>{const k=stationStats(s);const b=document.querySelector(`[data-go="${s.id}"]`);if(!b)return;
-    const prog=b.querySelector('.prog');
-    if(s.id==='s9'){prog.textContent='';return;}
+  let tot=0,done=0,stDone=0;
+  stations.forEach((s,i)=>{const k=stationStats(s);const b=document.querySelector(`[data-go="${s.id}"]`);if(!b)return;
+    const li=b.parentElement,t2=b.querySelector('.t2'),bdg=b.querySelector('.bdg');
+    if(s.id==='s9'){t2.textContent='All written responses';return;}
     if(!('optional' in s.dataset)){tot+=k.cks;done+=k.done;}
-    prog.textContent=k.cks?`${k.done}/${k.cks}`:'';
-    const complete=k.done===k.cks&&k.wrote===k.refl&&k.pd===k.preds;
-    b.parentElement.classList.toggle('done',complete);
-    b.title=`${k.done} of ${k.cks} checks, ${k.wrote} of ${k.refl} reflections`;});
+    if(k.complete)stDone++;
+    li.classList.toggle('done',k.complete);
+    bdg.innerHTML=k.complete&&b.getAttribute('aria-current')!=='step'?ico('i-check'):String(i);
+    t2.innerHTML=(k.cks?`${k.done}/${k.cks} checks done`:`${k.pd}/${k.preds} predictions locked`)+('optional' in s.dataset?' <span class="tag">Going further</span>':'');
+    b.setAttribute('aria-label',`Station ${i}: ${s.dataset.title}. ${k.done} of ${k.cks} checks, ${k.wrote} of ${k.refl} reflections${k.complete?', complete':''}`);});
   $('totProg').textContent=`${done} of ${tot}`;$('totBar').style.width=(tot?100*done/tot:0)+'%';
+  $('doneCount').textContent=`${stDone} / ${numbered.length} done`;
   if(document.querySelector('#s9.on'))buildJournal();
+  updateCycle();
 }
+const PH=[['predict','Predict','.predict'],['explore','Explore','.widget'],['check','Check','.task'],['reflect','Reflect','.reflect']];
+st.seen=st.seen||{};
+function blockDone(el){
+  if(el.matches('.predict'))return !!st.pred[el.dataset.pred];
+  if(el.matches('.widget'))return !!st.seen[el.dataset.widget];
+  if(el.matches('.task'))return isDone(el.dataset.check);
+  if(el.matches('.reflect'))return !!(st.refl[el.dataset.refl]||'').trim();
+  return false;
+}
+const vis=el=>el.offsetParent!==null;
+function cur(){return stations.find(s=>s.classList.contains('on'));}
+function phaseBlocks(sec,sel){return [...sec.querySelectorAll(sel)];}
+function updateCycle(){
+  const sec=cur();const box=$('cycleIn');if(!sec||!box)return;
+  if(sec.id==='s9'){$('cycle').hidden=true;return;}$('cycle').hidden=false;
+  const idx=stations.indexOf(sec);
+  // the phase of the last block that has scrolled into the top part of the screen
+  const blocks=[...sec.querySelectorAll('.predict,.widget,.task,.reflect')].filter(vis);
+  const line=window.innerHeight*.4;let now=null;
+  for(const b of blocks){if(b.getBoundingClientRect().top<line)now=PH.find(p=>b.matches(p[2]))[0];}
+  if(!now&&blocks[0])now=PH.find(p=>blocks[0].matches(p[2]))[0];
+  let html=`<span class="lab">Station ${idx} cycle:</span>`;let n=0;
+  PH.forEach(([key,name,sel])=>{const all=phaseBlocks(sec,sel);if(!all.length)return;
+    const done=all.every(blockDone);n++;
+    html+=(n>1?'<span class="sep" aria-hidden="true">·</span>':'')+`<button type="button" class="step${done?' done':key===now?' now':''}" data-ph="${key}"${key===now?' aria-current="step"':''}>${done?ico('i-check'):''}${n}. ${name}</button>`;});
+  const t=sec.querySelector('.time');if(t&&t.dataset.mins)html+=`<span class="mins">~${t.dataset.mins} min</span>`;
+  box.innerHTML=html;
+  box.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>{
+    const sel=PH.find(p=>p[0]===b.dataset.ph)[2];const all=phaseBlocks(sec,sel).filter(vis);
+    const target=all.find(x=>!blockDone(x))||all[0];
+    if(!target){const hidden=phaseBlocks(sec,sel)[0];const gate=hidden&&hidden.closest('[data-after]');
+      const p=gate&&sec.querySelector(`[data-pred="${gate.dataset.after}"]`);if(p)p.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    target.scrollIntoView({behavior:'smooth',block:'start'});}));
+}
+let cyT=0;window.addEventListener('scroll',()=>{if(cyT)return;cyT=requestAnimationFrame(()=>{cyT=0;updateCycle();});},{passive:true});
+document.querySelectorAll('.time').forEach(t=>{
+  const m=t.textContent.match(/^About (\d+) minutes$/);
+  if(m){t.dataset.mins=m[1];return;}
+  t.classList.add('note');const r=t.textContent.match(/(\d+)(?:\s*(?:to|–)\s*(\d+))?\s*minutes/);if(r)t.dataset.mins=r[2]?r[1]+'–'+r[2]:r[1];
+});
 function go(id,scroll){
   if(!document.getElementById(id))id='s0';
   stations.forEach(s=>s.classList.toggle('on',s.id===id));
@@ -1146,14 +1382,16 @@ function go(id,scroll){
   st.station=id;save();
   if(history.replaceState)history.replaceState(null,'','#'+id);
   if(id==='s9')buildJournal();
-  refreshWidgets();
-  if(scroll){const m=$('main');const y=m.getBoundingClientRect().top+window.scrollY-10;if(window.scrollY>y)window.scrollTo({top:y});}
+  refreshWidgets();updateProgress();
+  const cb=document.querySelector(`[data-go="${id}"]`);if(cb&&cb.scrollIntoView&&window.innerWidth<1024)cb.scrollIntoView({block:'nearest',inline:'center'});
+  if(scroll)window.scrollTo({top:0});
 }
 stations.forEach((s,i)=>{
   const nav=document.createElement('div');nav.className='station-nav';
   const prev=stations[i-1],next=stations[i+1];
-  nav.innerHTML=(prev?`<button type="button" class="btn" data-to="${prev.id}">← ${prev.dataset.title}</button>`:'<span></span>')+
-    (next?`<button type="button" class="btn primary" data-to="${next.id}">${next.dataset.title} →</button>`:'');
+  const nextLabel=next&&next.id==='s9'?'Finish and open your journal':next?'Next: '+next.dataset.title:'';
+  nav.innerHTML=(prev?`<button type="button" class="btn" data-to="${prev.id}">${ico('i-left')}Previous: ${prev.id==='s9'?'Journal':prev.dataset.title}</button>`:'<span></span>')+
+    (next?`<button type="button" class="btn primary" data-to="${next.id}">${nextLabel}${ico(next.id==='s9'?'i-book':'i-right')}</button>`:'');
   nav.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.to,true)));
   s.append(nav);
 });
@@ -1166,38 +1404,48 @@ function journalItems(){
     s.querySelectorAll('[data-pred],[data-refl]').forEach(el=>{
       const q=el.querySelector('.q');if(!q)return;
       if(el.dataset.pred){const k=st.pred[el.dataset.pred];const li=k&&predictText[el.dataset.pred+':'+k];
-        list.push({kind:'Prediction',q:plainText(q),a:li?plainText(li.querySelector('span')||li):''});}
-      else list.push({kind:el.classList.contains('talk')?'Talk it over':'Reflection',q:plainText(q),a:(st.refl[el.dataset.refl]||'').trim()});
+        const sp=li&&(li.querySelector('span')||li);list.push({kind:'Prediction',q:plainText(q),qh:q.innerHTML,a:sp?plainText(sp):'',ah:sp?sp.innerHTML:''});}
+      else list.push({kind:el.classList.contains('talk')?'Table discussion note':'Reflection',q:plainText(q),qh:q.innerHTML,a:(st.refl[el.dataset.refl]||'').trim()});
     });
     const k=stationStats(s);
-    items.push({title:`Station ${i}: ${s.dataset.title}`,list,score:k.cks?`${k.done} of ${k.cks} checks complete`:''});
+    const status=k.complete?'Complete':(k.done||k.wrote||k.pd)?'In progress':'Not started';
+    items.push({title:`Station ${i} · ${s.dataset.title}`,list,score:k.cks?`${k.done} of ${k.cks} checks complete`:'',status,complete:k.complete});
   });
   return items;
 }
 function buildJournal(){
   const box=$('journal');const items=journalItems();
   const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  box.innerHTML=`<p><strong>${esc(st.name||'(add your name at the top)')}</strong> · Improper integrals</p>`+
-    items.map(it=>`<h3>${esc(it.title)}</h3>${it.score?`<p class="syntax">${it.score}</p>`:''}`+
-      it.list.map(x=>`<div class="journal-item"><div class="jq">${x.kind}: ${esc(x.q)}</div><div class="ja${x.a?'':' empty'}">${x.a?esc(x.a):'(nothing written yet)'}</div></div>`).join('')).join('');
+  $('jKicker').textContent='Discovery journal'+(st.name?' · '+st.name:'');
+  box.innerHTML=(st.name?'':'<p class="syntax noprint">Add your name at the top so your teacher knows whose journal this is.</p>')+
+    items.map(it=>`<div class="jcard"><div class="jt"><h3>${esc(it.title)}</h3><span class="st${it.complete?' ok':''}">${it.status}${it.score?' · '+it.score:''}</span></div>`+
+      it.list.map(x=>`<div class="jitem${x.kind==='Prediction'?' pred':''}"><div class="jl">${x.kind}</div><div class="jq">${x.qh}</div><div class="ja${x.a?'':' empty'}">${x.ah||(x.a?esc(x.a):'(nothing written yet)')}</div></div>`).join('')+'</div>').join('');
 }
 $('dlBtn').addEventListener('click',()=>{
   const items=journalItems();
   let t=`Improper integrals journal\nName: ${st.name||''}\nSaved: ${new Date().toLocaleString()}\n`;
-  items.forEach(it=>{t+=`\n==== ${it.title} ====\n`+(it.score?it.score+'\n':'');it.list.forEach(x=>{t+=`\n[${x.kind}] ${x.q}\n${x.a||'(nothing written yet)'}\n`;});});
+  items.forEach(it=>{t+=`\n==== ${it.title} (${it.status}${it.score?', '+it.score:''}) ====\n`;it.list.forEach(x=>{t+=`\n[${x.kind}] ${x.q}\n${x.a||'(nothing written yet)'}\n`;});});
   const nm=(st.name||'').replace(/[^A-Za-z0-9 _-]/g,'').trim();
   const blob=new Blob([t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download=`Improper integrals journal${nm?' - '+nm:''}.txt`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 });
 $('printBtn').addEventListener('click',()=>{buildJournal();window.print();});
 let resetArm=false;
-$('resetBtn').addEventListener('click',e=>{
-  if(!resetArm){resetArm=true;e.target.textContent='Click again to erase everything';e.target.style.borderColor='var(--hot)';
-    setTimeout(()=>{resetArm=false;e.target.textContent='Start over…';e.target.style.borderColor='';},4000);return;}
+$('resetBtn').addEventListener('click',()=>{
+  const sp=$('resetBtn').querySelector('span');
+  if(!resetArm){resetArm=true;sp.textContent='Click again to erase everything';
+    setTimeout(()=>{resetArm=false;sp.textContent='Start over';},4000);return;}
   try{localStorage.removeItem(KEY);}catch(err){}location.hash='s0';location.reload();
 });
 $('nameIn').value=st.name||'';
-$('nameIn').addEventListener('input',e=>{st.name=e.target.value;save();});
+$('nameIn').addEventListener('input',e=>{st.name=e.target.value;save();if(document.querySelector('#s9.on'))buildJournal();});
+
+/* ================= light / dark toggle ================= */
+function isDark(){const t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
+function themeIcon(){const d=isDark();$('themeBtn').innerHTML=ico(d?'i-sun':'i-moon');$('themeBtn').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}
+$('themeBtn').addEventListener('click',()=>{const next=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',next);
+  try{localStorage.setItem('ii-theme',next);}catch(e){}themeIcon();refreshWidgets();});
+themeIcon();
 
 /* ================= canvas plotting ================= */
 function colors(){const cs=getComputedStyle(document.documentElement);const g=n=>cs.getPropertyValue(n).trim();
@@ -1240,7 +1488,7 @@ function frame(cv,o){
   ctx.strokeStyle=c.muted;ctx.lineWidth=1.2;ctx.beginPath();
   const ay=y0<=0&&y1>=0?Y(0):pad.t+ph,ax=x0<=0&&x1>=0?X(0):pad.l;
   ctx.moveTo(pad.l,ay);ctx.lineTo(pad.l+pw,ay);ctx.moveTo(ax,pad.t);ctx.lineTo(ax,pad.t+ph);ctx.stroke();
-  ctx.fillStyle=c.muted;ctx.font='11px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='top';
+  ctx.fillStyle=c.muted;ctx.font='11px "JetBrains Mono",ui-monospace,monospace';ctx.textAlign='center';ctx.textBaseline='top';
   const lbl=v=>{const s=Math.abs(v)<1e-9?'0':(Math.abs(v)>=10000?v.toExponential(0).replace('e+',' e'):String(parseFloat(v.toPrecision(4))));return s.replace('-','−');};
   for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx){if(Math.abs(x)<1e-9&&y0<0)continue;ctx.fillText(o.xfmt?o.xfmt(x):lbl(x),X(x),Math.min(ay+4,pad.t+ph+4));}
   ctx.textAlign='right';ctx.textBaseline='middle';
@@ -1287,13 +1535,17 @@ function wstate(id,def){if(!st.w[id])st.w[id]=def;else st.w[id]=Object.assign({}
 const logB=v=>Math.pow(10,v);
 function snapPow(v,step){const r=Math.round(v);return Math.abs(v-r)<(step||0.04)?r:v;}
 
-window.__II={$,st,save,tex,fmt,frame,curve,shade,vline,label,simpson,colors,alpha,widgets,ctlRange,segHTML,wstate,logB,snapPow,renderMath,refreshWidgets,evalExpr,readAnswer,close,updateProgress};
+function setChip(id,cls,text){const w=widgets[id];if(!w)return;const c=w.el.querySelector('.whead .chip');if(!c)return;c.hidden=!text;c.className='chip '+(cls||'');c.textContent=text||'';}
+window.__II={setChip,$,st,save,tex,fmt,frame,curve,shade,vline,label,simpson,colors,alpha,widgets,ctlRange,segHTML,wstate,logB,snapPow,renderMath,refreshWidgets,evalExpr,readAnswer,close,updateProgress};
 
 /* ================= boot pieces that need widgets are in the next script ================= */
 window.__II_setup=function(){
   document.querySelectorAll('[data-pred]').forEach(setupPredict);
   document.querySelectorAll('[data-refl]').forEach(setupReflect);
   document.querySelectorAll('[data-check]').forEach(setupCheck);
+  document.querySelectorAll('[data-widget]').forEach(w=>{const id=w.dataset.widget;
+    const mark=()=>{if(st.seen[id])return;st.seen[id]=true;save();updateCycle();};
+    ['input','change','click','pointerdown'].forEach(ev=>w.addEventListener(ev,mark));});
   fillRecalls();buildNav();
   const h=(location.hash||'').slice(1);
   go(document.getElementById(h)&&/^s\d$/.test(h)?h:(st.station||'s0'),false);
@@ -1301,7 +1553,7 @@ window.__II_setup=function(){
 };
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^s\d$/.test(h)&&st.station!==h)go(h,true);});
 let rz=null;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(refreshWidgets,120);});
-if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',refreshWidgets);}
+if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',()=>{themeIcon();refreshWidgets();});}
 })();
 </script>
 <script>
@@ -1311,7 +1563,11 @@ const I=window.__II;
 const {$,st,save,tex,fmt,frame,curve,shade,vline,label,simpson,colors,alpha,widgets,ctlRange,segHTML,wstate,logB,snapPow}=I;
 const PI=Math.PI;
 const W=id=>document.querySelector(`[data-widget="${id}"]`);
-function mount(id,html,draw){const el=W(id);if(!el)return null;el.innerHTML=html;widgets[id]={el,draw};return el;}
+function mount(id,html,draw){const el=W(id);if(!el)return null;el.innerHTML=html;
+  const hd=document.createElement('div');hd.className='whead';hd.innerHTML=`<div class="wtitle">${el.dataset.wtitle||''}</div><span class="chip" hidden></span>`;
+  const lg=el.querySelector('.legend');if(lg)hd.append(lg);
+  const cv=el.querySelector('canvas');if(cv){const p=document.createElement('div');p.className='plot';cv.replaceWith(p);p.append(cv);}
+  el.prepend(hd);widgets[id]={el,draw};return el;}
 function pressSeg(el,key,val){el.querySelectorAll(`[data-${key}]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(val))));}
 const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function bTxt(b){const e=Math.log10(b);if(Math.abs(e-Math.round(e))<1e-9&&e>=2)return '10<sup>'+Math.round(e)+'</sup>';return fmt(b,4);}
@@ -1328,7 +1584,7 @@ function(){
   vline(F,1,c.muted,[3,4]);
   curve(F,x=>1/x,0.05,11,c.focus,2.2);curve(F,x=>1/(x*x),0.05,11,c.region,2.6);
   label(F,2.2,1/2.2+.1,'y = 1/x',c.focus);label(F,1.35,1/(1.35*1.35)+.12,'y = 1/x²',c.region);
-  label(F,{px:F.W-20},{px:F.Y(.3)},'continues forever →',c.muted,'right','middle','13px system-ui,sans-serif');
+  label(F,{px:F.W-20},{px:F.Y(.3)},'continues forever →',c.muted,'right','middle','13px "DM Sans",system-ui,sans-serif');
   F.done();
 });
 
@@ -1388,8 +1644,8 @@ function(){
     const f=x=>Math.pow(x,-p);
     const cv=el.querySelector('canvas');
     const F=inf?frame(cv,{x:[0,10],y:[0,2.2],ratio:.42,minH:210,maxH:340}):frame(cv,{x:[0,2.4],y:[0,6],ratio:.42,minH:210,maxH:340});
-    if(inf){shade(F,f,1,10.2,c.region,null,null,.36);label(F,{px:F.W-20},{px:F.Y(1.6)},'continues forever →',c.muted,'right','middle','13px system-ui,sans-serif');}
-    else{shade(F,f,1e-4,1,c.region,null,null,.36);label(F,{px:F.X(.06)},{px:F.pad.t+10},'↑ forever',c.muted,'left','middle','13px system-ui,sans-serif');}
+    if(inf){shade(F,f,1,10.2,c.region,null,null,.36);label(F,{px:F.W-20},{px:F.Y(1.6)},'continues forever →',c.muted,'right','middle','13px "DM Sans",system-ui,sans-serif');}
+    else{shade(F,f,1e-4,1,c.region,null,null,.36);label(F,{px:F.X(.06)},{px:F.pad.t+10},'↑ forever',c.muted,'left','middle','13px "DM Sans",system-ui,sans-serif');}
     vline(F,1,c.muted,[3,4]);
     curve(F,x=>1/x,.01,12,alpha(c.ink,.45),1.4,[5,4]);
     curve(F,f,.002,12,c.region,2.6);
@@ -1401,13 +1657,13 @@ function(){
       html+=`<div class="big">${one?tex('\\int_1^{b}\\frac{dx}{x} = \\ln b'):tex('\\int_1^{b}x^{-'+p.toFixed(2).replace(/\.?0+$/,'')+'}\\,dx = \\frac{b^{1-p}-1}{1-p}')}</div>`;
       [10,1e3,1e6].forEach(b=>{html+=`<div class="stat"><span class="k">b = ${bTxt(b)}</span><b>${fmt(A(b),7)}</b></div>`;});
       const conv=p>1+1e-9;
-      html+=`<div class="stat"><span class="k">as b → ∞</span><b>${conv?fmt(1/(p-1),5):'∞'}</b></div><span class="chip ${conv?'conv':'div'}">${conv?'Converges':'Diverges'}</span>`;
+      html+=`<div class="stat"><span class="k">as b → ∞</span><b>${conv?fmt(1/(p-1),5):'∞'}</b></div>`;I.setChip('s2',conv?'conv':'div',conv?'Converges':'Diverges');
     }else{
       const A=e=>one?-Math.log(e):(1-Math.pow(e,1-p))/(1-p);
       html+=`<div class="big">${one?tex('\\int_{\\varepsilon}^{1}\\frac{dx}{x} = -\\ln \\varepsilon'):tex('\\int_{\\varepsilon}^{1}x^{-'+p.toFixed(2).replace(/\.?0+$/,'')+'}\\,dx = \\frac{1-\\varepsilon^{1-p}}{1-p}')}</div>`;
       [[.1,'0.1'],[1e-3,'10<sup>−3</sup>'],[1e-6,'10<sup>−6</sup>']].forEach(([e,t])=>{html+=`<div class="stat"><span class="k">ε = ${t}</span><b>${fmt(A(e),7)}</b></div>`;});
       const conv=p<1-1e-9;
-      html+=`<div class="stat"><span class="k">as ε → 0⁺</span><b>${conv?fmt(1/(1-p),5):'∞'}</b></div><span class="chip ${conv?'conv':'div'}">${conv?'Converges':'Diverges'}</span>`;
+      html+=`<div class="stat"><span class="k">as ε → 0⁺</span><b>${conv?fmt(1/(1-p),5):'∞'}</b></div>`;I.setChip('s2',conv?'conv':'div',conv?'Converges':'Diverges');
     }
     $('s2out').innerHTML=html;save();
   });
@@ -1435,7 +1691,7 @@ function(){
     const pts=[[1,0],[1,1]];for(let i=0;i<=400;i++){const x=1+Math.pow(i/400,2.2)*80;pts.push([x,1/(x*x)]);}pts.push([81,0]);
     const ctx=F.ctx;ctx.beginPath();pts.forEach((p,i)=>{const [x,y]=tr(p[0],p[1]);if(i)ctx.lineTo(F.X(x),F.Y(y));else ctx.moveTo(F.X(x),F.Y(y));});ctx.closePath();
     const col=t<.5?c.region:c.slice;ctx.fillStyle=alpha(col,.4);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.2;ctx.stroke();
-    const [lx,ly]=tr(2.1,.32);label(F,lx,ly,'area 1',c.ink,'center','middle','600 14px system-ui,sans-serif');
+    const [lx,ly]=tr(2.1,.32);label(F,lx,ly,'area 1',c.ink,'center','middle','600 14px "DM Sans",system-ui,sans-serif');
     F.done();
     $('s2mTxt').innerHTML=t<.5?'The infinitely <strong>long</strong> region under 1/x², from x = 1 onward.':'The same region, now infinitely <strong>tall</strong>: between y = 1 and y = 1/√x, from 0 to 1.';
   });
@@ -1568,7 +1824,7 @@ function(){
     shade(F,f,0,b,c.region,null,null,.38);
     curve(F,f,0,xm,c.region,2.6);
     if(b>0)vline(F,b,c.hot,[5,4],1.5);
-    if(n>0){label(F,{px:F.X(n)},{px:F.Y(peak)-12},`peak at x = ${n}`,c.muted,'center','bottom','12px system-ui,sans-serif');}
+    if(n>0){label(F,{px:F.X(n)},{px:F.Y(peak)-12},`peak at x = ${n}`,c.muted,'center','bottom','12px "DM Sans",system-ui,sans-serif');}
     F.done();
     const v=simpson(f,0,b,Math.max(200,Math.round(b*80)));
     $('s5out').innerHTML=`<div class="big">${tex('\\int_0^{'+b+'}x^{'+n+'}e^{-x}\\,dx')} &nbsp;≈&nbsp; <b>${fmt(v,6)}</b></div>`;
@@ -1629,7 +1885,8 @@ function(){
     else{concl=below?'No conclusion: smaller than something infinite tells you nothing.':above?'No conclusion: bigger than something finite tells you nothing.':'No conclusion: f is not always on one side of g.';cls='none';}
     $('s6out').innerHTML=`<div class="stat"><span class="k">On [1, ∞)</span><b>${tex(rel)}</b></div>`+
       `<div class="stat"><span class="k">${tex('\\int_1^\\infty g(x)\\,dx')}</span><b>${g.conv?'converges':'diverges'} <span class="k">(${g.why})</span></b></div>`+
-      `<span class="chip ${cls}">${concl}</span>`;
+      `<p style="margin:0;flex-basis:100%;font-size:14.5px">${concl}</p>`;
+    I.setChip('s6',cls,cls==='conv'?'Converges':cls==='div'?'Diverges':'No conclusion');
     save();
   });
   $('s6k').addEventListener('change',e=>{S.k=+e.target.value;S.g=0;widgets.s6.draw();});
@@ -1658,7 +1915,7 @@ function(){
       ctx.beginPath();ctx.rect(F.X(x0),F.Y(h),F.X(x0+1)-F.X(x0),F.Y(0)-F.Y(h));ctx.fill();ctx.stroke();}
     if(p===2)shade(F,f,1,Math.max(xm,5)+1,c.region,null,null,.18);else shade(F,f,1,shown+1,c.region,null,null,.18);
     curve(F,f,.5,Math.max(xm,5)+1,c.region,2.4);
-    if(N>shown)label(F,{px:F.W-20},{px:F.Y(.55)},`+ ${N-shown} more steps →`,c.muted,'right','middle','13px system-ui,sans-serif');
+    if(N>shown)label(F,{px:F.W-20},{px:F.Y(.55)},`+ ${N-shown} more steps →`,c.muted,'right','middle','13px "DM Sans",system-ui,sans-serif');
     F.done();
     let s=0;for(let n=1;n<=N;n++)s+=1/Math.pow(n,p);
     let html='';
@@ -1705,7 +1962,7 @@ function(){
     if(b<=xmax+1)ring(b,true,1.6,c.hot);
     // silhouette
     curve(F,x=>1/x,1,end,c.ink,2.2);curve(F,x=>-1/x,1,end,c.ink,2.2);
-    if(b>xmax)label(F,{px:F.W-18},{px:F.Y(.45)},'… out to x = '+(b>=1000?'1000':Math.round(b)),c.hot,'right','middle','13px system-ui,sans-serif');
+    if(b>xmax)label(F,{px:F.W-18},{px:F.Y(.45)},'… out to x = '+(b>=1000?'1000':Math.round(b)),c.hot,'right','middle','13px "DM Sans",system-ui,sans-serif');
     F.done();
     const V=PI*(1-1/b);
     const Sa=2*PI*simpson(u=>Math.sqrt(1+Math.exp(-4*u)),0,Math.log(b),600);
