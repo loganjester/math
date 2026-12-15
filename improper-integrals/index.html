@@ -385,9 +385,7 @@ details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600
     <div class="sidehead"><span>Lesson stations</span><span class="n" id="doneCount">0 / 9 done</span></div>
     <nav class="stations" aria-label="Stations"><ol id="navList"></ol></nav>
     <div class="sidefoot"><span id="totProg">0</span> checks done<div class="bar"><i id="totBar"></i></div>
-      <div class="sidebtns"><button type="button" class="btn sm" id="sideDl"><svg class="i"><use href="#i-down"/></svg>Download my notes</button>
-      <button type="button" class="btn sm danger" id="sideReset"><svg class="i"><use href="#i-reset"/></svg><span>Reset everything</span></button></div>
-      <p class="savedmsg">Your work saves automatically in this browser only.</p></div>
+      <p class="savedmsg">Your work saves automatically in this browser only. Download it from My work.</p></div>
   </aside>
   <div class="mainwrap">
     <div class="cycle" id="cycle" aria-label="Where you are in this station"><div class="cycle-in" id="cycleIn"></div></div>
@@ -398,7 +396,7 @@ details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600
   <p class="kicker">Station 0 · The question</p>
   <h2>Can a region that never ends have a finite area?</h2>
   <p class="time">About 5 minutes</p>
-  <div class="callout connect"><p class="ttl">How this works · Four steps, every station</p><p>Work through the stations in order, alone or with your table. Each one follows the same cycle: <strong>predict</strong>, <strong>explore</strong> with a graph, <strong>check</strong> yourself, and <strong>reflect</strong> in writing. The bar at the top shows where you are, and everything you write is collected in your journal at the end. Your work saves automatically in this browser; download your notes from the journal (or the sidebar) to keep them.</p></div>
+  <div class="callout connect"><p class="ttl">How this works · Four steps, every station</p><p>Work through the stations in order, alone or with your table. Each one follows the same cycle: <strong>predict</strong>, <strong>explore</strong> with a graph, <strong>check</strong> yourself, and <strong>reflect</strong> in writing. The bar at the top shows where you are, and everything you do is collected on the <strong>My work</strong> page at the end. Your work saves automatically in this browser; download it from My work to keep your notes.</p></div>
   <p class="lede">To the right of \(x = 1\), the curves \(y = \frac{1}{x}\) and \(y = \frac{1}{x^2}\) both sink toward the \(x\)-axis forever. Neither shaded region ever ends.</p>
   <div class="widget" data-widget="s0" data-wtitle="Two regions that never end"></div>
 
@@ -1003,9 +1001,9 @@ details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600
 </section>
 
 <!-- ===================== JOURNAL ===================== -->
-<section class="station" id="s9" data-strip="Journal" data-title="Your journal" data-short="Save &amp; submit">
-  <p class="kicker" id="jKicker">Discovery journal</p>
-  <h2>Your mathematical notes</h2>
+<section class="station" id="s9" data-strip="My work" data-title="My work" data-short="Save &amp; submit">
+  <p class="kicker" id="jKicker">Improper integrals</p>
+  <h2>My work</h2>
   <p class="lede noprint">Everything you wrote and checked today, plus the key ideas from each station, in one place. Your work saves automatically, but only in this browser on this device, so download it or save it as a PDF to keep your notes.</p>
   <div class="jhead noprint">
     <button type="button" class="btn primary" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Download as text</button>
@@ -1032,7 +1030,7 @@ details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600
       <tr><td>65–75</td><td>8 · Pitfall gallery</td><td>Exit reflection; rest of gallery with HW 6 and 7</td></tr>
     </table>
     <p>Station 6 (comparison and the staircase) is marked optional: comparison for integrals isn't tested on the AP exam, but it's a strong preview of the Integral Test in Lesson 19 and works well for students who finish early. Station 7 (Gabriel's horn) makes a good opener for Friday's arc length lesson.</p>
-    <p>Each station follows the same predict, explore, check, reflect cycle, shown in the bar at the top. Progress and writing are stored in each student's browser (no accounts, nothing is sent anywhere). Students keep their notes and submit by downloading the journal as text or printing it to PDF (with their check answers, worked solutions they reached, and each station’s key ideas) and uploading to Canvas. “Reset everything” (bottom of the sidebar, and on this page) erases all saved work after a second click. A direct link to any station works: add <code>#s3</code> to the address, for example.</p>
+    <p>Each station follows the same predict, explore, check, reflect cycle, shown in the bar at the top. Progress and writing are stored in each student's browser (no accounts, nothing is sent anywhere). Students keep their notes and submit from the My work page by downloading it as text or printing it to PDF (with their check answers, worked solutions they reached, and each station’s key ideas) and uploading to Canvas. “Reset everything” (on this page only) erases all saved work after a second click. A direct link to any station works: add <code>#s3</code> to the address, for example.</p>
   </details>
 </section>
 
@@ -1187,7 +1185,7 @@ function fillRecalls(){
 /* ================= reflections ================= */
 function setupReflect(el){
   const id=el.dataset.refl;const talk=el.classList.contains('talk');
-  el.insertAdjacentHTML('afterbegin',talk?head('i-talk','Talk it over with your table',{cls:'teal',html:'Pause and discuss'}):head('i-pen','Reflect in your journal'));
+  el.insertAdjacentHTML('afterbegin',talk?head('i-talk','Talk it over with your table',{cls:'teal',html:'Pause and discuss'}):head('i-pen','Reflect'));
   const ta=document.createElement('textarea');ta.setAttribute('aria-label',talk?'Notes from your discussion':'Your reflection');
   ta.placeholder=talk?'Jot down your table’s shared thinking…':'Write in full sentences…';
   ta.value=st.refl[id]||'';
@@ -1359,14 +1357,14 @@ function buildNav(){
   const ol=$('navList');ol.innerHTML='';
   stations.forEach((s,i)=>{const li=document.createElement('li');const jr=s.id==='s9';if(jr)li.className='jr';
     li.innerHTML=`<button type="button" data-go="${s.id}"><span class="bdg">${jr?ico('i-book'):i}</span>`+
-      `<span class="tx"><span class="t1">${jr?'Journal':i+' · '+s.dataset.title}</span><span class="t2"></span></span><span class="strip">${jr?'Journal':i+' · '+s.dataset.strip}</span></button>`;
+      `<span class="tx"><span class="t1">${jr?'My work':i+' · '+s.dataset.title}</span><span class="t2"></span></span><span class="strip">${jr?'My work':i+' · '+s.dataset.strip}</span></button>`;
     li.querySelector('button').addEventListener('click',()=>go(s.id,true));ol.append(li);});
 }
 function updateProgress(){
   let tot=0,done=0,stDone=0;
   stations.forEach((s,i)=>{const k=stationStats(s);const b=document.querySelector(`[data-go="${s.id}"]`);if(!b)return;
     const li=b.parentElement,t2=b.querySelector('.t2'),bdg=b.querySelector('.bdg');
-    if(s.id==='s9'){t2.textContent='All written responses';return;}
+    if(s.id==='s9'){t2.textContent='Notes, downloads and reset';return;}
     if(!('optional' in s.dataset)){tot+=k.cks;done+=k.done;}
     if(k.complete)stDone++;
     li.classList.toggle('done',k.complete);
@@ -1432,8 +1430,8 @@ function go(id,scroll){
 stations.forEach((s,i)=>{
   const nav=document.createElement('div');nav.className='station-nav';
   const prev=stations[i-1],next=stations[i+1];
-  const nextLabel=next&&next.id==='s9'?'Finish and open your journal':next?'Next: '+next.dataset.title:'';
-  nav.innerHTML=(prev?`<button type="button" class="btn" data-to="${prev.id}">${ico('i-left')}Previous: ${prev.id==='s9'?'Journal':prev.dataset.title}</button>`:'<span></span>')+
+  const nextLabel=next&&next.id==='s9'?'Finish and open My work':next?'Next: '+next.dataset.title:'';
+  nav.innerHTML=(prev?`<button type="button" class="btn" data-to="${prev.id}">${ico('i-left')}Previous: ${prev.id==='s9'?'My work':prev.dataset.title}</button>`:'<span></span>')+
     (next?`<button type="button" class="btn primary" data-to="${next.id}">${nextLabel}${ico(next.id==='s9'?'i-book':'i-right')}</button>`:'');
   nav.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.to,true)));
   s.append(nav);
@@ -1474,8 +1472,8 @@ function journalItems(){
 function buildJournal(){
   const box=$('journal');const items=journalItems();
   const withIdeas=$('jIdeas').checked,withChecks=$('jChecks').checked;
-  $('jKicker').textContent='Discovery journal'+(st.name?' · '+st.name:'');
-  box.innerHTML=(st.name?'':'<p class="syntax noprint">Add your name at the top so your teacher knows whose journal this is.</p>')+
+  $('jKicker').textContent='Improper integrals'+(st.name?' · '+st.name:'');
+  box.innerHTML=(st.name?'':'<p class="syntax noprint">Add your name at the top so your teacher knows whose work this is.</p>')+
     items.map(it=>`<div class="jcard"><div class="jt"><h3>${esc(it.title)}</h3><span class="st${it.complete?' ok':''}">${it.status}${it.score?' · '+it.score:''}</span></div>`+
       it.list.map(x=>`<div class="jitem${x.kind==='Prediction'?' pred':''}"><div class="jl">${x.kind}</div><div class="jq">${x.qh}</div><div class="ja${x.a?'':' empty'}">${x.ah||(x.a?esc(x.a):'(nothing written yet)')}</div></div>`).join('')+
       (withChecks&&it.cks.length?`<div class="jitem"><div class="jl">Check yourself</div><ol class="jchecks">`+it.cks.map(c=>`<li><div class="jq">${c.qh}</div><div><span class="jst${c.ok?' ok':''}">${c.status}</span>${c.ans?' · Your answer: '+esc(c.ans):''}</div>${c.sol?`<div class="jsol">${c.sol}</div>`:''}</li>`).join('')+'</ol></div>':'')+
@@ -1485,7 +1483,7 @@ function buildJournal(){
 ['jIdeas','jChecks'].forEach(id=>{$(id).checked=st.jopt?st.jopt[id]!==false:true;$(id).addEventListener('change',e=>{st.jopt=st.jopt||{};st.jopt[id]=e.target.checked;save();buildJournal();});});
 function downloadNotes(){
   const items=journalItems();const withIdeas=$('jIdeas').checked,withChecks=$('jChecks').checked;
-  let t=`Improper integrals: taming infinity · my notes\nName: ${st.name||''}\nSaved: ${new Date().toLocaleString()}\n`;
+  let t=`Improper integrals: taming infinity · My work\nName: ${st.name||''}\nSaved: ${new Date().toLocaleString()}\n`;
   items.forEach(it=>{t+=`\n==== ${it.title} (${it.status}${it.score?', '+it.score:''}) ====\n`;
     it.list.forEach(x=>{t+=`\n[${x.kind}] ${x.q}\n${x.a||'(nothing written yet)'}\n`;});
     if(withChecks&&it.cks.length){t+=`\n[Check yourself]\n`;it.cks.forEach((c,j)=>{t+=`${j+1}. ${c.q}\n   ${c.status}${c.ans?'. Your answer: '+c.ans:''}\n${c.solt?'   Solution: '+c.solt+'\n':''}`;});}
@@ -1493,12 +1491,11 @@ function downloadNotes(){
   });
   const nm=(st.name||'').replace(/[^A-Za-z0-9 _-]/g,'').trim();
   const blob=new Blob([t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=`Improper integrals notes${nm?' - '+nm:''}.txt`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  a.download=`Improper integrals - My work${nm?' - '+nm:''}.txt`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 }
 $('dlBtn').addEventListener('click',downloadNotes);
-$('sideDl').addEventListener('click',downloadNotes);
 $('printBtn').addEventListener('click',()=>{if(!document.querySelector('#s9.on'))go('s9',false);buildJournal();setTimeout(()=>window.print(),50);});
-/* reset: two clicks within 5 seconds, from the journal or the sidebar */
+/* reset: two clicks within 5 seconds, from the My work page */
 function wireReset(btn){
   let armed=false,t=null;const sp=btn.querySelector('span');const orig=sp.textContent;
   btn.addEventListener('click',()=>{
@@ -1509,7 +1506,7 @@ function wireReset(btn){
     location.hash='s0';location.reload();
   });
 }
-wireReset($('resetBtn'));wireReset($('sideReset'));
+wireReset($('resetBtn'));
 $('nameIn').value=st.name||'';
 $('nameIn').addEventListener('input',e=>{st.name=e.target.value;save();if(document.querySelector('#s9.on'))buildJournal();});
 
