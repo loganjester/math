@@ -69,7 +69,9 @@ A self-guided discovery lesson for AP Calculus BC (Lesson 8, Jan 6), for student
 
 - Link straight to a station by adding its number to the address, e.g. `improper-integrals/#s3`.
 - Answers can be typed exactly (`pi/2`, `1/ln(2)`, `3+3*2^(1/3)`) or as decimals; `inf` means diverges.
-- Progress and writing are saved only in each student's browser; nothing is sent anywhere. Students submit by downloading or printing the journal. Some browsers don't save data for pages embedded in another site, so link to this one in a new tab rather than embedding it in Canvas.
+- Progress and writing save automatically, but only in each student's browser on that device; nothing is sent anywhere. Some browsers don't save data for pages embedded in another site, so link to this one in a new tab rather than embedding it in Canvas.
+- **Keeping notes:** the Journal page collects every prediction, reflection and table-discussion note, plus (optionally) each check with the student's answer, whether it was correct, the worked solution once reached, and each station's key ideas (definitions, pitfalls, beauty callouts). Students can **download it as a text file** (math written out in plain symbols, e.g. `∫[1 to ∞] 1/x^2 dx`) or **print / save as PDF** (typeset math). "Download my notes" is also at the bottom of the sidebar on every station.
+- **Reset everything:** at the bottom of the sidebar and on the Journal page. It asks for a second click, then erases all saved answers, writing and the name in that browser (the light/dark choice is kept).
 - Has a light/dark toggle in the top bar. Math is typeset with KaTeX (from jsDelivr) and fonts come from Google Fonts; if those are blocked, formulas show as raw code and the page falls back to system fonts.
 - Pacing notes for the 75-minute block are at the bottom of the Journal page.
 - Design follows the "Calculus Discovery" design system (from Google Stitch): Space Grotesk, DM Sans and JetBrains Mono; teal for the main region, amber for highlights and pitfalls, red for negative area and errors, blue for comparisons and actions, green for correct answers.

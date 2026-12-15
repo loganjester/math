@@ -107,6 +107,22 @@ nav.stations .t2{font-size:12.5px;color:var(--muted);margin-top:2px;display:flex
 .tag{font-size:11px;font-weight:600;color:var(--ink2);background:var(--panel-mid);border-radius:4px;padding:0 6px}
 nav.stations .strip{display:none}
 .sidefoot{margin:14px 8px 0;font-size:12.5px;color:var(--muted)}
+.sidebtns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.sidebtns .btn{justify-content:flex-start}
+.savedmsg{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.btn.danger.armed{background:var(--error);color:var(--on-primary);border-color:var(--error)}
+:root[data-theme="dark"] .btn.danger.armed{color:#0F1419}
+.jopts{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 4px;font-size:14px;color:var(--ink2)}
+.jopts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.jopts input{accent-color:var(--primary)}
+ol.jchecks{margin:6px 0 0;padding-left:22px}
+ol.jchecks li{margin:0 0 10px;max-width:none}
+ol.jchecks .jq{color:var(--ink);font-size:14.5px}
+.jst{font-size:12.5px;font-weight:600;color:var(--muted)}
+.jst.ok{color:var(--success)}
+.jsol{font-size:14px;background:var(--panel-low);border-radius:6px;padding:4px 10px;margin-top:4px}
+.jsol p{margin:3px 0}
+.jitem .callout{margin:10px 0;font-size:14.5px}
 .bar{height:5px;border-radius:3px;background:var(--panel-mid);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--success);width:0;transition:width .3s}
 
@@ -368,7 +384,10 @@ details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600
   <aside class="side">
     <div class="sidehead"><span>Lesson stations</span><span class="n" id="doneCount">0 / 9 done</span></div>
     <nav class="stations" aria-label="Stations"><ol id="navList"></ol></nav>
-    <div class="sidefoot"><span id="totProg">0</span> checks done<div class="bar"><i id="totBar"></i></div></div>
+    <div class="sidefoot"><span id="totProg">0</span> checks done<div class="bar"><i id="totBar"></i></div>
+      <div class="sidebtns"><button type="button" class="btn sm" id="sideDl"><svg class="i"><use href="#i-down"/></svg>Download my notes</button>
+      <button type="button" class="btn sm danger" id="sideReset"><svg class="i"><use href="#i-reset"/></svg><span>Reset everything</span></button></div>
+      <p class="savedmsg">Your work saves automatically in this browser only.</p></div>
   </aside>
   <div class="mainwrap">
     <div class="cycle" id="cycle" aria-label="Where you are in this station"><div class="cycle-in" id="cycleIn"></div></div>
@@ -379,7 +398,7 @@ details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600
   <p class="kicker">Station 0 · The question</p>
   <h2>Can a region that never ends have a finite area?</h2>
   <p class="time">About 5 minutes</p>
-  <div class="callout connect"><p class="ttl">How this works · Four steps, every station</p><p>Work through the stations in order, alone or with your table. Each one follows the same cycle: <strong>predict</strong>, <strong>explore</strong> with a graph, <strong>check</strong> yourself, and <strong>reflect</strong> in writing. The bar at the top shows where you are, and everything you write is collected in your journal at the end.</p></div>
+  <div class="callout connect"><p class="ttl">How this works · Four steps, every station</p><p>Work through the stations in order, alone or with your table. Each one follows the same cycle: <strong>predict</strong>, <strong>explore</strong> with a graph, <strong>check</strong> yourself, and <strong>reflect</strong> in writing. The bar at the top shows where you are, and everything you write is collected in your journal at the end. Your work saves automatically in this browser; download your notes from the journal (or the sidebar) to keep them.</p></div>
   <p class="lede">To the right of \(x = 1\), the curves \(y = \frac{1}{x}\) and \(y = \frac{1}{x^2}\) both sink toward the \(x\)-axis forever. Neither shaded region ever ends.</p>
   <div class="widget" data-widget="s0" data-wtitle="Two regions that never end"></div>
 
@@ -987,11 +1006,15 @@ details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600
 <section class="station" id="s9" data-strip="Journal" data-title="Your journal" data-short="Save &amp; submit">
   <p class="kicker" id="jKicker">Discovery journal</p>
   <h2>Your mathematical notes</h2>
-  <p class="lede noprint">Everything you wrote today, in one place. Your work is saved in this browser only, so download or print it before you leave.</p>
+  <p class="lede noprint">Everything you wrote and checked today, plus the key ideas from each station, in one place. Your work saves automatically, but only in this browser on this device, so download it or save it as a PDF to keep your notes.</p>
   <div class="jhead noprint">
     <button type="button" class="btn primary" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Download as text</button>
     <button type="button" class="btn" id="printBtn"><svg class="i"><use href="#i-print"/></svg>Print or save as PDF</button>
-    <button type="button" class="btn danger" id="resetBtn"><svg class="i"><use href="#i-reset"/></svg><span>Start over</span></button>
+    <button type="button" class="btn danger" id="resetBtn"><svg class="i"><use href="#i-reset"/></svg><span>Reset everything</span></button>
+  </div>
+  <div class="jopts noprint">
+    <label><input type="checkbox" id="jChecks" checked> Include my check answers and solutions</label>
+    <label><input type="checkbox" id="jIdeas" checked> Include key ideas (definitions, pitfalls, beauty)</label>
   </div>
   <div id="journal"></div>
 
@@ -1009,7 +1032,7 @@ details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600
       <tr><td>65–75</td><td>8 · Pitfall gallery</td><td>Exit reflection; rest of gallery with HW 6 and 7</td></tr>
     </table>
     <p>Station 6 (comparison and the staircase) is marked optional: comparison for integrals isn't tested on the AP exam, but it's a strong preview of the Integral Test in Lesson 19 and works well for students who finish early. Station 7 (Gabriel's horn) makes a good opener for Friday's arc length lesson.</p>
-    <p>Each station follows the same predict, explore, check, reflect cycle, shown in the bar at the top. Progress and writing are stored in each student's browser (no accounts, nothing is sent anywhere). Students submit by downloading the journal or printing it to PDF and uploading to Canvas. A direct link to any station works: add <code>#s3</code> to the address, for example.</p>
+    <p>Each station follows the same predict, explore, check, reflect cycle, shown in the bar at the top. Progress and writing are stored in each student's browser (no accounts, nothing is sent anywhere). Students keep their notes and submit by downloading the journal as text or printing it to PDF (with their check answers, worked solutions they reached, and each station’s key ideas) and uploading to Canvas. “Reset everything” (bottom of the sidebar, and on this page) erases all saved work after a second click. A direct link to any station works: add <code>#s3</code> to the address, for example.</p>
   </details>
 </section>
 
@@ -1028,7 +1051,8 @@ let st={name:'',station:'s0',checks:{},refl:{},pred:{},w:{}};
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object')st=Object.assign(st,o);}}catch(e){}
 let saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}},150);}
-function flush(){clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+let wiping=false;
+function flush(){if(wiping)return;clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
 
 /* ================= math rendering ================= */
@@ -1041,10 +1065,29 @@ function renderMath(el){
     try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}catch(e){}
   }
 }
+function texToText(s){
+  const grp='\\{((?:[^{}]|\\{[^{}]*\\})*)\\}';
+  const R=(re,f)=>{for(let i=0;i<6;i++){const t=s.replace(re,f);if(t===s)break;s=t;}};
+  s=s.replace(/\\(displaystyle|left|right|big|Big|,|;|!|quad|qquad)/g,' ').replace(/\\(t|d)frac/g,'\\frac');
+  R(new RegExp('\\\\text'+grp,'g'),(m,a)=>a);
+  R(new RegExp('\\\\sqrt\\[3\\]'+grp,'g'),(m,a)=>'∛('+a+')');
+  R(new RegExp('\\\\sqrt'+grp,'g'),(m,a)=>'√('+a+')');
+  R(new RegExp('\\\\frac'+grp+grp,'g'),(m,a,b)=>'('+a+')/('+b+')');
+  s=s.replace(/\\frac(\w)(\w)/g,'$1/$2');
+  R(new RegExp('\\\\lim_'+grp,'g'),(m,a)=>'lim['+a+'] ');
+  s=s.replace(/\\int_(?:\{((?:[^{}]|\{[^{}]*\})*)\}|([^\s{\\]))\^(?:\{((?:[^{}]|\{[^{}]*\})*)\}|([^\s{\\]))/g,(m,a1,a2,b1,b2)=>'∫['+(a1!=null?a1:a2)+' to '+(b1!=null?b1:b2)+'] ');
+  const SYM={infty:'∞',to:'→',pi:'π',varepsilon:'ε',epsilon:'ε',le:'≤',ge:'≥',cdot:'·',cdots:'…',ldots:'…',approx:'≈',times:'×',int:'∫',sum:'Σ',ln:'ln',sin:'sin',cos:'cos',tan:'tan',arctan:'arctan',lim:'lim',Gamma:'Γ',neq:'≠',pm:'±',big:''};
+  s=s.replace(/\\([A-Za-z]+)/g,(m,a)=>a in SYM?SYM[a]:a);
+  R(new RegExp('\\^'+grp,'g'),(m,a)=>a.length===1?'^'+a:'^('+a+')');
+  R(new RegExp('_'+grp,'g'),(m,a)=>'_'+a);
+  s=s.replace(/[{}]/g,'').replace(/\(([\w.∞π^]+)\)\/\(([\w.∞π^]+)\)/g,(m,a,b)=>a+'/'+(/^(?:[A-Za-zπ]|\d+(?:\.\d+)?)(?:\^\w+)?$/.test(b)?b:'('+b+')')).replace(/\(([\w.∞π^]+)\)\//g,'$1/');
+  return s.replace(/\s+/g,' ').trim();
+}
 function plainText(el){
   const c=el.cloneNode(true);
-  c.querySelectorAll('.katex').forEach(k=>{const a=k.querySelector('annotation');k.replaceWith(document.createTextNode(a?a.textContent:k.textContent));});
-  return c.textContent.replace(/\s+/g,' ').trim();
+  c.querySelectorAll('.lab').forEach(l=>l.append(': '));
+  c.querySelectorAll('.katex').forEach(k=>{const a=k.querySelector('annotation');k.replaceWith(document.createTextNode(' '+(a?texToText(a.textContent):k.textContent)+' '));});
+  return c.textContent.replace(/\s+/g,' ').replace(/ ([.,;:)])/g,'$1').replace(/\( /g,'(').trim();
 }
 
 /* ================= answer parser ================= */
@@ -1397,6 +1440,15 @@ stations.forEach((s,i)=>{
 });
 
 /* ================= journal ================= */
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function checkAnswer(el,S){
+  const type=el.dataset.type,v=S.val;if(v==null||v==='')return '';
+  if(type==='classify'){const [c,x]=String(v).split('|');return c==='div'?'Diverges':c==='conv'?('Converges'+(x?', to '+x:'')):'';}
+  if(type==='choice'){const li=el.querySelector(`.opts li[data-key="${v}"] span`);return li?plainText(li):'';}
+  if(type==='multi'){return (v||[]).map(k=>{const li=el.querySelector(`.opts li[data-key="${k}"] span`);return li?plainText(li):k;}).join('; ')||'(none selected)';}
+  if(type==='table'){return (v||[]).join(', ');}
+  return String(v).replace(/^\|/,'');
+}
 function journalItems(){
   const items=[];
   stations.forEach((s,i)=>{if(s.id==='s9')return;
@@ -1407,36 +1459,57 @@ function journalItems(){
         const sp=li&&(li.querySelector('span')||li);list.push({kind:'Prediction',q:plainText(q),qh:q.innerHTML,a:sp?plainText(sp):'',ah:sp?sp.innerHTML:''});}
       else list.push({kind:el.classList.contains('talk')?'Table discussion note':'Reflection',q:plainText(q),qh:q.innerHTML,a:(st.refl[el.dataset.refl]||'').trim()});
     });
+    const cks=[...s.querySelectorAll('[data-check]')].map(el=>{const S=st.checks[el.dataset.check]||{};const q=el.querySelector('.q');
+      const status=S.status==='right'?'Correct':S.status==='shown'?'Solution viewed':S.tries?'Not yet correct':'Not attempted';
+      const sol=el.querySelector(':scope > .sol');
+      return {q:q?plainText(q):'',qh:q?q.innerHTML:'',status,ok:S.status==='right',ans:checkAnswer(el,S),
+        sol:(S.status==='right'||S.status==='shown')&&sol?sol.innerHTML:'',solt:(S.status==='right'||S.status==='shown')&&sol?plainText(sol):''};});
+    const ideas=[...s.querySelectorAll('.callout.def,.callout.pitfall,.callout.beauty')].map(c=>({h:c.innerHTML,t:plainText(c),cls:c.className}));
     const k=stationStats(s);
     const status=k.complete?'Complete':(k.done||k.wrote||k.pd)?'In progress':'Not started';
-    items.push({title:`Station ${i} · ${s.dataset.title}`,list,score:k.cks?`${k.done} of ${k.cks} checks complete`:'',status,complete:k.complete});
+    items.push({title:`Station ${i} · ${s.dataset.title}`,list,cks,ideas,score:k.cks?`${k.done} of ${k.cks} checks complete`:'',status,complete:k.complete});
   });
   return items;
 }
 function buildJournal(){
   const box=$('journal');const items=journalItems();
-  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const withIdeas=$('jIdeas').checked,withChecks=$('jChecks').checked;
   $('jKicker').textContent='Discovery journal'+(st.name?' · '+st.name:'');
   box.innerHTML=(st.name?'':'<p class="syntax noprint">Add your name at the top so your teacher knows whose journal this is.</p>')+
     items.map(it=>`<div class="jcard"><div class="jt"><h3>${esc(it.title)}</h3><span class="st${it.complete?' ok':''}">${it.status}${it.score?' · '+it.score:''}</span></div>`+
-      it.list.map(x=>`<div class="jitem${x.kind==='Prediction'?' pred':''}"><div class="jl">${x.kind}</div><div class="jq">${x.qh}</div><div class="ja${x.a?'':' empty'}">${x.ah||(x.a?esc(x.a):'(nothing written yet)')}</div></div>`).join('')+'</div>').join('');
+      it.list.map(x=>`<div class="jitem${x.kind==='Prediction'?' pred':''}"><div class="jl">${x.kind}</div><div class="jq">${x.qh}</div><div class="ja${x.a?'':' empty'}">${x.ah||(x.a?esc(x.a):'(nothing written yet)')}</div></div>`).join('')+
+      (withChecks&&it.cks.length?`<div class="jitem"><div class="jl">Check yourself</div><ol class="jchecks">`+it.cks.map(c=>`<li><div class="jq">${c.qh}</div><div><span class="jst${c.ok?' ok':''}">${c.status}</span>${c.ans?' · Your answer: '+esc(c.ans):''}</div>${c.sol?`<div class="jsol">${c.sol}</div>`:''}</li>`).join('')+'</ol></div>':'')+
+      (withIdeas&&it.ideas.length?`<div class="jitem"><div class="jl">Key ideas from this station</div>${it.ideas.map(d=>`<div class="${d.cls}">${d.h}</div>`).join('')}</div>`:'')+
+      '</div>').join('');
 }
-$('dlBtn').addEventListener('click',()=>{
-  const items=journalItems();
-  let t=`Improper integrals journal\nName: ${st.name||''}\nSaved: ${new Date().toLocaleString()}\n`;
-  items.forEach(it=>{t+=`\n==== ${it.title} (${it.status}${it.score?', '+it.score:''}) ====\n`;it.list.forEach(x=>{t+=`\n[${x.kind}] ${x.q}\n${x.a||'(nothing written yet)'}\n`;});});
+['jIdeas','jChecks'].forEach(id=>{$(id).checked=st.jopt?st.jopt[id]!==false:true;$(id).addEventListener('change',e=>{st.jopt=st.jopt||{};st.jopt[id]=e.target.checked;save();buildJournal();});});
+function downloadNotes(){
+  const items=journalItems();const withIdeas=$('jIdeas').checked,withChecks=$('jChecks').checked;
+  let t=`Improper integrals: taming infinity · my notes\nName: ${st.name||''}\nSaved: ${new Date().toLocaleString()}\n`;
+  items.forEach(it=>{t+=`\n==== ${it.title} (${it.status}${it.score?', '+it.score:''}) ====\n`;
+    it.list.forEach(x=>{t+=`\n[${x.kind}] ${x.q}\n${x.a||'(nothing written yet)'}\n`;});
+    if(withChecks&&it.cks.length){t+=`\n[Check yourself]\n`;it.cks.forEach((c,j)=>{t+=`${j+1}. ${c.q}\n   ${c.status}${c.ans?'. Your answer: '+c.ans:''}\n${c.solt?'   Solution: '+c.solt+'\n':''}`;});}
+    if(withIdeas&&it.ideas.length){t+=`\n[Key ideas]\n`;it.ideas.forEach(d=>{t+=`- ${d.t}\n`;});}
+  });
   const nm=(st.name||'').replace(/[^A-Za-z0-9 _-]/g,'').trim();
   const blob=new Blob([t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=`Improper integrals journal${nm?' - '+nm:''}.txt`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
-});
-$('printBtn').addEventListener('click',()=>{buildJournal();window.print();});
-let resetArm=false;
-$('resetBtn').addEventListener('click',()=>{
-  const sp=$('resetBtn').querySelector('span');
-  if(!resetArm){resetArm=true;sp.textContent='Click again to erase everything';
-    setTimeout(()=>{resetArm=false;sp.textContent='Start over';},4000);return;}
-  try{localStorage.removeItem(KEY);}catch(err){}location.hash='s0';location.reload();
-});
+  a.download=`Improper integrals notes${nm?' - '+nm:''}.txt`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+$('dlBtn').addEventListener('click',downloadNotes);
+$('sideDl').addEventListener('click',downloadNotes);
+$('printBtn').addEventListener('click',()=>{if(!document.querySelector('#s9.on'))go('s9',false);buildJournal();setTimeout(()=>window.print(),50);});
+/* reset: two clicks within 5 seconds, from the journal or the sidebar */
+function wireReset(btn){
+  let armed=false,t=null;const sp=btn.querySelector('span');const orig=sp.textContent;
+  btn.addEventListener('click',()=>{
+    if(!armed){armed=true;btn.classList.add('armed');sp.textContent='Click again to erase all work';clearTimeout(t);
+      t=setTimeout(()=>{armed=false;btn.classList.remove('armed');sp.textContent=orig;},5000);return;}
+    wiping=true;clearTimeout(saveT);try{localStorage.removeItem(KEY);}catch(err){}
+    st={name:'',station:'s0',checks:{},refl:{},pred:{},w:{}};
+    location.hash='s0';location.reload();
+  });
+}
+wireReset($('resetBtn'));wireReset($('sideReset'));
 $('nameIn').value=st.name||'';
 $('nameIn').addEventListener('input',e=>{st.name=e.target.value;save();if(document.querySelector('#s9.on'))buildJournal();});
 
