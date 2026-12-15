@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improper Integrals</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --paper:#F5F7F8; --panel:#FFFFFF; --ink:#1D2940; --muted:#5B6578; --line:#D3DAE3;
+  --grid:#E4E9EF; --region:#2A9D8F; --slice:#E09F3E; --hot:#C0365A; --focus:#2F6FDB; --good:#2E7D4F;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#131923; --panel:#1A222E; --ink:#E5EAF1; --muted:#9AA6B8; --line:#2E3A4B;
+    --grid:#222C3A; --region:#3DB9A9; --slice:#F0B357; --hot:#F2708F; --focus:#7AA7FF; --good:#5CC08A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131923; --panel:#1A222E; --ink:#E5EAF1; --muted:#9AA6B8; --line:#2E3A4B;
+  --grid:#222C3A; --region:#3DB9A9; --slice:#F0B357; --hot:#F2708F; --focus:#7AA7FF; --good:#5CC08A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+.app{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+h1,h2,h3,.serif{font-family:Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
+h1{font-size:32px;line-height:1.1;margin:0;font-weight:600;letter-spacing:-.01em}
+header.top p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.who{display:flex;flex-direction:column;gap:4px;min-width:220px}
+.who label{font-size:13px;color:var(--muted)}
+input[type=text],textarea,select{
+  font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;
+}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.layout>*{min-width:0}
+nav.stations{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+nav.stations ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.stations button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;width:100%;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:14.5px;line-height:1.25}
+nav.stations button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+nav.stations button[aria-current="step"]{background:var(--ink);color:var(--panel)}
+nav.stations .num{font-family:Charter,Georgia,serif;font-weight:600;text-align:center;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;line-height:20px;font-size:12.5px}
+nav.stations .done .num{background:var(--good);border-color:var(--good);color:#fff}
+nav.stations .prog{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
+nav.stations .tag{display:block;font-size:11px;opacity:.7}
+nav.stations .navfoot{border-top:1px solid var(--line);margin-top:6px;padding:8px 8px 2px;font-size:12.5px;color:var(--muted)}
+.bar{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+@media (max-width:860px){
+  nav.stations{position:static}
+  nav.stations ol{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+  nav.stations li{flex:0 0 auto}
+  nav.stations button{grid-template-columns:22px auto;max-width:190px}
+  nav.stations .prog,nav.stations .tag{display:none}
+}
+main{min-width:0}
+section.station{display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px clamp(16px,3vw,34px) 26px}
+section.station.on{display:block}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+section.station h2{font-size:28px;line-height:1.15;margin:0 0 10px;font-weight:600}
+section.station h3{font-size:19px;margin:26px 0 8px;font-weight:600}
+.lede{font-size:17.5px;max-width:68ch;margin:0 0 14px}
+p,li{max-width:72ch}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid var(--slice);color:var(--ink);background:color-mix(in srgb,var(--slice) 16%,transparent);vertical-align:middle;margin-left:6px}
+/* callouts */
+.callout{border-left:4px solid var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0}
+.callout>.ttl{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.callout p{margin:6px 0}
+.callout.pitfall{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 7%,transparent)}
+.callout.pitfall>.ttl{color:var(--hot)}
+.callout.beauty{border-color:var(--slice);background:color-mix(in srgb,var(--slice) 11%,transparent)}
+.callout.connect{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 7%,transparent)}
+.callout.connect>.ttl{color:var(--focus)}
+.callout.def>.ttl{color:var(--ink)}
+.ttl svg{width:16px;height:16px;flex:0 0 auto}
+/* activity cards */
+.task,.predict,.reflect{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0;background:var(--panel)}
+.cardhead{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:var(--muted)}
+.cardhead svg{width:16px;height:16px}
+.task .cardhead{color:var(--region)}
+.predict{border-style:dashed;border-color:var(--focus)}
+.predict .cardhead{color:var(--focus)}
+.reflect{border-color:color-mix(in srgb,var(--slice) 60%,var(--line))}
+.reflect .cardhead{color:color-mix(in srgb,var(--slice) 70%,var(--ink))}
+.reflect.talk .cardhead{color:var(--focus)}
+.q{margin:0 0 10px}
+.opts{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}
+.opts label{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:7px;padding:7px 10px;cursor:pointer;background:var(--paper)}
+.opts label:hover{border-color:var(--muted)}
+.opts input{margin-top:5px;accent-color:var(--focus)}
+.opts label.sel{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 8%,var(--panel))}
+.opts label.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--panel))}
+.opts label.no{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 7%,var(--panel))}
+.answer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.answer input[type=text]{max-width:220px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.primary:hover{opacity:.9}
+.btn:disabled{opacity:.5;cursor:default}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.syntax{font-size:12.5px;color:var(--muted)}
+.feedback{margin-top:10px;font-size:15px}
+.feedback:empty{display:none}
+.feedback .verdict{font-weight:700}
+.feedback.right{border-left:3px solid var(--good);padding:6px 0 6px 12px}
+.feedback.right .verdict{color:var(--good)}
+.feedback.wrong{border-left:3px solid var(--hot);padding:6px 0 6px 12px}
+.feedback.wrong .verdict{color:var(--hot)}
+.feedback.shown{border-left:3px solid var(--muted);padding:6px 0 6px 12px}
+.feedback p{margin:4px 0}
+.fb,.hint,.sol{display:none}
+.hintbox,.solbox{margin-top:10px;padding:8px 12px;border-radius:7px;font-size:15px}
+.hintbox{background:color-mix(in srgb,var(--focus) 7%,transparent)}
+.solbox{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.hintbox p,.solbox p{margin:4px 0}
+.locked-note{font-size:14px;color:var(--focus);margin-top:6px}
+[data-after]:not(.shown){display:none!important}
+.recall{font-weight:600}
+.saved{font-size:12px;color:var(--muted);margin-top:4px;min-height:1em}
+.tblrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.tblrow label{display:flex;align-items:center;gap:6px;font-size:15px}
+.tblrow input{width:84px!important}
+/* widgets */
+.widget{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0;background:var(--panel)}
+.widget canvas{display:block;width:100%;touch-action:none}
+.wctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;padding:12px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 55%,var(--panel))}
+.wctl .ctl{display:flex;flex-direction:column;gap:3px;min-width:180px;flex:1}
+.wctl .ctl.tight{flex:0 0 auto;min-width:0}
+.wctl label{font-size:13px;color:var(--muted)}
+.wctl label .val{float:right;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:10px}
+input[type=range]{width:100%;accent-color:var(--region)}
+.wout{padding:12px 14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline;font-size:15px}
+.wout .big{font-size:19px}
+.wout .k{color:var(--muted);font-size:13.5px}
+.wout .k .katex{font-size:1.2em;color:var(--ink)}
+.stat{display:flex;flex-direction:column}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums;font-weight:600}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:600}
+.chip.conv{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.chip.div{background:color-mix(in srgb,var(--hot) 13%,transparent);color:var(--hot)}
+.chip.none{background:color-mix(in srgb,var(--muted) 15%,transparent);color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:7px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.sw{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+table.data{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;width:100%;max-width:560px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{font-weight:600;color:var(--muted);font-size:13px}
+table.data td.wait{color:var(--muted);font-style:italic;font-size:13px}
+.tablewrap{padding:10px 14px;border-top:1px solid var(--line);overflow-x:auto}
+.station-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.time{font-size:13px;color:var(--muted);margin:0 0 12px}
+details.teacher{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+details.teacher summary{cursor:pointer;font-weight:600}
+.journal-item{border-bottom:1px solid var(--line);padding:10px 0}
+.journal-item .jq{font-size:14px;color:var(--muted)}
+.journal-item .ja{white-space:pre-wrap}
+.journal-item .ja.empty{color:var(--muted);font-style:italic}
+.katex{font-size:1.06em}
+.katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+@media print{
+  body{background:#fff;color:#000}
+  nav.stations,header.top .who,.station-nav,.noprint{display:none!important}
+  .layout{display:block}
+  section.station{display:none!important}
+  section.station#s9{display:block!important;border:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4Z"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h11v8H9l-4 3v-3H4V5Zm11 3h5v8h-1v3l-4-3h-5v-3"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4V4Zm16 0h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6V4Z"/></symbol>
+</svg>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Improper integrals: taming infinity</h1>
+      <p>Can a region that goes on forever have a finite area? Work through the stations in order, alone or with your table. Predict first, explore, check yourself, and write down what you notice.</p>
+    </div>
+    <div class="who">
+      <label for="nameIn">Your name (for your journal)</label>
+      <input id="nameIn" type="text" autocomplete="name" placeholder="First and last name">
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="stations" aria-label="Stations">
+      <ol id="navList"></ol>
+      <div class="navfoot">
+        <div><span id="totProg">0</span> checks done</div>
+        <div class="bar"><i id="totBar"></i></div>
+      </div>
+    </nav>
+    <main id="main">
+
+<!-- ===================== STATION 0 ===================== -->
+<section class="station" id="s0" data-title="Can infinity have an area?" data-short="The question">
+  <p class="kicker">Station 0 · The question</p>
+  <h2>Can a region that never ends have a finite area?</h2>
+  <p class="time">About 5 minutes</p>
+  <p class="lede">To the right of \(x = 1\), the curves \(y = \frac{1}{x}\) and \(y = \frac{1}{x^2}\) both sink toward the \(x\)-axis forever. Neither shaded region ever ends.</p>
+  <div class="widget" data-widget="s0"></div>
+
+  <div class="predict" data-pred="p0a">
+    <p class="q">The region under \(y = \frac{1}{x^2}\) from \(x = 1\) onward has…</p>
+    <ul class="opts">
+      <li data-key="inf">infinite area, because the region never ends</li>
+      <li data-key="fin">a finite area, some specific number</li>
+      <li data-key="none">no area at all, since you can't measure something infinite</li>
+    </ul>
+  </div>
+  <div class="predict" data-pred="p0b">
+    <p class="q">The region under \(y = \frac{1}{x}\) from \(x = 1\) onward has…</p>
+    <ul class="opts">
+      <li data-key="inf">infinite area, because the region never ends</li>
+      <li data-key="fin">a finite area, some specific number</li>
+      <li data-key="none">no area at all, since you can't measure something infinite</li>
+    </ul>
+  </div>
+  <p>Your predictions lock in so you can compare them with what you find later. A wrong prediction is useful here: it marks exactly where your intuition needs updating.</p>
+
+  <div class="reflect" data-refl="r0">
+    <p class="q">Before any calculating: what would it even <em>mean</em> for a region that never ends to have an area of, say, 1? Describe a process you could use to find out.</p>
+  </div>
+  <div class="reflect talk" data-refl="t0">
+    <p class="q">Compare predictions with a neighbor. If you disagree, try to convince each other without computing anything yet. Jot down the best argument you heard.</p>
+  </div>
+</section>
+
+<!-- ===================== STATION 1 ===================== -->
+<section class="station" id="s1" data-title="Chasing the tail" data-short="Type I">
+  <p class="kicker">Station 1 · Infinite intervals</p>
+  <h2>Chasing the tail</h2>
+  <p class="time">About 15 minutes</p>
+  <p class="lede">We can't integrate all the way to infinity in one step. But we can integrate up to a finish line at \(x = b\), and then move the finish line farther and farther out.</p>
+  <div class="widget" data-widget="s1"></div>
+  <p>Slide \(b\) out to a million for each curve. The table fills in as you go.</p>
+
+  <div class="task" data-check="c1a" data-type="value" data-answer="1">
+    <p class="q">As \(b \to \infty\), what number does \(\displaystyle\int_1^{b} \frac{1}{x^2}\,dx\) approach? (Type <code>inf</code> if it grows without bound.)</p>
+    <div class="fb" data-when="div"><p>Look again at the 1/x² column of the table. The values are \(1 - \frac{1}{b}\), and \(\frac{1}{b}\) shrinks to 0. Does the total keep growing, or does it level off?</p></div>
+    <div class="fb" data-when="0"><p>The <em>height</em> of the curve goes to 0, but the question asks about the accumulated <em>area</em>, which never decreases as \(b\) grows.</p></div>
+    <div class="hint"><p>\(\int_1^{b} x^{-2}\,dx = \left[-\frac{1}{x}\right]_1^{b} = 1 - \frac{1}{b}.\) What happens to \(\frac{1}{b}\)?</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{b\to\infty}\left(1-\frac{1}{b}\right) = 1.\) A region that never ends has area exactly 1.</p></div>
+  </div>
+
+  <div class="task" data-check="c1b" data-type="choice">
+    <p class="q">For the other curve, \(\displaystyle\int_1^{b}\frac{1}{x}\,dx = \ln b\). As \(b\to\infty\), this area…</p>
+    <ul class="opts">
+      <li data-key="a">levels off at some finite number around 14</li>
+      <li data-key="b" data-correct>grows without bound, but very slowly</li>
+      <li data-key="c">approaches 0</li>
+    </ul>
+    <div class="fb" data-when="a"><p>It's easy to think so: at a million, \(\ln b\) is only about 13.8. But \(\ln b\) passes every number eventually. To get an area of 100, you'd need \(b = e^{100} \approx 2.7\times 10^{43}\). It gets there; it just takes a while.</p></div>
+    <div class="fb" data-when="c"><p>The <em>height</em> \(\frac{1}{x}\) approaches 0. The <em>area</em> only accumulates as \(b\) grows; it can never shrink.</p></div>
+    <div class="fb" data-when="right"><p>Slowly, but surely. \(\ln b\) has no ceiling, so \(\int_1^\infty \frac{1}{x}\,dx\) has infinite area.</p></div>
+  </div>
+
+  <div class="callout def">
+    <p class="ttl">Definition · Improper integral over an infinite interval</p>
+    \[\int_a^{\infty} f(x)\,dx \;=\; \lim_{b\to\infty}\int_a^{b} f(x)\,dx\]
+    <p>If the limit exists and is a finite number, the improper integral <strong>converges</strong> to that number. Otherwise it <strong>diverges</strong>. Likewise, \(\displaystyle\int_{-\infty}^{b} f(x)\,dx = \lim_{a\to-\infty}\int_a^{b} f(x)\,dx\).</p>
+  </div>
+
+  <div class="callout pitfall">
+    <p class="ttl">Pitfall · Infinity is not a number you can plug in</p>
+    <p>Avoid writing \(\left[-\frac{1}{x}\right]_1^{\infty} = 0 - (-1)\). Write the limit:</p>
+    \[\int_1^{\infty}\frac{dx}{x^2} = \lim_{b\to\infty}\left[-\frac{1}{x}\right]_1^{b} = \lim_{b\to\infty}\left(1 - \frac{1}{b}\right) = 1.\]
+    <p>The limit is the whole idea, not decoration. AP free-response scoring expects limit notation for improper integrals.</p>
+  </div>
+  <div class="callout pitfall">
+    <p class="ttl">Pitfall · "The curve goes to 0" is not enough</p>
+    <p>Both \(\frac{1}{x}\) and \(\frac{1}{x^2}\) go to 0. If \(f(x)\to 0\), the integral <em>might</em> converge. How <em>fast</em> it goes to 0 decides.</p>
+  </div>
+
+  <h3>Your turn</h3>
+  <div class="task" data-check="c1c" data-type="classify" data-answer="1/2">
+    <p class="q">\(\displaystyle\int_1^{\infty}\frac{1}{x^3}\,dx\)</p>
+    <div class="fb" data-when="div"><p>\(\frac{1}{x^3}\) falls to 0 even faster than \(\frac{1}{x^2}\), which already converged.</p></div>
+    <div class="fb" data-when="1"><p>Close. Check the antiderivative of \(x^{-3}\): it's \(-\frac{1}{2}x^{-2}\), not \(-x^{-2}\).</p></div>
+    <div class="hint"><p>Antiderivative: \(-\frac{1}{2x^2}\). Evaluate from 1 to \(b\), then let \(b\to\infty\).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{b\to\infty}\left[-\frac{1}{2x^2}\right]_1^{b} = \lim_{b\to\infty}\left(\frac12 - \frac{1}{2b^2}\right) = \frac12.\)</p></div>
+  </div>
+  <div class="task" data-check="c1d" data-type="classify" data-answer="1">
+    <p class="q">\(\displaystyle\int_0^{\infty} e^{-x}\,dx\)</p>
+    <div class="fb" data-when="-1"><p>Watch the sign: the antiderivative of \(e^{-x}\) is \(-e^{-x}\), so you get \(\lim(-e^{-b}) - (-e^{0})\).</p></div>
+    <div class="hint"><p>\(\int_0^{b} e^{-x}\,dx = \left[-e^{-x}\right]_0^{b} = 1 - e^{-b}\).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{b\to\infty}\left(1 - e^{-b}\right) = 1.\)</p></div>
+  </div>
+  <div class="task" data-check="c1e" data-type="classify" data-answer="div">
+    <p class="q">\(\displaystyle\int_1^{\infty}\frac{1}{\sqrt{x}}\,dx\)</p>
+    <div class="fb" data-when="conv"><p>\(\frac{1}{\sqrt x}\) goes to 0 <em>more slowly</em> than \(\frac{1}{x}\), and even \(\frac{1}{x}\) gave infinite area. Compute \(\int_1^{b} x^{-1/2}\,dx\) and look at what happens as \(b\) grows.</p></div>
+    <div class="hint"><p>\(\int_1^{b} x^{-1/2}\,dx = 2\sqrt{b} - 2\).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{b\to\infty}\left(2\sqrt b - 2\right) = \infty\), so the integral diverges.</p></div>
+  </div>
+
+  <div class="reflect" data-refl="r1">
+    <p class="q">You predicted the 1/x² region would have <span class="recall" data-recall="p0a">(no prediction)</span>, and the 1/x region <span class="recall" data-recall="p0b">(no prediction)</span>. Both curves shrink to 0. In your own words, why does one region have a finite area and the other doesn't? Use your table as evidence.</p>
+  </div>
+</section>
+
+<!-- ===================== STATION 2 ===================== -->
+<section class="station" id="s2" data-title="The tipping point" data-short="p-integrals">
+  <p class="kicker">Station 2 · The p-integrals</p>
+  <h2>The tipping point</h2>
+  <p class="time">About 12 minutes</p>
+  <p class="lede">\(\frac{1}{x^2}\) converges and \(\frac{1}{x}\) diverges. Look at the whole family \(\frac{1}{x^p}\): somewhere there is a tipping point. Where is it, and which side does the tipping point itself land on?</p>
+
+  <div class="predict" data-pred="p2a">
+    <p class="q">I predict \(\displaystyle\int_1^{\infty}\frac{1}{x^p}\,dx\) converges when…</p>
+    <ul class="opts">
+      <li data-key="gt1">\(p &gt; 1\)</li>
+      <li data-key="ge1">\(p \ge 1\)</li>
+      <li data-key="gt2">\(p \ge 2\)</li>
+      <li data-key="lt1">\(p &lt; 1\)</li>
+    </ul>
+  </div>
+
+  <div data-after="p2a">
+    <div class="widget" data-widget="s2"></div>
+    <p>Start on <strong>From 1 to ∞</strong>. Drag \(p\) slowly through 1 and watch the values at \(b = 10\), \(10^3\), \(10^6\).</p>
+
+    <div class="task" data-check="c2a" data-type="choice">
+      <p class="q">\(\displaystyle\int_1^{\infty}\frac{1}{x^p}\,dx\) converges exactly when…</p>
+      <ul class="opts">
+        <li data-key="gt1" data-correct>\(p &gt; 1\)</li>
+        <li data-key="ge1">\(p \ge 1\)</li>
+        <li data-key="gt2">\(p \ge 2\)</li>
+        <li data-key="lt1">\(p &lt; 1\)</li>
+      </ul>
+      <div class="fb" data-when="ge1"><p>Set \(p = 1\) exactly. That's \(\frac{1}{x}\), whose area is \(\ln b\) and has no ceiling. The tipping point itself lands on the divergent side.</p></div>
+      <div class="fb" data-when="gt2"><p>Try \(p = 1.5\) on the slider. The values level off.</p></div>
+      <div class="fb" data-when="lt1"><p>Small \(p\) means the curve falls <em>slowly</em>. Try \(p = 0.5\) and watch the values at \(b = 10^6\).</p></div>
+    </div>
+    <div class="task" data-check="c2b" data-type="classify" data-answer="2">
+      <p class="q">\(\displaystyle\int_1^{\infty}\frac{1}{x^{3/2}}\,dx\)</p>
+      <div class="hint"><p>For \(p &gt; 1\): \(\int_1^{b} x^{-p}\,dx = \frac{b^{1-p}-1}{1-p}\), and \(b^{1-p}\to 0\).</p></div>
+      <div class="sol"><p>\(\displaystyle\lim_{b\to\infty}\frac{b^{-1/2} - 1}{-1/2} = \frac{-1}{-1/2} = 2.\) In general, for \(p&gt;1\) the value is \(\frac{1}{p-1}\).</p></div>
+    </div>
+    <div class="task" data-check="c2c" data-type="classify" data-answer="1000">
+      <p class="q">\(\displaystyle\int_1^{\infty}\frac{1}{x^{1.001}}\,dx\)</p>
+      <div class="fb" data-when="div"><p>\(1.001 &gt; 1\). It's on the convergent side, just barely.</p></div>
+      <div class="fb" data-when="right"><p>Barely convergent, with an enormous area. Converging is about whether the limit is finite, not whether it is small.</p></div>
+      <div class="hint"><p>Use \(\frac{1}{p-1}\) with \(p = 1.001\).</p></div>
+      <div class="sol"><p>\(\frac{1}{1.001-1} = \frac{1}{0.001} = 1000.\)</p></div>
+    </div>
+
+    <h3>Now flip it: from 0 to 1</h3>
+    <p>On \((0, 1]\), the curve \(\frac{1}{x^p}\) shoots up to a vertical asymptote at \(x = 0\). This is the other kind of improper integral: the interval is finite, but the function is unbounded. We integrate from \(\varepsilon\) to 1 and let \(\varepsilon \to 0^+\).</p>
+    <div class="predict" data-pred="p2b">
+      <p class="q">I predict \(\displaystyle\int_0^{1}\frac{1}{x^p}\,dx\) converges when…</p>
+      <ul class="opts">
+        <li data-key="gt1">\(p &gt; 1\), the same as before</li>
+        <li data-key="lt1">\(p &lt; 1\), the opposite</li>
+        <li data-key="all">for every \(p\), because the interval is only 1 long</li>
+        <li data-key="none">for no \(p\), because the curve is infinitely tall</li>
+      </ul>
+    </div>
+    <div data-after="p2b">
+      <p>Switch the widget to <strong>From 0 to 1</strong> and drag \(p\) again.</p>
+      <div class="task" data-check="c2d" data-type="choice">
+        <p class="q">\(\displaystyle\int_0^{1}\frac{1}{x^p}\,dx\) converges exactly when…</p>
+        <ul class="opts">
+          <li data-key="gt1">\(p &gt; 1\)</li>
+          <li data-key="le1">\(p \le 1\)</li>
+          <li data-key="lt1" data-correct>\(p &lt; 1\)</li>
+          <li data-key="all">every \(p &gt; 0\)</li>
+        </ul>
+        <div class="fb" data-when="gt1"><p>Try \(p = 2\) in <strong>From 0 to 1</strong> mode. Near 0, \(\frac{1}{x^2}\) rises much faster than \(\frac{1}{x}\).</p></div>
+        <div class="fb" data-when="le1"><p>Check \(p = 1\): \(\int_\varepsilon^1 \frac{dx}{x} = -\ln\varepsilon\), which grows without bound as \(\varepsilon \to 0^+\). The tipping point diverges here too.</p></div>
+        <div class="fb" data-when="all"><p>A short interval isn't enough. Try \(p = 1\) or \(p = 2\) in <strong>From 0 to 1</strong> mode.</p></div>
+      </div>
+      <div class="task" data-check="c2e" data-type="classify" data-answer="2">
+        <p class="q">\(\displaystyle\int_0^{1}\frac{1}{\sqrt{x}}\,dx\)</p>
+        <div class="fb" data-when="div"><p>Here \(p = \frac12 &lt; 1\). The curve is infinitely tall, but it gets thin fast enough.</p></div>
+        <div class="hint"><p>\(\int_\varepsilon^{1} x^{-1/2}\,dx = 2 - 2\sqrt{\varepsilon}\).</p></div>
+        <div class="sol"><p>\(\displaystyle\lim_{\varepsilon\to 0^+}\left(2 - 2\sqrt\varepsilon\right) = 2.\)</p></div>
+      </div>
+
+      <div class="callout beauty">
+        <p class="ttl">Beauty · The mirror</p>
+        <p>Why are the two tipping points mirror images? Reflect the tail of \(y = \frac{1}{x^2}\) across the line \(y = x\). The curve becomes its inverse, \(y = \frac{1}{\sqrt{x}}\), and the infinitely <em>long</em> region becomes an infinitely <em>tall</em> one.</p>
+      </div>
+      <div class="widget" data-widget="s2m"></div>
+      <p>Reflection doesn't change area, so both regions have area 1: \(\int_1^{\infty}\frac{dx}{x^2} = 1\) and \(\int_0^{1}\left(\frac{1}{\sqrt x} - 1\right)dx = 2 - 1 = 1\). In general the inverse of \(x^{-p}\) is \(x^{-1/p}\), and \(p &gt; 1\) exactly when \(\frac{1}{p} &lt; 1\). The two tests are one fact seen from two directions.</p>
+
+      <div class="task" data-check="c2f" data-type="choice">
+        <p class="q">For which \(p\) does \(\displaystyle\int_0^{\infty}\frac{1}{x^p}\,dx\) converge?</p>
+        <ul class="opts">
+          <li data-key="gt1">\(p &gt; 1\)</li>
+          <li data-key="lt1">\(p &lt; 1\)</li>
+          <li data-key="eq1">\(p = 1\)</li>
+          <li data-key="none" data-correct>no value of \(p\)</li>
+        </ul>
+        <div class="fb" data-when="gt1"><p>That handles the tail out to \(\infty\). Split at \(x = 1\): what does \(p &gt; 1\) do to the piece from 0 to 1?</p></div>
+        <div class="fb" data-when="lt1"><p>That handles the piece near 0. Split at \(x=1\): what does \(p &lt; 1\) do to the tail out to \(\infty\)?</p></div>
+        <div class="fb" data-when="eq1"><p>\(p = 1\) diverges on <em>both</em> pieces.</p></div>
+        <div class="fb" data-when="right"><p>The tail needs \(p &gt; 1\) and the piece near 0 needs \(p &lt; 1\). No \(p\) satisfies both, so every one of these integrals diverges.</p></div>
+      </div>
+
+      <div class="reflect" data-refl="r2">
+        <p class="q">Explain why \(p = 1\) is the dividing line in both directions, and why it lands on the divergent side both times. Use the mirror picture if it helps.</p>
+      </div>
+      <div class="reflect talk" data-refl="t2">
+        <p class="q">A classmate says: "\(p = 1\) is the boundary, so \(\int_1^\infty \frac{dx}{x}\) converges, just barely." How would you convince them otherwise? Write the argument that worked best.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATION 3 ===================== -->
+<section class="station" id="s3" data-title="Hidden asymptotes" data-short="Type II">
+  <p class="kicker">Station 3 · Unbounded integrands</p>
+  <h2>Hidden asymptotes</h2>
+  <p class="time">About 13 minutes</p>
+  <p class="lede">Not every improper integral announces itself with an \(\infty\) in the limits. Start with a problem that looks routine.</p>
+
+  <div class="task" data-check="c3a" data-type="classify" data-answer="div">
+    <p class="q">Evaluate \(\displaystyle\int_{-1}^{1}\frac{1}{x^2}\,dx\).</p>
+    <div class="fb" data-when="-2"><p>That's what the antiderivative gives: \(\left[-\frac1x\right]_{-1}^{1} = -1 - 1 = -2\). But \(\frac{1}{x^2}\) is <strong>positive</strong> everywhere it is defined. How could its area be negative? Look at the graph below before you answer again.</p></div>
+    <div class="fb" data-when="conv"><p>Look at the graph below. What happens to \(\frac{1}{x^2}\) at \(x = 0\)?</p></div>
+    <div class="fb" data-when="right"><p>Good catch. There's a vertical asymptote at \(x = 0\), inside the interval, so the Fundamental Theorem doesn't apply directly.</p></div>
+    <div class="hint"><p>Is \(\frac{1}{x^2}\) continuous on all of \([-1, 1]\)?</p></div>
+    <div class="sol"><p>Split at 0: \(\int_{0}^{1}\frac{dx}{x^2} = \lim_{\varepsilon\to0^+}\left(\frac1\varepsilon - 1\right) = \infty\). One piece diverges, so the whole integral diverges.</p></div>
+  </div>
+
+  <div class="widget" data-widget="s3"></div>
+  <p>Each piece stops a distance \(\varepsilon\) short of the asymptote. Shrink \(\varepsilon\) and watch each piece separately. Then try the other two integrals in the menu.</p>
+
+  <div class="callout def">
+    <p class="ttl">Definition · Improper integral with an infinite discontinuity</p>
+    <p>If \(f\) has a vertical asymptote at an endpoint, approach it with a one-sided limit:</p>
+    \[\int_a^{b} f(x)\,dx = \lim_{t\to b^-}\int_a^{t} f(x)\,dx \qquad\text{or}\qquad \int_a^{b} f(x)\,dx = \lim_{t\to a^+}\int_t^{b} f(x)\,dx.\]
+    <p>If the asymptote is at \(c\) <em>inside</em> \((a, b)\), split it: \(\displaystyle\int_a^{b} f = \int_a^{c} f + \int_c^{b} f\). The integral converges only if <strong>both</strong> pieces converge on their own.</p>
+  </div>
+
+  <div class="callout pitfall">
+    <p class="ttl">Pitfall · Infinities don't cancel</p>
+    <p>Pick \(\frac{1}{x-1}\) on \([0, 2]\) in the widget. With the two \(\varepsilon\)'s locked together, the pieces cancel and the total is always 0. Now unlock them. The left and right limits are separate limits, so the total can be made into <em>any</em> number. An integral whose value depends on how you approach it has no value: it diverges.</p>
+  </div>
+
+  <div class="task" data-check="c3b" data-type="classify" data-answer="3+3*2^(1/3)">
+    <p class="q">\(\displaystyle\int_{0}^{3}\frac{1}{(x-1)^{2/3}}\,dx\) &nbsp;(It's the third choice in the widget's menu. Use the widget to check your work, not to replace it.)</p>
+    <div class="fb" data-when="div"><p>There is an asymptote at \(x = 1\), but the power is \(\frac23 &lt; 1\). Check each piece's limit in the widget.</p></div>
+    <div class="fb" data-when="right"><p>Here the "naive" FTC computation happens to give the right answer, because each piece converges. You still need the limits to <em>know</em> that.</p></div>
+    <div class="hint"><p>An antiderivative is \(3(x-1)^{1/3}\). Find \(\lim_{t\to1^-}\int_0^t\) and \(\lim_{t\to1^+}\int_t^3\) separately.</p></div>
+    <div class="sol"><p>Left: \(\lim_{t\to1^-}\left[3(x-1)^{1/3}\right]_0^t = 0 - 3(-1) = 3\). Right: \(\lim_{t\to1^+}\left[3(x-1)^{1/3}\right]_t^3 = 3\sqrt[3]{2}\). Total \(3 + 3\sqrt[3]{2} \approx 6.780\).</p></div>
+  </div>
+
+  <div class="task" data-check="c3c" data-type="multi">
+    <p class="q">Which of these are improper integrals? Select all that apply.</p>
+    <ul class="opts">
+      <li data-key="tan" data-correct>\(\displaystyle\int_0^{\pi/2}\tan x\,dx\)</li>
+      <li data-key="ln" data-correct>\(\displaystyle\int_0^{1}\ln x\,dx\)</li>
+      <li data-key="atan">\(\displaystyle\int_{-2}^{2}\frac{1}{x^2+1}\,dx\)</li>
+      <li data-key="sinc">\(\displaystyle\int_0^{1}\frac{\sin x}{x}\,dx\)</li>
+      <li data-key="quad" data-correct>\(\displaystyle\int_1^{3}\frac{1}{x^2-4}\,dx\)</li>
+    </ul>
+    <div class="fb" data-when="any"><p>For each one, ask: is there an \(\infty\) in the limits, or does the integrand blow up somewhere in \([a,b]\), including the endpoints?</p></div>
+    <div class="fb" data-when="right"><p>\(\tan x\) blows up at \(\frac{\pi}{2}\), \(\ln x \to -\infty\) as \(x\to0^+\), and \(x^2 - 4 = 0\) at \(x = 2\), inside \([1,3]\). The tricky one is \(\frac{\sin x}{x}\): it's undefined at 0, but it approaches 1 there, so it stays bounded and no area escapes to infinity. That's a hole, not an asymptote.</p></div>
+  </div>
+
+  <div class="task" data-check="c3d" data-type="classify" data-answer="-1">
+    <p class="q">\(\displaystyle\int_0^{1}\ln x\,dx\)</p>
+    <div class="fb" data-when="1"><p>Check the sign. \(\ln x &lt; 0\) on \((0,1)\), so the region lies below the axis.</p></div>
+    <div class="fb" data-when="div"><p>\(\ln x \to -\infty\), but slowly. The key limit is \(\lim_{t\to0^+} t\ln t\). Rewrite it as \(\frac{\ln t}{1/t}\) and use L'Hôpital's Rule.</p></div>
+    <div class="hint"><p>\(\int \ln x\,dx = x\ln x - x\) (integration by parts).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{t\to0^+}\left[x\ln x - x\right]_t^{1} = (0 - 1) - \lim_{t\to0^+}(t\ln t - t) = -1 - 0 = -1\), since \(\lim\limits_{t\to0^+}\dfrac{\ln t}{1/t} = \lim\limits_{t\to0^+}\dfrac{1/t}{-1/t^2} = \lim\limits_{t\to0^+}(-t) = 0\).</p></div>
+  </div>
+
+  <div class="reflect" data-refl="r3">
+    <p class="q">Write a checklist for yourself: before you use the Fundamental Theorem on \(\int_a^b f(x)\,dx\), what should you check, and how?</p>
+  </div>
+  <div class="reflect talk" data-refl="t3">
+    <p class="q">With a partner, invent an integral where the naive FTC computation gives a believable-looking number but the integral actually diverges. Trade with another pair. Record the one you made.</p>
+  </div>
+</section>
+
+<!-- ===================== STATION 4 ===================== -->
+<section class="station" id="s4" data-title="Both directions at once" data-short="−∞ to ∞">
+  <p class="kicker">Station 4 · Doubly infinite</p>
+  <h2>Both directions at once</h2>
+  <p class="time">About 8 minutes</p>
+  <p class="lede">The graph of \(y = x\) is perfectly symmetric about the origin: every bit of area on the right is matched by an equal negative bit on the left.</p>
+
+  <div class="predict" data-pred="p4">
+    <p class="q">\(\displaystyle\int_{-\infty}^{\infty} x\,dx\) …</p>
+    <ul class="opts">
+      <li data-key="zero">equals 0, by symmetry</li>
+      <li data-key="div">diverges</li>
+      <li data-key="inf">equals \(\infty\)</li>
+    </ul>
+  </div>
+  <div data-after="p4">
+    <div class="widget" data-widget="s4"></div>
+    <p>Press <strong>Grow together</strong>, then <strong>Right side twice as fast</strong>. Both grow out to cover the whole line. Do they agree?</p>
+
+    <div class="callout def">
+      <p class="ttl">Definition · Both limits infinite</p>
+      \[\int_{-\infty}^{\infty} f(x)\,dx = \int_{-\infty}^{c} f(x)\,dx + \int_{c}^{\infty} f(x)\,dx\quad\text{for any number } c.\]
+      <p>The integral converges only if <strong>both</strong> pieces converge, each with its own limit. The two ends race to infinity independently, so no particular race is allowed to decide the answer.</p>
+    </div>
+    <div class="callout pitfall">
+      <p class="ttl">Pitfall · Symmetry only after convergence</p>
+      <p>You can use "odd function, so it's 0" <em>only after</em> you know each half converges. \(\int_0^\infty x\,dx\) diverges, so \(\int_{-\infty}^\infty x\,dx\) diverges, even though the symmetric race always gives 0.</p>
+    </div>
+
+    <div class="task" data-check="c4a" data-type="classify" data-answer="div">
+      <p class="q">\(\displaystyle\int_{-\infty}^{\infty}\frac{x}{1+x^2}\,dx\)</p>
+      <div class="fb" data-when="0"><p>That's the symmetry trap. Check one half first: \(\int_0^{b}\frac{x}{1+x^2}\,dx = \frac12\ln(1+b^2)\). Try it in the widget with the lopsided race.</p></div>
+      <div class="fb" data-when="conv"><p>Check one half on its own. Does \(\int_0^{\infty}\frac{x}{1+x^2}\,dx\) converge?</p></div>
+      <div class="hint"><p>Use \(u = 1 + x^2\) on the right half.</p></div>
+      <div class="sol"><p>\(\displaystyle\int_0^{\infty}\frac{x}{1+x^2}\,dx = \lim_{b\to\infty}\tfrac12\ln(1+b^2) = \infty\). One half diverges, so the whole integral diverges.</p></div>
+    </div>
+    <div class="task" data-check="c4b" data-type="classify" data-answer="pi">
+      <p class="q">\(\displaystyle\int_{-\infty}^{\infty}\frac{1}{1+x^2}\,dx\)</p>
+      <div class="fb" data-when="div"><p>Compute one half: \(\int_0^{b}\frac{dx}{1+x^2} = \arctan b\). What does \(\arctan b\) approach?</p></div>
+      <div class="fb" data-when="1.5707963"><p>That's one half. Add the other half, from \(-\infty\) to 0.</p></div>
+      <div class="hint"><p>\(\lim_{b\to\infty}\arctan b = \frac{\pi}{2}\) and \(\lim_{a\to-\infty}\arctan a = -\frac{\pi}{2}\).</p></div>
+      <div class="sol"><p>\(\displaystyle\lim_{a\to-\infty}\left(0 - \arctan a\right) + \lim_{b\to\infty}\left(\arctan b - 0\right) = \frac\pi2 + \frac\pi2 = \pi.\)</p></div>
+    </div>
+
+    <div class="callout beauty">
+      <p class="ttl">Beauty · π without a circle?</p>
+      <p>The curve \(y = \frac{1}{1+x^2}\) is called the <em>witch of Agnesi</em>, after Maria Gaetana Agnesi, who wrote about it in 1748 in one of the first calculus textbooks. It is built from a circle of diameter 1, and the area under the whole infinite curve is exactly four times the area of that circle: \(4 \cdot \frac{\pi}{4} = \pi\). The \(\pi\) didn't come from nowhere; it came from the hidden circle (and from \(\arctan\), which is an angle).</p>
+    </div>
+
+    <div class="task" data-check="c4c" data-type="classify" data-answer="0">
+      <p class="q">\(\displaystyle\int_{-\infty}^{\infty}x e^{-x^2}\,dx\)</p>
+      <div class="fb" data-when="div"><p>Check one half: \(\int_0^{b} x e^{-x^2}\,dx = \frac12\left(1 - e^{-b^2}\right)\). Does it have a finite limit?</p></div>
+      <div class="fb" data-when="right"><p>This time symmetry is allowed: each half converges (to \(\pm\frac12\)), so the total is \(0\). Same answer as the trap, different reasoning.</p></div>
+      <div class="hint"><p>Use \(u = x^2\). Check that each half converges before using symmetry.</p></div>
+      <div class="sol"><p>\(\int_0^\infty x e^{-x^2}dx = \lim_{b\to\infty}\frac12\left(1 - e^{-b^2}\right) = \frac12\). By the same computation \(\int_{-\infty}^0 x e^{-x^2}dx = -\frac12\). Total: 0.</p></div>
+    </div>
+
+    <div class="callout connect">
+      <p class="ttl">Connection · The bell curve</p>
+      <p>The bell curve \(e^{-x^2}\) has no antiderivative made of familiar functions, yet \(\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}\) exactly. Every normal distribution in AP Statistics depends on this improper integral; it's why the bell-curve formula has a \(\sqrt{2\pi}\) in it. You'll see one more appearance of \(\sqrt\pi\) at the next station.</p>
+    </div>
+
+    <div class="reflect" data-refl="r4">
+      <p class="q">You predicted <span class="recall" data-recall="p4">(no prediction)</span>. Explain to someone who missed class why \(\int_{-\infty}^{\infty} x\,dx\) is not 0, even though the graph is symmetric. Use your widget experiments as evidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATION 5 ===================== -->
+<section class="station" id="s5" data-title="Racing to zero" data-short="Techniques">
+  <p class="kicker">Station 5 · Techniques and growth rates</p>
+  <h2>Racing to zero</h2>
+  <p class="time">About 12 minutes</p>
+  <p class="lede">Many improper integrals need a technique you already know, like integration by parts or \(u\)-substitution, followed by a limit that needs L'Hôpital's Rule.</p>
+
+  <div class="task" data-check="c5a" data-type="classify" data-answer="1">
+    <p class="q">\(\displaystyle\int_0^{\infty} x e^{-x}\,dx\)</p>
+    <div class="fb" data-when="div"><p>\(x\) grows, but \(e^{-x}\) shrinks much faster. The key limit is \(\lim_{b\to\infty} b e^{-b} = \lim_{b\to\infty}\frac{b}{e^{b}}\). Try L'Hôpital.</p></div>
+    <div class="fb" data-when="-1"><p>Check your signs in the integration by parts.</p></div>
+    <div class="hint"><p>Parts with \(u = x\), \(dv = e^{-x}dx\): \(\int_0^b x e^{-x}dx = \left[-xe^{-x} - e^{-x}\right]_0^b\).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{b\to\infty}\left(-be^{-b} - e^{-b} + 1\right) = 0 - 0 + 1 = 1\), using \(\lim\limits_{b\to\infty}\dfrac{b}{e^b} = \lim\limits_{b\to\infty}\dfrac{1}{e^b} = 0\).</p></div>
+  </div>
+
+  <h3>A pattern hiding in plain sight</h3>
+  <p>The widget shows \(y = x^n e^{-x}\). The power \(x^n\) pushes the curve up, and \(e^{-x}\) pulls it down. Who wins? Slide \(b\) far to the right to estimate \(\int_0^\infty x^n e^{-x}\,dx\) for each \(n\).</p>
+  <div class="widget" data-widget="s5"></div>
+  <div class="task" data-check="c5b" data-type="table">
+    <p class="q">Record \(\displaystyle\int_0^{\infty} x^n e^{-x}\,dx\) for each \(n\). Round to whole numbers.</p>
+    <ul class="cells">
+      <li data-answer="1">\(n=0\)</li>
+      <li data-answer="1">\(n=1\)</li>
+      <li data-answer="2">\(n=2\)</li>
+      <li data-answer="6">\(n=3\)</li>
+      <li data-answer="24">\(n=4\)</li>
+    </ul>
+    <div class="fb" data-when="any"><p>Make sure \(b\) is far enough right that the value has stopped changing (try \(b = 40\)).</p></div>
+  </div>
+  <div class="task" data-check="c5c" data-type="value" data-answer="120">
+    <p class="q">Without the widget: predict \(\displaystyle\int_0^{\infty} x^5 e^{-x}\,dx\).</p>
+    <div class="fb" data-when="30"><p>Look at the pattern 1, 1, 2, 6, 24 again. Divide each value by the one before it.</p></div>
+    <div class="fb" data-when="any"><p>Look at the pattern 1, 1, 2, 6, 24. Divide each value by the one before it.</p></div>
+    <div class="fb" data-when="right"><p>\(5! = 120\). Check it with the widget at \(n = 5\).</p></div>
+  </div>
+  <div class="task" data-check="c5d" data-type="choice">
+    <p class="q">Integration by parts with \(u = x^n\), \(dv = e^{-x}dx\) turns \(\displaystyle\int_0^{\infty} x^n e^{-x}\,dx\) into ___ \(\times \displaystyle\int_0^{\infty} x^{n-1} e^{-x}\,dx\). Why does that explain the pattern?</p>
+    <ul class="opts">
+      <li data-key="n" data-correct>\(n\)</li>
+      <li data-key="nm1">\(n - 1\)</li>
+      <li data-key="inv">\(\frac1n\)</li>
+      <li data-key="neg">\(-n\)</li>
+    </ul>
+    <div class="fb" data-when="any"><p>Write it out: \(du = n x^{n-1}dx\) and \(v = -e^{-x}\). The boundary term \(\left[-x^n e^{-x}\right]_0^\infty\) is 0. What's left?</p></div>
+    <div class="fb" data-when="right"><p>Each step multiplies by \(n\), then \(n-1\), and so on down to \(\int_0^\infty e^{-x}dx = 1\). That's \(n!\), built one factor at a time.</p></div>
+  </div>
+
+  <div class="callout beauty">
+    <p class="ttl">Beauty · Factorials of fractions</p>
+    <p>\(\displaystyle\int_0^{\infty} x^n e^{-x}\,dx = n!\) makes sense even when \(n\) isn't a whole number. Mathematicians call this the gamma function, \(\Gamma(n+1) = n!\). It explains why \(0! = 1\): that's \(\int_0^\infty e^{-x}dx\). And it gives a value to \(\left(\tfrac12\right)!\):</p>
+    \[\left(\tfrac12\right)! = \int_0^{\infty}\sqrt{x}\,e^{-x}\,dx = \frac{\sqrt{\pi}}{2}.\]
+    <p>That \(\sqrt\pi\) is the same one from the bell curve at Station 4. (Substituting \(x = u^2\) turns one integral into the other.)</p>
+  </div>
+
+  <h3>Substitution in disguise</h3>
+  <div class="task" data-check="c5e" data-type="classify" data-answer="div">
+    <p class="q">\(\displaystyle\int_2^{\infty}\frac{1}{x\ln x}\,dx\)</p>
+    <div class="fb" data-when="conv"><p>Try \(u = \ln x\). What familiar integral does it become?</p></div>
+    <div class="sol"><p>With \(u = \ln x\): \(\int_{\ln 2}^{\infty}\frac{du}{u}\), a \(p\)-integral with \(p = 1\). It diverges, like \(\lim_{b\to\infty}\left(\ln(\ln b) - \ln(\ln 2)\right) = \infty\). (Extremely slowly: \(\ln(\ln b)\) is under 3 for every \(b\) less than about 500 million.)</p></div>
+  </div>
+  <div class="task" data-check="c5f" data-type="classify" data-answer="1/ln(2)">
+    <p class="q">\(\displaystyle\int_2^{\infty}\frac{1}{x(\ln x)^2}\,dx\)</p>
+    <div class="fb" data-when="div"><p>Try \(u = \ln x\). Which \(p\)-integral do you get?</p></div>
+    <div class="fb" data-when="right"><p>After \(u = \ln x\), these are just \(\int\frac{du}{u}\) and \(\int\frac{du}{u^2}\): the \(p\)-integrals again, in disguise.</p></div>
+    <div class="hint"><p>With \(u = \ln x\), the integral becomes \(\int_{\ln 2}^{\infty}u^{-2}\,du\).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{b\to\infty}\left[-\frac{1}{\ln x}\right]_2^{b} = 0 + \frac{1}{\ln 2} = \frac{1}{\ln 2}\approx 1.443.\)</p></div>
+  </div>
+
+  <div class="reflect" data-refl="r5">
+    <p class="q">When you see \(\lim_{b\to\infty} b^{n}e^{-b}\), how can you know the answer without doing L'Hôpital \(n\) times? Describe the "growth-rate ladder" in your own words (logarithms, powers, exponentials).</p>
+  </div>
+</section>
+
+<!-- ===================== STATION 6 ===================== -->
+<section class="station" id="s6" data-title="Deciding without computing" data-short="Going further" data-optional>
+  <p class="kicker">Station 6 · Comparison <span class="badge">Going further</span></p>
+  <h2>Deciding without computing</h2>
+  <p class="time">Optional · 10 to 15 minutes. Comparison for integrals goes beyond the AP exam, but this exact idea is the Integral Test for series in February.</p>
+  <p class="lede">\(\int_1^{\infty} e^{-x^2}\,dx\) has no antiderivative you can write down. You can still decide whether it converges, by comparing it to an integral you already understand.</p>
+
+  <div class="widget" data-widget="s6"></div>
+  <p>Pick a function \(f\), then try each comparison function \(g\). The widget checks which curve is on top and whether \(\int g\) converges, then tells you whether the comparison settles anything.</p>
+
+  <div class="callout def">
+    <p class="ttl">The comparison idea</p>
+    <p>Suppose \(0 \le f(x) \le g(x)\) for all \(x \ge a\).</p>
+    <p>If \(\int_a^\infty g\) converges, then \(\int_a^\infty f\) converges. <em>Smaller than finite is finite.</em></p>
+    <p>If \(\int_a^\infty f\) diverges, then \(\int_a^\infty g\) diverges. <em>Bigger than infinite is infinite.</em></p>
+  </div>
+  <div class="callout pitfall">
+    <p class="ttl">Pitfall · The comparisons that prove nothing</p>
+    <p>Being <em>smaller</em> than something divergent, or <em>bigger</em> than something convergent, tells you nothing at all. \(\frac{1}{x^2} \le \frac1x\), and \(\frac{1}{x^2}\) converges anyway.</p>
+  </div>
+
+  <div class="task" data-check="c6a" data-type="classify" data-novalue data-answer="conv">
+    <p class="q">\(\displaystyle\int_1^{\infty}e^{-x^2}\,dx\): converges or diverges?</p>
+    <div class="fb" data-when="div"><p>For \(x \ge 1\), \(x^2 \ge x\), so \(e^{-x^2} \le e^{-x}\). What does \(\int_1^\infty e^{-x}dx\) do?</p></div>
+  </div>
+  <div class="task" data-check="c6b" data-type="choice">
+    <p class="q">Which comparison proves that \(\displaystyle\int_1^{\infty}\frac{2+\cos x}{x}\,dx\) diverges?</p>
+    <ul class="opts">
+      <li data-key="a" data-correct>\(\dfrac{2+\cos x}{x} \ge \dfrac{1}{x}\), and \(\int_1^\infty \frac1x\,dx\) diverges</li>
+      <li data-key="b">\(\dfrac{2+\cos x}{x} \le \dfrac{3}{x}\), and \(\int_1^\infty \frac3x\,dx\) diverges</li>
+      <li data-key="c">\(\dfrac{2+\cos x}{x} \ge \dfrac{1}{x^2}\), and \(\int_1^\infty \frac1{x^2}\,dx\) converges</li>
+    </ul>
+    <div class="fb" data-when="b"><p>Both statements are true, but being <em>smaller</em> than something infinite proves nothing.</p></div>
+    <div class="fb" data-when="c"><p>Both statements are true, but being <em>bigger</em> than something finite proves nothing.</p></div>
+  </div>
+  <div class="task" data-check="c6c" data-type="classify" data-novalue data-answer="conv">
+    <p class="q">\(\displaystyle\int_1^{\infty}\frac{\sin^2 x}{x^2}\,dx\): converges or diverges?</p>
+    <div class="fb" data-when="div"><p>\(0 \le \sin^2 x \le 1\). What does that tell you about \(\frac{\sin^2x}{x^2}\) compared with \(\frac{1}{x^2}\)?</p></div>
+  </div>
+
+  <h3>Integrals and sums: the staircase</h3>
+  <p>Rectangles of width 1 and height \(\frac{1}{n^p}\) form a staircase whose total area is the sum \(1 + \frac{1}{2^p} + \frac{1}{3^p} + \cdots\). Slide the staircase under (or over) the curve \(y = \frac{1}{x^p}\).</p>
+  <div class="widget" data-widget="s6s"></div>
+  <div class="callout beauty">
+    <p class="ttl">Beauty · The Basel problem</p>
+    <p>The picture shows \(1 + \frac14 + \frac19 + \frac1{16} + \cdots\) is less than 2: the steps after the first fit under \(\frac{1}{x^2}\), whose tail has area exactly 1. The exact sum stumped Europe's best mathematicians for nearly a century until Leonhard Euler found it in 1734:</p>
+    \[1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \cdots = \frac{\pi^2}{6} \approx 1.6449.\]
+    <p>Meanwhile the steps \(1 + \frac12 + \frac13 + \cdots\) sit on top of \(\frac1x\), whose area is infinite, so that sum grows without bound too.</p>
+  </div>
+  <div class="callout connect">
+    <p class="ttl">Connection · Coming in February</p>
+    <p>When you study series (Lesson 19 on), this picture becomes the <strong>Integral Test</strong>: a sum and its matching improper integral converge or diverge together. The \(p\)-integrals you found today become the \(p\)-series.</p>
+  </div>
+  <div class="reflect" data-refl="r6">
+    <p class="q">Explain in two or three sentences why \(\sum \frac{1}{n^2}\) and \(\int_1^\infty \frac{dx}{x^2}\) behave the same way. Use the staircase.</p>
+  </div>
+</section>
+
+<!-- ===================== STATION 7 ===================== -->
+<section class="station" id="s7" data-title="Gabriel's horn" data-short="A paradox">
+  <p class="kicker">Station 7 · A paradox</p>
+  <h2>Gabriel's horn</h2>
+  <p class="time">About 8 minutes</p>
+  <p class="lede">Revolve the curve \(y = \frac1x\), \(x \ge 1\), about the \(x\)-axis. You get an infinitely long horn. How much paint does it hold, and how much would it take to paint it?</p>
+  <div class="widget" data-widget="s7"></div>
+
+  <div class="task" data-check="c7a" data-type="classify" data-answer="pi">
+    <p class="q">Find the volume of the entire horn.</p>
+    <div class="fb" data-when="div"><p>Use the disk method: each slice is a disk of radius \(\frac1x\). Which \(p\)-integral do you get?</p></div>
+    <div class="fb" data-when="1"><p>Don't forget the \(\pi\) in the area of each disk, \(\pi r^2\).</p></div>
+    <div class="hint"><p>\(V = \pi\int_1^\infty\left(\frac1x\right)^2 dx\). You computed this integral at Station 1.</p></div>
+    <div class="sol"><p>\(V = \pi\displaystyle\lim_{b\to\infty}\int_1^{b}\frac{dx}{x^2} = \pi\cdot 1 = \pi.\)</p></div>
+  </div>
+  <div class="task" data-check="c7b" data-type="choice">
+    <p class="q">Now the inside surface. A thin slice of the horn at \(x\) is a band with circumference \(\frac{2\pi}{x}\) and width at least \(dx\) (the wall slants, so it's a bit wider). So the surface area is at least \(\displaystyle\int_1^{\infty}\frac{2\pi}{x}\,dx\). The surface area is…</p>
+    <ul class="opts">
+      <li data-key="fin">finite, because the volume is finite</li>
+      <li data-key="inf" data-correct>infinite</li>
+      <li data-key="can">impossible to tell from this</li>
+    </ul>
+    <div class="fb" data-when="fin"><p>Compute the lower bound: \(\int_1^\infty \frac{2\pi}{x}dx = 2\pi\lim_{b\to\infty}\ln b\). If the surface area is at least that much…</p></div>
+    <div class="fb" data-when="can"><p>It's a comparison: the surface area is <em>at least</em> \(2\pi\int_1^\infty\frac{dx}{x}\). Bigger than infinite is…</p></div>
+    <div class="fb" data-when="right"><p>The horn holds \(\pi\) cubic units, but its surface area is infinite.</p></div>
+  </div>
+
+  <div class="callout beauty">
+    <p class="ttl">The painter's paradox</p>
+    <p>You can fill the horn with \(\pi\) cubic units of paint, yet no amount of paint could ever coat its inside surface. Evangelista Torricelli found this shape in the 1640s, and it unsettled mathematicians and philosophers of his day.</p>
+  </div>
+  <div class="reflect talk" data-refl="t7">
+    <p class="q">Resolve the paradox with your table. Is it really a contradiction? (Think about how thick a coat of paint has to be, and how wide the horn is far out, say at \(x = 10^{9}\).)</p>
+  </div>
+  <div class="callout connect">
+    <p class="ttl">Connection · Friday's lesson</p>
+    <p>The slanted wall of each band is where the factor \(\sqrt{1 + \left(f'(x)\right)^2}\) comes from, the same factor you'll use for arc length on Friday.</p>
+  </div>
+</section>
+
+<!-- ===================== STATION 8 ===================== -->
+<section class="station" id="s8" data-title="Pitfall gallery" data-short="Checkpoint">
+  <p class="kicker">Station 8 · Mixed checkpoint</p>
+  <h2>Pitfall gallery</h2>
+  <p class="time">10 minutes in class; finish any remaining ones at home</p>
+  <p class="lede">Every one of these has a trap built in. Classify each integral, and give its value if it converges. Exact answers like <code>pi/2</code> or <code>1/ln(2)</code> are fine.</p>
+
+  <div class="task" data-check="g1" data-type="classify" data-answer="100">
+    <p class="q">1. \(\displaystyle\int_1^{\infty}\frac{1}{x^{1.01}}\,dx\)</p>
+    <div class="fb" data-when="div"><p>\(1.01 &gt; 1\). Barely, but it's on the convergent side.</p></div>
+    <div class="sol"><p>\(\frac{1}{p-1} = \frac{1}{0.01} = 100.\)</p></div>
+  </div>
+  <div class="task" data-check="g2" data-type="classify" data-answer="3/2">
+    <p class="q">2. \(\displaystyle\int_0^{1}\frac{1}{\sqrt[3]{x}}\,dx\)</p>
+    <div class="fb" data-when="div"><p>On \([0, 1]\) the rule flips: here \(p = \frac13 &lt; 1\), which converges.</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{t\to0^+}\left[\tfrac32 x^{2/3}\right]_t^1 = \tfrac32.\)</p></div>
+  </div>
+  <div class="task" data-check="g3" data-type="classify" data-answer="div">
+    <p class="q">3. \(\displaystyle\int_0^{2}\frac{1}{(x-1)^2}\,dx\)</p>
+    <div class="fb" data-when="-2"><p>The FTC trap from Station 3. The integrand is positive, so a negative answer is a red flag. Where is the asymptote?</p></div>
+    <div class="fb" data-when="conv"><p>There's an asymptote at \(x = 1\), inside the interval. Check each piece.</p></div>
+    <div class="sol"><p>\(\int_1^2 \frac{dx}{(x-1)^2}\) is a \(p = 2\) integral near its asymptote, so it diverges. One divergent piece makes the whole integral diverge.</p></div>
+  </div>
+  <div class="task" data-check="g4" data-type="classify" data-answer="div">
+    <p class="q">4. \(\displaystyle\int_0^{\infty}\cos x\,dx\)</p>
+    <div class="fb" data-when="conv"><p>\(\int_0^b\cos x\,dx = \sin b\). Does \(\sin b\) approach a single number as \(b\to\infty\)?</p></div>
+    <div class="fb" data-when="right"><p>\(\sin b\) oscillates forever and never settles, so the limit doesn't exist. Diverging doesn't always mean "goes to infinity."</p></div>
+    <div class="sol"><p>\(\lim_{b\to\infty}\sin b\) does not exist, so the integral diverges (by oscillation, not by growing).</p></div>
+  </div>
+  <div class="task" data-check="g5" data-type="classify" data-answer="1">
+    <p class="q">5. \(\displaystyle\int_{-\infty}^{0}e^{x}\,dx\)</p>
+    <div class="fb" data-when="div"><p>As \(x\to-\infty\), \(e^x \to 0\) very quickly. Compute \(\int_a^0 e^x dx = 1 - e^a\).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{a\to-\infty}\left(1 - e^{a}\right) = 1.\)</p></div>
+  </div>
+  <div class="task" data-check="g6" data-type="classify" data-answer="div">
+    <p class="q">6. \(\displaystyle\int_0^{\pi/2}\tan x\,dx\)</p>
+    <div class="fb" data-when="conv"><p>\(\tan x\) has an asymptote at \(\frac\pi2\), the upper limit. An antiderivative is \(-\ln(\cos x)\). What happens as \(x\to\frac{\pi}{2}^-\)?</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{t\to\pi/2^-}\left(-\ln\cos t\right) = \infty\), since \(\cos t \to 0^+\).</p></div>
+  </div>
+  <div class="task" data-check="g7" data-type="classify" data-answer="div">
+    <p class="q">7. \(\displaystyle\int_{-\infty}^{\infty}\frac{2x}{1+x^2}\,dx\)</p>
+    <div class="fb" data-when="0"><p>The symmetry trap from Station 4. Does each half converge on its own?</p></div>
+    <div class="fb" data-when="conv"><p>Check one half: \(\int_0^{b}\frac{2x}{1+x^2}dx = \ln(1+b^2)\).</p></div>
+    <div class="sol"><p>\(\int_0^\infty\frac{2x}{1+x^2}dx = \lim_{b\to\infty}\ln(1+b^2) = \infty\), so the integral diverges even though the function is odd.</p></div>
+  </div>
+  <div class="task" data-check="g8" data-type="classify" data-answer="4">
+    <p class="q">8. \(\displaystyle\int_0^{4}\frac{1}{\sqrt{4-x}}\,dx\)</p>
+    <div class="fb" data-when="div"><p>The asymptote is at the endpoint \(x = 4\), and the power is \(\frac12\). Which side of the tipping point is that?</p></div>
+    <div class="fb" data-when="-4"><p>Check the sign from the chain rule: \(\frac{d}{dx}\left(-2\sqrt{4-x}\right) = \frac{1}{\sqrt{4-x}}\).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{t\to4^-}\left[-2\sqrt{4-x}\right]_0^t = 0 + 2\sqrt4 = 4.\)</p></div>
+  </div>
+  <div class="task" data-check="g9" data-type="classify" data-answer="1">
+    <p class="q">9. \(\displaystyle\int_e^{\infty}\frac{1}{x(\ln x)^2}\,dx\)</p>
+    <div class="fb" data-when="div"><p>Let \(u = \ln x\). You get \(\int_1^\infty u^{-2}du\).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{b\to\infty}\left[-\frac{1}{\ln x}\right]_e^b = 0 + \frac{1}{\ln e} = 1.\)</p></div>
+  </div>
+  <div class="task" data-check="g10" data-type="classify" data-answer="1">
+    <p class="q">10. \(\displaystyle\int_1^{\infty}\frac{\ln x}{x^2}\,dx\)</p>
+    <div class="fb" data-when="div"><p>\(\ln x\) grows, but far more slowly than \(x^2\). Use parts with \(u = \ln x\), then L'Hôpital on \(\frac{\ln b}{b}\).</p></div>
+    <div class="hint"><p>Parts: \(\int\frac{\ln x}{x^2}dx = -\frac{\ln x}{x} + \int\frac{1}{x^2}dx\).</p></div>
+    <div class="sol"><p>\(\displaystyle\lim_{b\to\infty}\left[-\frac{\ln x}{x} - \frac1x\right]_1^b = (0 - 0) - (0 - 1) = 1.\)</p></div>
+  </div>
+
+  <h3>Closing reflection</h3>
+  <div class="reflect" data-refl="r8a">
+    <p class="q">Three things you'd tell yourself the night before Test 2 about improper integrals.</p>
+  </div>
+  <div class="reflect" data-refl="r8b">
+    <p class="q">Which result today surprised you most, and why? Did any of your predictions turn out wrong?</p>
+  </div>
+  <div class="reflect" data-refl="r8c">
+    <p class="q">Pick one connection you saw today (series, volumes, L'Hôpital, factorials, the bell curve) and explain it in two sentences to someone who hasn't seen it.</p>
+  </div>
+</section>
+
+<!-- ===================== JOURNAL ===================== -->
+<section class="station" id="s9" data-title="Your journal" data-short="Save &amp; submit">
+  <p class="kicker">Journal</p>
+  <h2>Your journal</h2>
+  <p class="lede noprint">Everything you wrote today, in one place. Your work is saved in this browser only, so download or print it before you leave.</p>
+  <div class="btnrow noprint">
+    <button type="button" class="btn primary" id="dlBtn">Download as a text file</button>
+    <button type="button" class="btn" id="printBtn">Print or save as PDF</button>
+    <button type="button" class="btn" id="resetBtn">Start over…</button>
+  </div>
+  <div id="journal"></div>
+
+  <details class="teacher noprint">
+    <summary>For the teacher: pacing and notes</summary>
+    <p>Built for one 75-minute block (Lesson 8, Improper Integrals Parts 1 and 2). Students can work alone or in pairs; the "Talk it over" prompts are written for table groups.</p>
+    <table class="data">
+      <tr><th>Minutes</th><th>Station</th><th>Whole-class stop</th></tr>
+      <tr><td>0–5</td><td>0 · The question</td><td>Poll the predictions by show of hands</td></tr>
+      <tr><td>5–20</td><td>1 · Chasing the tail</td><td>Definition and limit notation (Part 1)</td></tr>
+      <tr><td>20–32</td><td>2 · The tipping point</td><td>p = 1 on both sides; the mirror</td></tr>
+      <tr><td>32–45</td><td>3 · Hidden asymptotes</td><td>The −2 answer (Part 2)</td></tr>
+      <tr><td>45–53</td><td>4 · Both directions</td><td>Symmetric versus lopsided race</td></tr>
+      <tr><td>53–65</td><td>5 · Racing to zero</td><td>n! from the table</td></tr>
+      <tr><td>65–75</td><td>8 · Pitfall gallery</td><td>Exit reflection; rest of gallery with HW 6 and 7</td></tr>
+    </table>
+    <p>Station 6 (comparison and the staircase) is marked optional: comparison for integrals isn't tested on the AP exam, but it's a strong preview of the Integral Test in Lesson 19 and works well for students who finish early. Station 7 (Gabriel's horn) makes a good opener for Friday's arc length lesson.</p>
+    <p>Progress and writing are stored in each student's browser (no accounts, nothing is sent anywhere). Students submit by downloading the journal or printing it to PDF and uploading to Canvas. A direct link to any station works: add <code>#s3</code> to the address, for example.</p>
+  </details>
+</section>
+
+    </main>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const PI=Math.PI;
+
+/* ================= storage ================= */
+const KEY='improper-integrals-v1';
+let st={name:'',station:'s0',checks:{},refl:{},pred:{},w:{}};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object')st=Object.assign(st,o);}}catch(e){}
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}},150);}
+function flush(){clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
+
+/* ================= math rendering ================= */
+function tex(s,display){
+  if(window.katex){try{return katex.renderToString(s,{displayMode:!!display,throwOnError:false});}catch(e){}}
+  return '<code>'+s.replace(/</g,'&lt;')+'</code>';
+}
+function renderMath(el){
+  if(window.renderMathInElement){
+    try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}catch(e){}
+  }
+}
+function plainText(el){
+  const c=el.cloneNode(true);
+  c.querySelectorAll('.katex').forEach(k=>{const a=k.querySelector('annotation');k.replaceWith(document.createTextNode(a?a.textContent:k.textContent));});
+  return c.textContent.replace(/\s+/g,' ').trim();
+}
+
+/* ================= answer parser ================= */
+const DIV_WORDS=['inf','infinity','∞','+inf','diverges','diverge','div','dne','undefined','none'];
+const NAMES=['sqrt','cbrt','sin','cos','tan','arctan','atan','exp','ln','log','pi','e'];
+const FN={sqrt:Math.sqrt,cbrt:Math.cbrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,arctan:Math.atan,atan:Math.atan,exp:Math.exp,ln:Math.log,log:Math.log};
+function cleanAns(s){return String(s).trim().toLowerCase().replace(/π/g,'pi').replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/√/g,'sqrt').replace(/∛/g,'cbrt').replace(/\*\*/g,'^').replace(/\s+/g,'');}
+function evalExpr(src){
+  const s=cleanAns(src);if(!s)throw new Error('empty');
+  const tk=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;let k=j;
+      // scientific notation like 1e6 only when followed by digits
+      if(s[k]==='e'&&/[0-9]/.test(s[k+1]||'')){k++;while(k<s.length&&/[0-9]/.test(s[k]))k++;}
+      const v=Number(s.slice(i,k));if(!isFinite(v))throw new Error('num');tk.push({t:'n',v});i=k;}
+    else if(/[a-z]/.test(c)){let j=i;while(j<s.length&&/[a-z]/.test(s[j]))j++;let w=s.slice(i,j);
+      while(w.length){const nm=NAMES.find(n=>w.startsWith(n));if(!nm)throw new Error('name');tk.push({t:'id',v:nm});w=w.slice(nm.length);}i=j;}
+    else if('+-*/^()'.includes(c)){tk.push({t:c});i++;}
+    else throw new Error('char');}
+  let p=0;const peek=()=>tk[p];
+  function expr(){let a=term();while(peek()&&(peek().t==='+'||peek().t==='-')){const op=tk[p++].t,b=term();a=op==='+'?a+b:a-b;}return a;}
+  function term(){let a=unary();for(;;){const k=peek();if(!k)break;
+    if(k.t==='*'||k.t==='/'){p++;const b=unary();a=k.t==='*'?a*b:a/b;}
+    else if(k.t==='n'||k.t==='id'||k.t==='('){a=a*power();}else break;}return a;}
+  function unary(){const k=peek();if(k&&k.t==='-'){p++;return -unary();}if(k&&k.t==='+'){p++;return unary();}return power();}
+  function power(){const b=prim();if(peek()&&peek().t==='^'){p++;return Math.pow(b,unary());}return b;}
+  function prim(){const k=tk[p++];if(!k)throw new Error('end');
+    if(k.t==='n')return k.v;
+    if(k.t==='('){const a=expr();if(!tk[p]||tk[p].t!==')')throw new Error('paren');p++;return a;}
+    if(k.t==='id'){if(k.v==='pi')return PI;if(k.v==='e')return Math.E;
+      const f=FN[k.v];if(peek()&&peek().t==='('){p++;const a=expr();if(!tk[p]||tk[p].t!==')')throw new Error('paren');p++;return f(a);}
+      return f(power());}
+    throw new Error('tok');}
+  const v=expr();if(p<tk.length)throw new Error('extra');return v;
+}
+function readAnswer(src){
+  const s=cleanAns(src);if(!s)return {kind:'empty'};
+  if(DIV_WORDS.includes(s))return {kind:'div'};
+  try{const v=evalExpr(s);if(!isFinite(v))return {kind:'bad'};return {kind:'num',v};}catch(e){return {kind:'bad'};}
+}
+function close(a,b){return Math.abs(a-b)<=Math.max(1e-6,0.004*Math.abs(b));}
+
+/* ================= icons + callouts ================= */
+const ICON={def:'i-book',pitfall:'i-warn',beauty:'i-star',connect:'i-link'};
+document.querySelectorAll('.callout').forEach(c=>{
+  const kind=['def','pitfall','beauty','connect'].find(k=>c.classList.contains(k));
+  const t=c.querySelector('.ttl');if(kind&&t)t.insertAdjacentHTML('afterbegin',`<svg aria-hidden="true"><use href="#${ICON[kind]}"/></svg>`);
+});
+function head(icon,text){return `<p class="cardhead"><svg aria-hidden="true"><use href="#${icon}"/></svg>${text}</p>`;}
+
+/* ================= predictions ================= */
+const predictText={};
+function setupPredict(el){
+  const id=el.dataset.pred;const opts=[...el.querySelectorAll('.opts li')];
+  el.insertAdjacentHTML('afterbegin',head('i-eye','Predict first'));
+  const name='pr-'+id;
+  opts.forEach(li=>{const k=li.dataset.key;li.innerHTML=`<label><input type="radio" name="${name}" value="${k}"><span>${li.innerHTML}</span></label>`;
+    predictText[id+':'+k]=li;});
+  const row=document.createElement('div');row.className='btnrow';
+  row.innerHTML='<button type="button" class="btn primary">Lock in my prediction</button>';
+  const note=document.createElement('p');note.className='locked-note';note.hidden=true;
+  el.append(row,note);
+  const btn=row.querySelector('button');
+  const radios=[...el.querySelectorAll('input[type=radio]')];
+  const mark=()=>radios.forEach(r=>r.closest('label').classList.toggle('sel',r.checked));
+  radios.forEach(r=>r.addEventListener('change',mark));
+  function lock(k,quiet){
+    radios.forEach(r=>{r.checked=r.value===k;r.disabled=true;});mark();
+    btn.hidden=true;note.hidden=false;note.textContent='Locked in. Keep going to find out.';
+    document.querySelectorAll(`[data-after="${id}"]`).forEach(a=>a.classList.add('shown'));
+    fillRecalls();if(!quiet)refreshWidgets();
+  }
+  btn.addEventListener('click',()=>{const r=radios.find(r=>r.checked);if(!r){note.hidden=false;note.textContent='Choose one first. There’s no penalty for guessing wrong.';return;}
+    st.pred[id]=r.value;save();lock(r.value);updateProgress();});
+  if(st.pred[id])lock(st.pred[id],true);
+}
+function fillRecalls(){
+  document.querySelectorAll('[data-recall]').forEach(sp=>{const id=sp.dataset.recall,k=st.pred[id];
+    if(k&&predictText[id+':'+k]){const span=predictText[id+':'+k].querySelector('span');sp.innerHTML='“'+(span?span.innerHTML:'')+'”';}
+    else sp.textContent='(no prediction yet)';});
+}
+
+/* ================= reflections ================= */
+function setupReflect(el){
+  const id=el.dataset.refl;const talk=el.classList.contains('talk');
+  el.insertAdjacentHTML('afterbegin',head(talk?'i-talk':'i-pen',talk?'Talk it over':'Reflect'));
+  const ta=document.createElement('textarea');ta.setAttribute('aria-label',talk?'Notes from your discussion':'Your reflection');
+  ta.placeholder=talk?'Notes from your discussion…':'Write in full sentences…';
+  ta.value=st.refl[id]||'';
+  const sv=document.createElement('div');sv.className='saved';
+  el.append(ta,sv);
+  let t=null;
+  ta.addEventListener('input',()=>{st.refl[id]=ta.value;save();sv.textContent='Saving…';clearTimeout(t);t=setTimeout(()=>{sv.textContent='Saved in this browser';updateProgress();},500);});
+}
+
+/* ================= checks ================= */
+const checks={};
+function setupCheck(el){
+  const id=el.dataset.check,type=el.dataset.type;
+  el.insertAdjacentHTML('afterbegin',head('i-check','Check yourself'));
+  const fbs=[...el.querySelectorAll(':scope > .fb')];
+  const hint=el.querySelector(':scope > .hint'),sol=el.querySelector(':scope > .sol');
+  const out=document.createElement('div');out.className='feedback';out.setAttribute('aria-live','polite');
+  const extra=document.createElement('div');
+  const S=st.checks[id]||(st.checks[id]={status:'',tries:0,val:null});
+  let ui={};
+  const ansAttr=el.dataset.answer;
+  if(type==='value'||type==='classify'){
+    const wrap=document.createElement('div');
+    let html='';
+    if(type==='classify')html+=`<div class="seg" role="group" aria-label="Converges or diverges"><button type="button" data-c="conv" aria-pressed="false">Converges</button><button type="button" data-c="div" aria-pressed="false">Diverges</button></div>`;
+    const hasVal=type==='value'||!('novalue' in el.dataset);
+    html+=`<div class="answer" style="margin-top:${type==='classify'?'10px':'0'}"${type==='classify'?' hidden':''}>`+
+      (hasVal?`<label class="syntax" for="in-${id}">${type==='classify'?'Value:':'Answer:'}</label><input type="text" id="in-${id}" spellcheck="false" autocomplete="off" placeholder="${type==='value'?'e.g. 1/2, pi, inf':'e.g. 1/2, pi/2, 3+ln(2)'}">`:'')+
+      `</div><div class="btnrow"><button type="button" class="btn primary" data-go>Check</button><span class="syntax">${hasVal?'Exact answers or decimals are fine: 1/3, pi/4, sqrt(2), ln(2), 2^(1/3).':''}</span></div>`;
+    wrap.innerHTML=html;el.append(wrap);
+    ui.inp=wrap.querySelector('input');ui.ans=wrap.querySelector('.answer');ui.seg=wrap.querySelector('.seg');ui.go=wrap.querySelector('[data-go]');ui.hasVal=hasVal;
+    ui.choice=null;
+    if(ui.seg){ui.seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ui.choice=b.dataset.c;
+      ui.seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      ui.ans.hidden=!(b.dataset.c==='conv'&&hasVal);if(!ui.ans.hidden&&ui.inp)ui.inp.focus();}));}
+    if(ui.inp)ui.inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ui.go.click();}});
+  }else if(type==='choice'||type==='multi'){
+    const lis=[...el.querySelectorAll('.opts li')];
+    lis.forEach(li=>{li.innerHTML=`<label><input type="${type==='choice'?'radio':'checkbox'}" name="ck-${id}" value="${li.dataset.key}"><span>${li.innerHTML}</span></label>`;});
+    ui.inputs=[...el.querySelectorAll('.opts input')];
+    ui.inputs.forEach(r=>r.addEventListener('change',()=>ui.inputs.forEach(x=>{const l=x.closest('label');l.classList.toggle('sel',x.checked);l.classList.remove('ok','no');})));
+    const row=document.createElement('div');row.className='btnrow';row.innerHTML='<button type="button" class="btn primary" data-go>Check</button>';el.append(row);ui.go=row.querySelector('button');
+  }else if(type==='table'){
+    const cells=[...el.querySelectorAll('.cells li')];const ul=el.querySelector('.cells');
+    const row=document.createElement('div');row.className='tblrow';
+    cells.forEach((li,i)=>{const lab=document.createElement('label');lab.innerHTML=li.innerHTML+' <input type="text" spellcheck="false" autocomplete="off" aria-label="value">';lab.querySelector('input').dataset.answer=li.dataset.answer;row.append(lab);});
+    ul.replaceWith(row);ui.inputs=[...row.querySelectorAll('input')];
+    const br=document.createElement('div');br.className='btnrow';br.innerHTML='<button type="button" class="btn primary" data-go>Check</button>';el.append(br);ui.go=br.querySelector('button');
+  }
+  el.append(out,extra);
+  const fbFor=w=>fbs.find(f=>f.dataset.when===w);
+  const numFb=v=>fbs.find(f=>{const w=f.dataset.when;if(!/^[-0-9.]/.test(w))return false;const n=Number(w);return isFinite(n)&&close(v,n);});
+  function show(kind,msgEl,lead){
+    out.className='feedback '+(kind==='right'?'right':kind==='shown'?'shown':'wrong');
+    const verdict=kind==='right'?'Correct.':kind==='shown'?'Solution shown.':'Not yet.';
+    out.innerHTML=`<p><span class="verdict">${verdict}</span> ${lead||''}</p>`+(msgEl?msgEl.innerHTML:'');
+  }
+  function renderExtras(){
+    extra.innerHTML='';
+    if(S.status==='right'||S.status==='shown'){
+      if(sol&&S.status==='shown'){extra.innerHTML=`<div class="solbox">${sol.innerHTML}</div>`;}
+      else if(sol&&S.status==='right'){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='See a worked solution';
+        b.addEventListener('click',()=>{b.replaceWith(Object.assign(document.createElement('div'),{className:'solbox',innerHTML:sol.innerHTML}));});
+        const r=document.createElement('div');r.className='btnrow';r.append(b);extra.append(r);}
+      return;
+    }
+    const r=document.createElement('div');r.className='btnrow';
+    if(hint&&S.tries>=1){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Show a hint';
+      b.addEventListener('click',()=>{b.replaceWith(Object.assign(document.createElement('div'),{className:'hintbox',innerHTML:hint.innerHTML}));});r.append(b);}
+    if(S.tries>=2){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=sol?'Show the solution':'Show the answer';
+      b.addEventListener('click',()=>{S.status='shown';save();revealAnswer();show('shown',null);renderExtras();updateProgress();});r.append(b);}
+    if(r.children.length)extra.append(r);
+  }
+  function revealAnswer(){
+    if(type==='choice'||type==='multi'){
+      el.querySelectorAll('.opts li').forEach(li=>{const inp=li.querySelector('input');const l=li.querySelector('label');
+        l.classList.remove('sel','no');if('correct' in li.dataset){inp.checked=true;l.classList.add('ok');}else inp.checked=false;});
+    }else if(type==='table'){ui.inputs.forEach(i=>{i.value=i.dataset.answer;});}
+    else{
+      const div=ansAttr==='div',conv=ansAttr==='conv';
+      if(ui.seg){ui.seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===(div?'div':'conv'))));ui.choice=div?'div':'conv';ui.ans.hidden=div||!ui.hasVal;}
+      if(ui.inp&&!div&&!conv)ui.inp.value=ansAttr;
+      if(ui.inp&&div&&type==='value')ui.inp.value='inf';
+    }
+  }
+  function lockIfDone(){
+    const done=S.status==='right'||S.status==='shown';
+    if(ui.go)ui.go.disabled=done;
+    if(done){
+      el.querySelectorAll('input').forEach(i=>i.disabled=true);
+      if(ui.seg)ui.seg.querySelectorAll('button').forEach(b=>b.disabled=true);
+    }
+  }
+  function grade(){
+    if(S.status==='right'||S.status==='shown')return;
+    let ok=false,msg=null,lead='',value=null;
+    if(type==='choice'){
+      const r=ui.inputs.find(x=>x.checked);if(!r){show('wrong',null,'Choose an answer first.');return;}
+      value=r.value;const li=r.closest('li');ok='correct' in li.dataset;
+      r.closest('label').classList.add(ok?'ok':'no');
+      msg=ok?fbFor('right'):(fbFor(r.value)||fbFor('any'));
+    }else if(type==='multi'){
+      const lis=[...el.querySelectorAll('.opts li')];value=ui.inputs.filter(x=>x.checked).map(x=>x.value);
+      ok=lis.every(li=>('correct' in li.dataset)===li.querySelector('input').checked);
+      if(ok)lis.forEach(li=>{if('correct' in li.dataset)li.querySelector('label').classList.add('ok');});
+      else{const nRight=lis.filter(li=>('correct' in li.dataset)===li.querySelector('input').checked).length;lead=`${nRight} of ${lis.length} are marked correctly.`;}
+      msg=ok?fbFor('right'):fbFor('any');
+    }else if(type==='table'){
+      let bad=0;value=ui.inputs.map(i=>i.value);
+      ui.inputs.forEach(i=>{const a=readAnswer(i.value);const good=a.kind==='num'&&close(a.v,Number(i.dataset.answer));i.style.borderColor=good?'var(--good)':'var(--hot)';if(!good)bad++;});
+      ok=bad===0;lead=ok?'':`${bad} of ${ui.inputs.length} still need work.`;msg=ok?fbFor('right'):fbFor('any');
+    }else{
+      const truth=ansAttr==='div'?{kind:'div'}:ansAttr==='conv'?{kind:'conv'}:{kind:'num',v:evalExpr(ansAttr)};
+      let said;
+      if(type==='classify'){
+        if(!ui.choice){show('wrong',null,'Choose converges or diverges first.');return;}
+        if(ui.choice==='div')said={kind:'div'};
+        else if(!ui.hasVal)said={kind:'conv'};
+        else{said=readAnswer(ui.inp.value);if(said.kind==='empty'){show('wrong',null,'Enter the value it converges to.');return;}
+          if(said.kind==='div')said={kind:'div'};}
+      }else{said=readAnswer(ui.inp.value);if(said.kind==='empty'){show('wrong',null,'Enter an answer first.');return;}}
+      if(said.kind==='bad'){show('wrong',null,'I couldn’t read that answer. Try a number or an expression like 1/2, pi/4, 3+2^(1/3), or inf.');return;}
+      value=ui.inp?ui.inp.value:'';value=(ui.choice||'')+'|'+value;
+      if(truth.kind==='div'){ok=said.kind==='div';if(!ok){msg=(said.kind==='num'&&numFb(said.v))||fbFor('conv')||fbFor('any');}}
+      else if(truth.kind==='conv'){ok=said.kind==='conv';if(!ok)msg=fbFor('div')||fbFor('any');}
+      else{
+        if(said.kind==='div'){ok=false;msg=fbFor('div')||fbFor('any');lead=type==='classify'?'':'';}
+        else{ok=close(said.v,truth.v);if(!ok){msg=numFb(said.v)||fbFor('any');if(!msg)lead=type==='classify'?'It does converge, but not to that value.':'';}}
+      }
+      if(ok)msg=fbFor('right');
+    }
+    S.val=value;
+    if(ok){S.status='right';show('right',msg);}
+    else{S.tries++;S.status='';show('wrong',msg,lead);}
+    save();renderExtras();lockIfDone();updateProgress();
+  }
+  ui.go.addEventListener('click',grade);
+  // restore
+  if(S.status==='right'||S.status==='shown'){revealAnswer();show(S.status,S.status==='right'?fbFor('right'):null);}
+  renderExtras();lockIfDone();
+  checks[id]=S;
+}
+
+/* ================= stations + nav ================= */
+const stations=[...document.querySelectorAll('section.station')];
+function stationStats(sec){
+  const cks=[...sec.querySelectorAll('[data-check]')].map(e=>e.dataset.check);
+  const done=cks.filter(id=>st.checks[id]&&(st.checks[id].status==='right'||st.checks[id].status==='shown')).length;
+  const refl=[...sec.querySelectorAll('[data-refl]')].map(e=>e.dataset.refl);
+  const wrote=refl.filter(id=>(st.refl[id]||'').trim().length>0).length;
+  const preds=[...sec.querySelectorAll('[data-pred]')].map(e=>e.dataset.pred);
+  const pd=preds.filter(id=>st.pred[id]).length;
+  return {cks:cks.length,done,refl:refl.length,wrote,preds:preds.length,pd};
+}
+function buildNav(){
+  const ol=$('navList');ol.innerHTML='';
+  stations.forEach((s,i)=>{const li=document.createElement('li');
+    const n=s.id==='s9'?'✎':String(i);
+    li.innerHTML=`<button type="button" data-go="${s.id}"><span class="num">${n}</span><span>${s.dataset.title}<span class="tag">${s.dataset.short}</span></span><span class="prog"></span></button>`;
+    li.querySelector('button').addEventListener('click',()=>go(s.id,true));ol.append(li);});
+}
+function updateProgress(){
+  let tot=0,done=0;
+  stations.forEach(s=>{const k=stationStats(s);const b=document.querySelector(`[data-go="${s.id}"]`);if(!b)return;
+    const prog=b.querySelector('.prog');
+    if(s.id==='s9'){prog.textContent='';return;}
+    if(!('optional' in s.dataset)){tot+=k.cks;done+=k.done;}
+    prog.textContent=k.cks?`${k.done}/${k.cks}`:'';
+    const complete=k.done===k.cks&&k.wrote===k.refl&&k.pd===k.preds;
+    b.parentElement.classList.toggle('done',complete);
+    b.title=`${k.done} of ${k.cks} checks, ${k.wrote} of ${k.refl} reflections`;});
+  $('totProg').textContent=`${done} of ${tot}`;$('totBar').style.width=(tot?100*done/tot:0)+'%';
+  if(document.querySelector('#s9.on'))buildJournal();
+}
+function go(id,scroll){
+  if(!document.getElementById(id))id='s0';
+  stations.forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('[data-go]').forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  st.station=id;save();
+  if(history.replaceState)history.replaceState(null,'','#'+id);
+  if(id==='s9')buildJournal();
+  refreshWidgets();
+  if(scroll){const m=$('main');const y=m.getBoundingClientRect().top+window.scrollY-10;if(window.scrollY>y)window.scrollTo({top:y});}
+}
+stations.forEach((s,i)=>{
+  const nav=document.createElement('div');nav.className='station-nav';
+  const prev=stations[i-1],next=stations[i+1];
+  nav.innerHTML=(prev?`<button type="button" class="btn" data-to="${prev.id}">← ${prev.dataset.title}</button>`:'<span></span>')+
+    (next?`<button type="button" class="btn primary" data-to="${next.id}">${next.dataset.title} →</button>`:'');
+  nav.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.to,true)));
+  s.append(nav);
+});
+
+/* ================= journal ================= */
+function journalItems(){
+  const items=[];
+  stations.forEach((s,i)=>{if(s.id==='s9')return;
+    const list=[];
+    s.querySelectorAll('[data-pred],[data-refl]').forEach(el=>{
+      const q=el.querySelector('.q');if(!q)return;
+      if(el.dataset.pred){const k=st.pred[el.dataset.pred];const li=k&&predictText[el.dataset.pred+':'+k];
+        list.push({kind:'Prediction',q:plainText(q),a:li?plainText(li.querySelector('span')||li):''});}
+      else list.push({kind:el.classList.contains('talk')?'Talk it over':'Reflection',q:plainText(q),a:(st.refl[el.dataset.refl]||'').trim()});
+    });
+    const k=stationStats(s);
+    items.push({title:`Station ${i}: ${s.dataset.title}`,list,score:k.cks?`${k.done} of ${k.cks} checks complete`:''});
+  });
+  return items;
+}
+function buildJournal(){
+  const box=$('journal');const items=journalItems();
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  box.innerHTML=`<p><strong>${esc(st.name||'(add your name at the top)')}</strong> · Improper integrals</p>`+
+    items.map(it=>`<h3>${esc(it.title)}</h3>${it.score?`<p class="syntax">${it.score}</p>`:''}`+
+      it.list.map(x=>`<div class="journal-item"><div class="jq">${x.kind}: ${esc(x.q)}</div><div class="ja${x.a?'':' empty'}">${x.a?esc(x.a):'(nothing written yet)'}</div></div>`).join('')).join('');
+}
+$('dlBtn').addEventListener('click',()=>{
+  const items=journalItems();
+  let t=`Improper integrals journal\nName: ${st.name||''}\nSaved: ${new Date().toLocaleString()}\n`;
+  items.forEach(it=>{t+=`\n==== ${it.title} ====\n`+(it.score?it.score+'\n':'');it.list.forEach(x=>{t+=`\n[${x.kind}] ${x.q}\n${x.a||'(nothing written yet)'}\n`;});});
+  const nm=(st.name||'').replace(/[^A-Za-z0-9 _-]/g,'').trim();
+  const blob=new Blob([t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`Improper integrals journal${nm?' - '+nm:''}.txt`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+});
+$('printBtn').addEventListener('click',()=>{buildJournal();window.print();});
+let resetArm=false;
+$('resetBtn').addEventListener('click',e=>{
+  if(!resetArm){resetArm=true;e.target.textContent='Click again to erase everything';e.target.style.borderColor='var(--hot)';
+    setTimeout(()=>{resetArm=false;e.target.textContent='Start over…';e.target.style.borderColor='';},4000);return;}
+  try{localStorage.removeItem(KEY);}catch(err){}location.hash='s0';location.reload();
+});
+$('nameIn').value=st.name||'';
+$('nameIn').addEventListener('input',e=>{st.name=e.target.value;save();});
+
+/* ================= canvas plotting ================= */
+function colors(){const cs=getComputedStyle(document.documentElement);const g=n=>cs.getPropertyValue(n).trim();
+  return {ink:g('--ink'),muted:g('--muted'),line:g('--line'),grid:g('--grid'),panel:g('--panel'),paper:g('--paper'),region:g('--region'),slice:g('--slice'),hot:g('--hot'),focus:g('--focus'),good:g('--good')};}
+function rgb(hex){hex=hex.replace('#','');if(hex.length===3)hex=hex.split('').map(c=>c+c).join('');const n=parseInt(hex,16);return [(n>>16)&255,(n>>8)&255,n&255];}
+function alpha(hex,a){const [r,g,b]=rgb(hex);return `rgba(${r},${g},${b},${a})`;}
+function niceStep(range,target){const raw=range/target,p=Math.pow(10,Math.floor(Math.log10(raw)));for(const m of [1,2,5,10])if(raw<=m*p)return m*p;return 10*p;}
+function fmt(v,d){
+  if(v===Infinity)return '∞';if(v===-Infinity)return '−∞';if(!isFinite(v))return '—';
+  if(Math.abs(v)<1e-12)return '0';
+  const a=Math.abs(v);let s;
+  if(a>=1e7||a<1e-4){const e=Math.floor(Math.log10(a));const m=v/Math.pow(10,e);
+    return String(parseFloat(m.toPrecision(3))).replace('-','−')+' × 10<sup>'+String(e).replace('-','−')+'</sup>';}
+  s=a>=1000?v.toLocaleString('en-US',{maximumFractionDigits:1}):String(parseFloat(v.toPrecision(d||5)));
+  return s.replace('-','−');
+}
+function sizeCanvas(cv,ratio,minH,maxH){
+  const W=cv.parentElement.clientWidth||600;const H=Math.round(Math.max(minH||220,Math.min(maxH||460,W*(ratio||.55))));
+  const dpr=window.devicePixelRatio||1;cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);return {ctx,W,H};
+}
+/* plot frame: o = {x:[x0,x1], y:[y0,y1], pad:{l,r,t,b}, xlab, ylab, equal} */
+function frame(cv,o){
+  const {ctx,W,H}=sizeCanvas(cv,o.ratio,o.minH,o.maxH);
+  const pad=Object.assign({l:40,r:14,t:12,b:26},o.pad||{});
+  let [x0,x1]=o.x,[y0,y1]=o.y;
+  const pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  if(o.equal){const sx=pw/(x1-x0),sy=ph/(y1-y0),s=Math.min(sx,sy);const cxm=(x0+x1)/2,cym=(y0+y1)/2;
+    x0=cxm-pw/s/2;x1=cxm+pw/s/2;y0=cym-ph/s/2;y1=cym+ph/s/2;}
+  const X=x=>pad.l+(x-x0)/(x1-x0)*pw,Y=y=>pad.t+(y1-y)/(y1-y0)*ph;
+  const c=colors();
+  const F={ctx,W,H,X,Y,x0,x1,y0,y1,c,pad,pw,ph};
+  // grid
+  const sx=o.xstep||niceStep(x1-x0,Math.max(4,Math.round(pw/80))),sy=o.ystep||niceStep(y1-y0,Math.max(3,Math.round(ph/55)));
+  ctx.lineWidth=1;ctx.strokeStyle=c.grid;ctx.beginPath();
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1;x+=sx){ctx.moveTo(X(x),pad.t);ctx.lineTo(X(x),pad.t+ph);}
+  for(let y=Math.ceil(y0/sy)*sy;y<=y1;y+=sy){ctx.moveTo(pad.l,Y(y));ctx.lineTo(pad.l+pw,Y(y));}
+  ctx.stroke();
+  // axes
+  ctx.strokeStyle=c.muted;ctx.lineWidth=1.2;ctx.beginPath();
+  const ay=y0<=0&&y1>=0?Y(0):pad.t+ph,ax=x0<=0&&x1>=0?X(0):pad.l;
+  ctx.moveTo(pad.l,ay);ctx.lineTo(pad.l+pw,ay);ctx.moveTo(ax,pad.t);ctx.lineTo(ax,pad.t+ph);ctx.stroke();
+  ctx.fillStyle=c.muted;ctx.font='11px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='top';
+  const lbl=v=>{const s=Math.abs(v)<1e-9?'0':(Math.abs(v)>=10000?v.toExponential(0).replace('e+',' e'):String(parseFloat(v.toPrecision(4))));return s.replace('-','−');};
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx){if(Math.abs(x)<1e-9&&y0<0)continue;ctx.fillText(o.xfmt?o.xfmt(x):lbl(x),X(x),Math.min(ay+4,pad.t+ph+4));}
+  ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy){if(Math.abs(y)<1e-9)continue;ctx.fillText(lbl(y),Math.max(ax-5,pad.l-5),Y(y));}
+  ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t,pw,ph);ctx.clip();
+  F.done=()=>ctx.restore();
+  return F;
+}
+function curve(F,f,lo,hi,col,w,dash){
+  const {ctx,X,Y,x0,x1,y0,y1,pw}=F;lo=Math.max(lo,x0);hi=Math.min(hi,x1);if(hi<=lo)return;
+  const N=Math.max(300,Math.round(pw*2));const big=(y1-y0)*20;
+  ctx.beginPath();let pen=false,prev=NaN;
+  for(let i=0;i<=N;i++){const x=lo+(hi-lo)*i/N;let y=f(x);
+    if(!isFinite(y)||Math.abs(y)>big||(pen&&isFinite(prev)&&Math.sign(y)!==Math.sign(prev)&&Math.abs(y-prev)>(y1-y0)*2)){pen=false;prev=y;continue;}
+    if(pen)ctx.lineTo(X(x),Y(y));else ctx.moveTo(X(x),Y(y));pen=true;prev=y;}
+  ctx.setLineDash(dash||[]);ctx.lineWidth=w||2.2;ctx.strokeStyle=col;ctx.stroke();ctx.setLineDash([]);
+}
+// shade between f and g (default 0); positive part in colP, negative in colN
+function shade(F,f,lo,hi,colP,colN,g,a){
+  const {ctx,X,Y,x0,x1,y0,y1,pw}=F;lo=Math.max(lo,x0-(x1-x0)*.01);hi=Math.min(hi,x1+(x1-x0)*.01);if(hi<=lo)return;
+  g=g||(()=>0);a=a==null?.32:a;
+  const N=Math.max(200,Math.round(pw*(hi-lo)/(x1-x0)*1.5));const span=y1-y0;
+  const clampY=v=>!isFinite(v)?(v>0?y1+span:y0-span):Math.max(y0-span,Math.min(y1+span,v));
+  for(const sign of [1,-1]){
+    ctx.beginPath();
+    const pts=[];for(let i=0;i<=N;i++){const x=lo+(hi-lo)*i/N;let fy=f(x),gy=g(x);if(isNaN(fy))fy=gy;
+      let d=fy-gy;const top=sign>0?(d>0?fy:gy):(d<0?fy:gy);pts.push([x,clampY(top),clampY(gy)]);}
+    ctx.moveTo(X(pts[0][0]),Y(pts[0][2]));pts.forEach(p=>ctx.lineTo(X(p[0]),Y(p[1])));
+    for(let i=pts.length-1;i>=0;i--)ctx.lineTo(X(pts[i][0]),Y(pts[i][2]));
+    ctx.closePath();ctx.fillStyle=alpha(sign>0?colP:(colN||colP),a);ctx.fill();
+  }
+}
+function vline(F,x,col,dash,w){const {ctx,X,pad,ph}=F;ctx.beginPath();ctx.moveTo(X(x),pad.t);ctx.lineTo(X(x),pad.t+ph);ctx.setLineDash(dash||[5,4]);ctx.lineWidth=w||1.2;ctx.strokeStyle=col;ctx.stroke();ctx.setLineDash([]);}
+function label(F,x,y,t,col,align,base,font){const {ctx,X,Y}=F;ctx.font=font||'italic 14px Georgia,serif';ctx.fillStyle=col;ctx.textAlign=align||'left';ctx.textBaseline=base||'middle';
+  const px=typeof x==='object'?x.px:X(x),py=typeof y==='object'?y.px:Y(y);ctx.fillText(t,px,py);}
+function simpson(f,a,b,n){if(b<=a)return 0;n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3;}
+
+/* ================= widget helpers ================= */
+const widgets={};
+function refreshWidgets(){Object.values(widgets).forEach(w=>{if(w.el.offsetParent!==null)w.draw();});}
+function ctlRange(id,lab,min,max,step,val){return `<div class="ctl"><label for="${id}">${lab} <span class="val" id="${id}-v"></span></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;}
+function segHTML(key,opts,aria){return `<div class="seg" role="group" aria-label="${aria}">`+opts.map(([v,t])=>`<button type="button" data-${key}="${v}">${t}</button>`).join('')+'</div>';}
+function wstate(id,def){if(!st.w[id])st.w[id]=def;else st.w[id]=Object.assign({},def,st.w[id]);return st.w[id];}
+const logB=v=>Math.pow(10,v);
+function snapPow(v,step){const r=Math.round(v);return Math.abs(v-r)<(step||0.04)?r:v;}
+
+window.__II={$,st,save,tex,fmt,frame,curve,shade,vline,label,simpson,colors,alpha,widgets,ctlRange,segHTML,wstate,logB,snapPow,renderMath,refreshWidgets,evalExpr,readAnswer,close,updateProgress};
+
+/* ================= boot pieces that need widgets are in the next script ================= */
+window.__II_setup=function(){
+  document.querySelectorAll('[data-pred]').forEach(setupPredict);
+  document.querySelectorAll('[data-refl]').forEach(setupReflect);
+  document.querySelectorAll('[data-check]').forEach(setupCheck);
+  fillRecalls();buildNav();
+  const h=(location.hash||'').slice(1);
+  go(document.getElementById(h)&&/^s\d$/.test(h)?h:(st.station||'s0'),false);
+  updateProgress();
+};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^s\d$/.test(h)&&st.station!==h)go(h,true);});
+let rz=null;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(refreshWidgets,120);});
+if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',refreshWidgets);}
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const I=window.__II;
+const {$,st,save,tex,fmt,frame,curve,shade,vline,label,simpson,colors,alpha,widgets,ctlRange,segHTML,wstate,logB,snapPow}=I;
+const PI=Math.PI;
+const W=id=>document.querySelector(`[data-widget="${id}"]`);
+function mount(id,html,draw){const el=W(id);if(!el)return null;el.innerHTML=html;widgets[id]={el,draw};return el;}
+function pressSeg(el,key,val){el.querySelectorAll(`[data-${key}]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(val))));}
+const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bTxt(b){const e=Math.log10(b);if(Math.abs(e-Math.round(e))<1e-9&&e>=2)return '10<sup>'+Math.round(e)+'</sup>';return fmt(b,4);}
+function bTex(b){const e=Math.log10(b);if(Math.abs(e-Math.round(e))<1e-9&&e>=2)return '10^{'+Math.round(e)+'}';return String(parseFloat(b.toPrecision(4)));}
+
+/* ---------------- Station 0: the two regions ---------------- */
+mount('s0',`<canvas aria-label="Graphs of y equals 1 over x and y equals 1 over x squared for x at least 1, with the regions under them shaded"></canvas>
+<div class="legend"><span><span class="sw" style="background:var(--region)"></span>y = 1/x²</span><span><span class="sw" style="background:var(--focus)"></span>y = 1/x</span><span>Both regions continue to the right forever.</span></div>`,
+function(){
+  const cv=this.el.querySelector('canvas');
+  const F=frame(cv,{x:[0,10.5],y:[0,1.3],ratio:.42,minH:200,maxH:340});const c=F.c;
+  shade(F,x=>1/x,1,11,c.focus,null,null,.14);
+  shade(F,x=>1/(x*x),1,11,c.region,null,null,.38);
+  vline(F,1,c.muted,[3,4]);
+  curve(F,x=>1/x,0.05,11,c.focus,2.2);curve(F,x=>1/(x*x),0.05,11,c.region,2.6);
+  label(F,2.2,1/2.2+.1,'y = 1/x',c.focus);label(F,1.35,1/(1.35*1.35)+.12,'y = 1/x²',c.region);
+  label(F,{px:F.W-20},{px:F.Y(.3)},'continues forever →',c.muted,'right','middle','13px system-ui,sans-serif');
+  F.done();
+});
+
+/* ---------------- Station 1: chasing the tail ---------------- */
+(function(){
+  const S=wstate('s1',{f:'sq',v:100,seen:{sq:0,inv:0}});
+  const rows=[1,2,3,4,5,6];
+  const el=mount('s1',`<canvas aria-label="Area under the selected curve from 1 to b"></canvas>
+  <div class="wctl">
+    <div class="ctl tight"><label>Curve</label>${segHTML('f',[['sq','y = 1/x²'],['inv','y = 1/x']],'Curve')}</div>
+    ${ctlRange('s1b','Finish line b',0,600,1,S.v)}
+  </div>
+  <div class="wout"><div class="big" id="s1out"></div></div>
+  <div class="tablewrap"><table class="data"><thead><tr><th>b</th><th>Area under 1/x² from 1 to b</th><th>Area under 1/x from 1 to b</th></tr></thead><tbody id="s1tb"></tbody></table></div>`,
+  function(){
+    const b=logB(S.v/100),c=colors();
+    pressSeg(el,'f',S.f);
+    $('s1b-v').innerHTML='b = '+bTxt(b);
+    const xm=b<4.5?5:b*1.1;
+    const cv=el.querySelector('canvas');
+    const F=frame(cv,{x:[0,xm],y:[0,1.15],ratio:.45,minH:220,maxH:360,xfmt:x=>x>=1e4?(x/1e3).toLocaleString()+'k':String(parseFloat(x.toPrecision(4)))});
+    const fs=x=>1/(x*x),fi=x=>1/x,f=S.f==='sq'?fs:fi,o=S.f==='sq'?fi:fs;
+    shade(F,f,1,b,S.f==='sq'?c.region:c.focus,null,null,.38);
+    curve(F,o,xm/400,xm,alpha(c.ink,.28),1.4,[5,4]);
+    curve(F,f,xm/400,xm,S.f==='sq'?c.region:c.focus,2.6);
+    vline(F,b,c.hot,[5,4],1.6);
+    label(F,{px:Math.min(F.X(b)-6,F.W-20)},{px:F.pad.t+12},'b',c.hot,'right');
+    F.done();
+    const A=S.f==='sq'?1-1/b:Math.log(b);
+    $('s1out').innerHTML=(S.f==='sq'?tex('\\int_1^{b}\\frac{1}{x^2}\\,dx = 1-\\frac{1}{b}'):tex('\\int_1^{b}\\frac{1}{x}\\,dx = \\ln b'))+
+      ' &nbsp;=&nbsp; <b>'+(S.f==='sq'?(1-1/b).toFixed(b>=1e5?7:5):fmt(A,5))+'</b>';
+    // table
+    const e=S.v/100;S.seen[S.f]=Math.max(S.seen[S.f]||0,e);
+    $('s1tb').innerHTML=rows.map(r=>{const bb=Math.pow(10,r);
+      const cs=(S.seen.sq||0)>=r-1e-9?`<td>${(1-1/bb).toFixed(r+1)}</td>`:'<td class="wait">slide here</td>';
+      const ci=(S.seen.inv||0)>=r-1e-9?`<td>${Math.log(bb).toFixed(4)}</td>`:'<td class="wait">slide here</td>';
+      return `<tr><td>${r===1?'10':'10<sup>'+r+'</sup>'}</td>${cs}${ci}</tr>`;}).join('');
+    save();
+  });
+  el.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{S.f=b.dataset.f;widgets.s1.draw();}));
+  $('s1b').addEventListener('input',e=>{let v=+e.target.value/100;v=snapPow(v,.04);S.v=Math.round(v*100);widgets.s1.draw();});
+})();
+
+/* ---------------- Station 2: p-integrals ---------------- */
+(function(){
+  const S=wstate('s2',{mode:'inf',p:2});
+  const el=mount('s2',`<canvas aria-label="Graph of y equals x to the minus p with the region shaded"></canvas>
+  <div class="legend"><span><span class="sw" style="background:var(--region)"></span>y = 1/x<sup>p</sup></span><span><span class="sw" style="background:var(--muted)"></span>dashed: y = 1/x, the case p = 1</span></div>
+  <div class="wctl">
+    <div class="ctl tight"><label>Region</label>${segHTML('m',[['inf','From 1 to ∞'],['zero','From 0 to 1']],'Region')}</div>
+    ${ctlRange('s2p','Power p',0.2,3,0.05,S.p)}
+  </div>
+  <div class="wout" id="s2out"></div>`,
+  function(){
+    const p=S.p,c=colors(),inf=S.mode==='inf';
+    pressSeg(el,'m',S.mode);$('s2p').value=p;$('s2p-v').textContent='p = '+p.toFixed(2);
+    const f=x=>Math.pow(x,-p);
+    const cv=el.querySelector('canvas');
+    const F=inf?frame(cv,{x:[0,10],y:[0,2.2],ratio:.42,minH:210,maxH:340}):frame(cv,{x:[0,2.4],y:[0,6],ratio:.42,minH:210,maxH:340});
+    if(inf){shade(F,f,1,10.2,c.region,null,null,.36);label(F,{px:F.W-20},{px:F.Y(1.6)},'continues forever →',c.muted,'right','middle','13px system-ui,sans-serif');}
+    else{shade(F,f,1e-4,1,c.region,null,null,.36);label(F,{px:F.X(.06)},{px:F.pad.t+10},'↑ forever',c.muted,'left','middle','13px system-ui,sans-serif');}
+    vline(F,1,c.muted,[3,4]);
+    curve(F,x=>1/x,.01,12,alpha(c.ink,.45),1.4,[5,4]);
+    curve(F,f,.002,12,c.region,2.6);
+    F.done();
+    const one=Math.abs(p-1)<1e-9;
+    let html='';
+    if(inf){
+      const A=b=>one?Math.log(b):(Math.pow(b,1-p)-1)/(1-p);
+      html+=`<div class="big">${one?tex('\\int_1^{b}\\frac{dx}{x} = \\ln b'):tex('\\int_1^{b}x^{-'+p.toFixed(2).replace(/\.?0+$/,'')+'}\\,dx = \\frac{b^{1-p}-1}{1-p}')}</div>`;
+      [10,1e3,1e6].forEach(b=>{html+=`<div class="stat"><span class="k">b = ${bTxt(b)}</span><b>${fmt(A(b),7)}</b></div>`;});
+      const conv=p>1+1e-9;
+      html+=`<div class="stat"><span class="k">as b → ∞</span><b>${conv?fmt(1/(p-1),5):'∞'}</b></div><span class="chip ${conv?'conv':'div'}">${conv?'Converges':'Diverges'}</span>`;
+    }else{
+      const A=e=>one?-Math.log(e):(1-Math.pow(e,1-p))/(1-p);
+      html+=`<div class="big">${one?tex('\\int_{\\varepsilon}^{1}\\frac{dx}{x} = -\\ln \\varepsilon'):tex('\\int_{\\varepsilon}^{1}x^{-'+p.toFixed(2).replace(/\.?0+$/,'')+'}\\,dx = \\frac{1-\\varepsilon^{1-p}}{1-p}')}</div>`;
+      [[.1,'0.1'],[1e-3,'10<sup>−3</sup>'],[1e-6,'10<sup>−6</sup>']].forEach(([e,t])=>{html+=`<div class="stat"><span class="k">ε = ${t}</span><b>${fmt(A(e),7)}</b></div>`;});
+      const conv=p<1-1e-9;
+      html+=`<div class="stat"><span class="k">as ε → 0⁺</span><b>${conv?fmt(1/(1-p),5):'∞'}</b></div><span class="chip ${conv?'conv':'div'}">${conv?'Converges':'Diverges'}</span>`;
+    }
+    $('s2out').innerHTML=html;save();
+  });
+  el.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.m;widgets.s2.draw();}));
+  $('s2p').addEventListener('input',e=>{S.p=Math.round(+e.target.value*100)/100;widgets.s2.draw();});
+})();
+
+/* ---------------- Station 2: the mirror (fold across y = x) ---------------- */
+(function(){
+  let t=0,anim=null;
+  const el=mount('s2m',`<canvas aria-label="The region under y equals 1 over x squared, reflected across the line y equals x"></canvas>
+  <div class="legend"><span><span class="sw" style="background:var(--region)"></span>y = 1/x²</span><span><span class="sw" style="background:var(--slice)"></span>y = 1/√x</span><span>dashed: the mirror line y = x</span></div>
+  <div class="wctl"><div class="ctl tight"><button type="button" class="btn primary" id="s2mBtn">Fold across y = x</button></div><div class="ctl" id="s2mTxt" style="font-size:14.5px"></div></div>`,
+  function(){
+    const c=colors();const cv=el.querySelector('canvas');
+    const F=frame(cv,{x:[0,4.4],y:[0,4.4],equal:true,ratio:.6,minH:260,maxH:420});
+    const tr=(x,y)=>[x+t*(y-x),y+t*(x-y)];
+    // line y=x
+    F.ctx.beginPath();F.ctx.moveTo(F.X(-1),F.Y(-1));F.ctx.lineTo(F.X(10),F.Y(10));F.ctx.setLineDash([6,5]);F.ctx.strokeStyle=alpha(c.ink,.5);F.ctx.lineWidth=1.3;F.ctx.stroke();F.ctx.setLineDash([]);
+    // curves (fixed)
+    curve(F,x=>1/(x*x),.2,10,alpha(c.region,t<.5?1:.45),2.2);
+    curve(F,x=>1/Math.sqrt(x),.01,10,alpha(c.slice,t>.5?1:.45),2.2);
+    curve(F,()=>1,0,1,alpha(c.ink,.35),1.2,[3,3]);
+    // region
+    const pts=[[1,0],[1,1]];for(let i=0;i<=400;i++){const x=1+Math.pow(i/400,2.2)*80;pts.push([x,1/(x*x)]);}pts.push([81,0]);
+    const ctx=F.ctx;ctx.beginPath();pts.forEach((p,i)=>{const [x,y]=tr(p[0],p[1]);if(i)ctx.lineTo(F.X(x),F.Y(y));else ctx.moveTo(F.X(x),F.Y(y));});ctx.closePath();
+    const col=t<.5?c.region:c.slice;ctx.fillStyle=alpha(col,.4);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.2;ctx.stroke();
+    const [lx,ly]=tr(2.1,.32);label(F,lx,ly,'area 1',c.ink,'center','middle','600 14px system-ui,sans-serif');
+    F.done();
+    $('s2mTxt').innerHTML=t<.5?'The infinitely <strong>long</strong> region under 1/x², from x = 1 onward.':'The same region, now infinitely <strong>tall</strong>: between y = 1 and y = 1/√x, from 0 to 1.';
+  });
+  const btn=$('s2mBtn');
+  btn.addEventListener('click',()=>{
+    const from=t,to=t<.5?1:0;cancelAnimationFrame(anim);
+    btn.textContent=to?'Unfold':'Fold across y = x';
+    if(reduce()){t=to;widgets.s2m.draw();return;}
+    const t0=performance.now(),dur=1400;
+    const step=now=>{const k=Math.min(1,(now-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;t=from+(to-from)*e;widgets.s2m.draw();if(k<1)anim=requestAnimationFrame(step);};
+    anim=requestAnimationFrame(step);
+  });
+})();
+
+/* ---------------- Station 3: hidden asymptotes ---------------- */
+(function(){
+  const P=[
+    {name:'1/x² on [−1, 1]',f:x=>1/(x*x),a:-1,b:1,c:0,y:[-.6,10],L:e=>1/e-1,R:e=>1/e-1,naive:-2,
+     tl:'\\int_{-1}^{-\\varepsilon_L}\\frac{dx}{x^2}',tr:'\\int_{\\varepsilon_R}^{1}\\frac{dx}{x^2}',tn:'\\left[-\\tfrac1x\\right]_{-1}^{1}'},
+    {name:'1/(x − 1) on [0, 2]',f:x=>1/(x-1),a:0,b:2,c:1,y:[-8,8],L:e=>Math.log(e),R:e=>-Math.log(e),naive:0,
+     tl:'\\int_{0}^{1-\\varepsilon_L}\\frac{dx}{x-1}',tr:'\\int_{1+\\varepsilon_R}^{2}\\frac{dx}{x-1}',tn:'\\big[\\ln|x-1|\\big]_{0}^{2}'},
+    {name:'1/(x − 1)^(2/3) on [0, 3]',f:x=>1/Math.cbrt((x-1)*(x-1)),a:0,b:3,c:1,y:[-.6,8],L:e=>3-3*Math.cbrt(e),R:e=>3*Math.cbrt(2)-3*Math.cbrt(e),naive:3+3*Math.cbrt(2),
+     tl:'\\int_{0}^{1-\\varepsilon_L}\\frac{dx}{(x-1)^{2/3}}',tr:'\\int_{1+\\varepsilon_R}^{3}\\frac{dx}{(x-1)^{2/3}}',tn:'\\left[3(x-1)^{1/3}\\right]_{0}^{3}'}
+  ];
+  const S=wstate('s3',{k:0,vl:100,vr:100,lock:true});
+  const el=mount('s3',`<canvas aria-label="Graph with a vertical asymptote and the two pieces of area on either side"></canvas>
+  <div class="wctl">
+    <div class="ctl"><label for="s3k">Integral</label><select id="s3k">${P.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('')}</select></div>
+    ${ctlRange('s3l','Left gap ε<sub>L</sub>',30,600,1,S.vl)}
+    ${ctlRange('s3r','Right gap ε<sub>R</sub>',30,600,1,S.vr)}
+    <div class="ctl tight"><label><input type="checkbox" id="s3lock"> Lock the gaps together</label></div>
+  </div>
+  <div class="wout" id="s3out"></div>`,
+  function(){
+    const p=P[S.k],c=colors();
+    $('s3k').value=S.k;$('s3lock').checked=S.lock;$('s3l').value=S.vl;$('s3r').value=S.vr;
+    const eL=Math.pow(10,-S.vl/100),eR=Math.pow(10,-S.vr/100);
+    const ef=e=>e>=.01?String(parseFloat(e.toPrecision(2))):'10<sup>−'+(Math.round(-Math.log10(e)*10)/10)+'</sup>';
+    $('s3l-v').innerHTML=ef(eL);$('s3r-v').innerHTML=ef(eR);
+    const cv=el.querySelector('canvas');const pad=(p.b-p.a)*.06;
+    const F=frame(cv,{x:[p.a-pad,p.b+pad],y:p.y,ratio:.5,minH:230,maxH:380});
+    shade(F,p.f,p.a,p.c-eL,c.region,c.hot,null,.38);
+    shade(F,p.f,p.c+eR,p.b,c.region,c.hot,null,.38);
+    vline(F,p.c,c.hot,[6,4],1.4);vline(F,p.a,c.muted,[2,4],1);vline(F,p.b,c.muted,[2,4],1);
+    curve(F,p.f,p.a-pad,p.c-1e-7,c.ink,2.4);curve(F,p.f,p.c+1e-7,p.b+pad,c.ink,2.4);
+    F.done();
+    const L=p.L(eL),R=p.R(eR);
+    $('s3out').innerHTML=
+      `<div class="stat"><span class="k">Left piece ${tex(p.tl)}</span><b>${fmt(L,5)}</b></div>`+
+      `<div class="stat"><span class="k">Right piece ${tex(p.tr)}</span><b>${fmt(R,5)}</b></div>`+
+      `<div class="stat"><span class="k">Left + right</span><b>${fmt(L+R,5)}</b></div>`+
+      `<div class="stat"><span class="k">Ignoring the asymptote: ${tex(p.tn)}</span><b>${fmt(p.naive,5)}</b></div>`;
+    save();
+  });
+  $('s3k').addEventListener('change',e=>{S.k=+e.target.value;widgets.s3.draw();});
+  $('s3lock').addEventListener('change',e=>{S.lock=e.target.checked;if(S.lock)S.vr=S.vl;widgets.s3.draw();});
+  $('s3l').addEventListener('input',e=>{S.vl=+e.target.value;if(S.lock)S.vr=S.vl;widgets.s3.draw();});
+  $('s3r').addEventListener('input',e=>{S.vr=+e.target.value;if(S.lock)S.vl=S.vr;widgets.s3.draw();});
+})();
+
+/* ---------------- Station 4: both directions ---------------- */
+(function(){
+  const P=[
+    {name:'y = x',f:x=>x,I:(a,b)=>(b*b-a*a)/2,y:null},
+    {name:'y = x / (1 + x²)',f:x=>x/(1+x*x),I:(a,b)=>.5*Math.log((1+b*b)/(1+a*a)),y:[-.65,.65]},
+    {name:'y = 1 / (1 + x²)',f:x=>1/(1+x*x),I:(a,b)=>Math.atan(b)-Math.atan(a),y:[-.25,1.15]},
+    {name:'y = x e^(−x²)',f:x=>x*Math.exp(-x*x),I:(a,b)=>(Math.exp(-a*a)-Math.exp(-b*b))/2,y:[-.55,.55]}
+  ];
+  const S=wstate('s4',{k:0,va:0,vb:0,res:{}});
+  let anim=null;
+  const el=mount('s4',`<canvas aria-label="Signed area under the selected curve from a to b"></canvas>
+  <div class="legend"><span><span class="sw" style="background:var(--region)"></span>area above the axis counts +</span><span><span class="sw" style="background:var(--hot)"></span>area below counts −</span></div>
+  <div class="wctl">
+    <div class="ctl"><label for="s4k">Curve</label><select id="s4k">${P.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('')}</select></div>
+    ${ctlRange('s4a','Left end a',0,300,1,S.va)}
+    ${ctlRange('s4b','Right end b',0,300,1,S.vb)}
+  </div>
+  <div class="wctl"><div class="btnrow" style="margin:0"><button type="button" class="btn primary" id="s4sym">Grow together (a = −b)</button><button type="button" class="btn primary" id="s4lop">Right side twice as fast (b = 2|a|)</button><button type="button" class="btn" id="s4stop">Stop</button></div></div>
+  <div class="wout" id="s4out"></div>`,
+  function(){
+    const p=P[S.k],c=colors();$('s4k').value=S.k;$('s4a').value=S.va;$('s4b').value=S.vb;
+    const a=-logB(S.va/100),b=logB(S.vb/100);
+    $('s4a-v').textContent='a = '+fmt(a,4);$('s4b-v').textContent='b = '+fmt(b,4);
+    const L=Math.max(3,Math.max(-a,b)*1.12);
+    const cv=el.querySelector('canvas');
+    const F=frame(cv,{x:[-L,L],y:p.y||[-L*.6,L*.6],ratio:.48,minH:230,maxH:370});
+    shade(F,p.f,a,b,c.region,c.hot,null,.38);
+    vline(F,a,c.focus,[5,4],1.5);vline(F,b,c.focus,[5,4],1.5);
+    label(F,{px:F.X(a)+5},{px:F.pad.t+10},'a',c.focus);label(F,{px:F.X(b)-5},{px:F.pad.t+10},'b',c.focus,'right');
+    curve(F,p.f,-L,L,c.ink,2.4);
+    F.done();
+    const v=p.I(a,b);const r=S.res[S.k]||{};
+    $('s4out').innerHTML=`<div class="stat"><span class="k">${tex('\\int_a^b f(x)\\,dx')}</span><b class="big">${fmt(v,5)}</b></div>`+
+      `<div class="stat"><span class="k">Grow together, at a = −1000, b = 1000</span><b>${r.sym!=null?fmt(r.sym,5):'not run yet'}</b></div>`+
+      `<div class="stat"><span class="k">Lopsided, at a = −500, b = 1000</span><b>${r.lop!=null?fmt(r.lop,5):'not run yet'}</b></div>`;
+    save();
+  });
+  function run(kind){
+    cancelAnimationFrame(anim);
+    const vEnd=300,off=kind==='lop'?Math.round(Math.log10(2)*100):0;
+    const fin=()=>{S.vb=vEnd;S.va=vEnd-off;const p=P[S.k];const a=-logB(S.va/100),b=logB(S.vb/100);
+      S.res[S.k]=S.res[S.k]||{};S.res[S.k][kind]=kind==='lop'?p.I(-500,1000):p.I(-1000,1000);widgets.s4.draw();};
+    if(reduce()){fin();return;}
+    const t0=performance.now(),dur=3500;
+    const step=now=>{const k=Math.min(1,(now-t0)/dur);const v=k*vEnd;S.vb=Math.round(v);S.va=Math.max(0,Math.round(v-off*k));
+      widgets.s4.draw();if(k<1)anim=requestAnimationFrame(step);else fin();};
+    anim=requestAnimationFrame(step);
+  }
+  $('s4k').addEventListener('change',e=>{cancelAnimationFrame(anim);S.k=+e.target.value;widgets.s4.draw();});
+  $('s4a').addEventListener('input',e=>{cancelAnimationFrame(anim);S.va=+e.target.value;widgets.s4.draw();});
+  $('s4b').addEventListener('input',e=>{cancelAnimationFrame(anim);S.vb=+e.target.value;widgets.s4.draw();});
+  $('s4sym').addEventListener('click',()=>run('sym'));$('s4lop').addEventListener('click',()=>run('lop'));
+  $('s4stop').addEventListener('click',()=>cancelAnimationFrame(anim));
+})();
+
+/* ---------------- Station 5: x^n e^-x ---------------- */
+(function(){
+  const S=wstate('s5',{n:1,b:6});
+  const el=mount('s5',`<canvas aria-label="Graph of x to the n times e to the minus x with the area from 0 to b shaded"></canvas>
+  <div class="wctl">${ctlRange('s5n','Power n',0,6,1,S.n)}${ctlRange('s5b','Right end b',0,40,.5,S.b)}</div>
+  <div class="wout" id="s5out"></div>`,
+  function(){
+    const n=S.n,b=S.b,c=colors();$('s5n').value=n;$('s5b').value=b;
+    $('s5n-v').textContent='n = '+n;$('s5b-v').textContent='b = '+b;
+    const f=x=>Math.pow(x,n)*Math.exp(-x);
+    const peak=n===0?1:Math.pow(n/Math.E,n);
+    const xm=Math.max(b+1.5,n*2.6+8);
+    const cv=el.querySelector('canvas');
+    const F=frame(cv,{x:[0,xm],y:[0,peak*1.22],ratio:.45,minH:220,maxH:350});
+    shade(F,f,0,b,c.region,null,null,.38);
+    curve(F,f,0,xm,c.region,2.6);
+    if(b>0)vline(F,b,c.hot,[5,4],1.5);
+    if(n>0){label(F,{px:F.X(n)},{px:F.Y(peak)-12},`peak at x = ${n}`,c.muted,'center','bottom','12px system-ui,sans-serif');}
+    F.done();
+    const v=simpson(f,0,b,Math.max(200,Math.round(b*80)));
+    $('s5out').innerHTML=`<div class="big">${tex('\\int_0^{'+b+'}x^{'+n+'}e^{-x}\\,dx')} &nbsp;≈&nbsp; <b>${fmt(v,6)}</b></div>`;
+    save();
+  });
+  $('s5n').addEventListener('input',e=>{S.n=+e.target.value;widgets.s5.draw();});
+  $('s5b').addEventListener('input',e=>{S.b=+e.target.value;widgets.s5.draw();});
+})();
+
+/* ---------------- Station 6: comparison ---------------- */
+(function(){
+  const P=[
+    {name:'f(x) = e^(−x²)',tf:'e^{-x^2}',f:x=>Math.exp(-x*x),g:[
+      {t:'e^{-x}',f:x=>Math.exp(-x),conv:true,why:'its integral is 1/e'},
+      {t:'\\tfrac{1}{x}',f:x=>1/x,conv:false,why:'p = 1'},
+      {t:'\\tfrac{1}{x^2}',f:x=>1/(x*x),conv:true,why:'p = 2'}]},
+    {name:'f(x) = (2 + cos x) / x',tf:'\\frac{2+\\cos x}{x}',f:x=>(2+Math.cos(x))/x,g:[
+      {t:'\\tfrac{1}{x}',f:x=>1/x,conv:false,why:'p = 1'},
+      {t:'\\tfrac{3}{x}',f:x=>3/x,conv:false,why:'3 times a p = 1 integral'},
+      {t:'\\tfrac{1}{x^2}',f:x=>1/(x*x),conv:true,why:'p = 2'}]},
+    {name:'f(x) = sin²x / x²',tf:'\\frac{\\sin^2 x}{x^2}',f:x=>Math.sin(x)**2/(x*x),g:[
+      {t:'\\tfrac{1}{x^2}',f:x=>1/(x*x),conv:true,why:'p = 2'},
+      {t:'\\tfrac{1}{x}',f:x=>1/x,conv:false,why:'p = 1'}]},
+    {name:'f(x) = 1 / (√x + 1)',tf:'\\frac{1}{\\sqrt x+1}',f:x=>1/(Math.sqrt(x)+1),g:[
+      {t:'\\tfrac{1}{2\\sqrt x}',f:x=>1/(2*Math.sqrt(x)),conv:false,why:'half of a p = ½ integral'},
+      {t:'\\tfrac{1}{\\sqrt x}',f:x=>1/Math.sqrt(x),conv:false,why:'p = ½'},
+      {t:'\\tfrac{1}{x^2}',f:x=>1/(x*x),conv:true,why:'p = 2'}]}
+  ];
+  const S=wstate('s6',{k:0,g:0});
+  const el=mount('s6',`<canvas aria-label="Graph comparing f and g for x at least 1"></canvas>
+  <div class="legend"><span><span class="sw" style="background:var(--region)"></span>f, the function we're testing</span><span><span class="sw" style="background:var(--focus)"></span>g, the comparison function</span></div>
+  <div class="wctl">
+    <div class="ctl"><label for="s6k">Function f on [1, ∞)</label><select id="s6k">${P.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('')}</select></div>
+    <div class="ctl"><label>Compare with g(x) =</label><div class="seg" id="s6g" role="group" aria-label="Comparison function"></div></div>
+  </div>
+  <div class="wout" id="s6out"></div>`,
+  function(){
+    const p=P[S.k];if(S.g>=p.g.length)S.g=0;const g=p.g[S.g],c=colors();
+    $('s6k').value=S.k;
+    const seg=$('s6g');
+    if(seg.dataset.k!==String(S.k)){seg.dataset.k=S.k;seg.innerHTML=p.g.map((q,i)=>`<button type="button" data-g="${i}">${tex(q.t)}</button>`).join('');
+      seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{S.g=+b.dataset.g;widgets.s6.draw();}));}
+    seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===S.g)));
+    let ymax=0;for(let i=0;i<=200;i++){const x=1+11*i/200;ymax=Math.max(ymax,p.f(x),g.f(x));}ymax=Math.min(ymax*1.15,3.5);
+    const cv=el.querySelector('canvas');
+    const F=frame(cv,{x:[0,12],y:[0,ymax],ratio:.42,minH:210,maxH:340});
+    shade(F,p.f,1,12.5,c.region,null,null,.3);
+    vline(F,1,c.muted,[2,4]);
+    curve(F,g.f,.3,12.5,c.focus,2.2,[7,4]);
+    curve(F,p.f,.3,12.5,c.region,2.6);
+    F.done();
+    let below=true,above=true;
+    for(let i=0;i<=6000;i++){const x=1+Math.pow(i/6000,2)*999;const d=p.f(x)-g.f(x);if(d>1e-12)below=false;if(d<-1e-12)above=false;}
+    const rel=below?'f(x) \\le g(x)':above?'f(x) \\ge g(x)':'\\text{the curves cross}';
+    let concl,cls;
+    if(below&&g.conv){concl='∫f converges: it’s smaller than something finite.';cls='conv';}
+    else if(above&&!g.conv){concl='∫f diverges: it’s bigger than something infinite.';cls='div';}
+    else{concl=below?'No conclusion: smaller than something infinite tells you nothing.':above?'No conclusion: bigger than something finite tells you nothing.':'No conclusion: f is not always on one side of g.';cls='none';}
+    $('s6out').innerHTML=`<div class="stat"><span class="k">On [1, ∞)</span><b>${tex(rel)}</b></div>`+
+      `<div class="stat"><span class="k">${tex('\\int_1^\\infty g(x)\\,dx')}</span><b>${g.conv?'converges':'diverges'} <span class="k">(${g.why})</span></b></div>`+
+      `<span class="chip ${cls}">${concl}</span>`;
+    save();
+  });
+  $('s6k').addEventListener('change',e=>{S.k=+e.target.value;S.g=0;widgets.s6.draw();});
+})();
+
+/* ---------------- Station 6: staircase ---------------- */
+(function(){
+  const S=wstate('s6s',{p:2,v:78});
+  const el=mount('s6s',`<canvas aria-label="Staircase of rectangles compared with the curve y equals 1 over x to the p"></canvas>
+  <div class="legend"><span><span class="sw" style="background:var(--slice)"></span>steps: rectangles of width 1, height 1/n<sup>p</sup></span><span><span class="sw" style="background:var(--region)"></span>the curve y = 1/x<sup>p</sup></span></div>
+  <div class="wctl">
+    <div class="ctl tight"><label>Sum</label>${segHTML('p',[['2','1/n²'],['1','1/n']],'Which sum')}</div>
+    ${ctlRange('s6N','Number of steps N',0,300,1,S.v)}
+  </div>
+  <div class="wout" id="s6sout"></div>`,
+  function(){
+    const p=S.p,N=Math.max(1,Math.round(logB(S.v/100))),c=colors();
+    pressSeg(el,'p',p);$('s6N').value=S.v;$('s6N-v').textContent='N = '+N;
+    const shown=Math.min(N,14);const xm=shown+(p===1?1.6:.8)+.4;
+    const cv=el.querySelector('canvas');
+    const F=frame(cv,{x:[0,Math.max(xm,5)],y:[0,1.12],ratio:.42,minH:210,maxH:340});
+    const ctx=F.ctx;const f=x=>Math.pow(x,-p);
+    for(let n=1;n<=shown;n++){
+      const x0=p===2?n-1:n,h=1/Math.pow(n,p);
+      ctx.fillStyle=alpha(c.slice,n===1&&p===2?.55:.32);ctx.strokeStyle=c.slice;ctx.lineWidth=1;
+      ctx.beginPath();ctx.rect(F.X(x0),F.Y(h),F.X(x0+1)-F.X(x0),F.Y(0)-F.Y(h));ctx.fill();ctx.stroke();}
+    if(p===2)shade(F,f,1,Math.max(xm,5)+1,c.region,null,null,.18);else shade(F,f,1,shown+1,c.region,null,null,.18);
+    curve(F,f,.5,Math.max(xm,5)+1,c.region,2.4);
+    if(N>shown)label(F,{px:F.W-20},{px:F.Y(.55)},`+ ${N-shown} more steps →`,c.muted,'right','middle','13px system-ui,sans-serif');
+    F.done();
+    let s=0;for(let n=1;n<=N;n++)s+=1/Math.pow(n,p);
+    let html='';
+    if(p===2){
+      html=`<div class="stat"><span class="k">${tex('1+\\frac14+\\frac19+\\cdots+\\frac{1}{N^2}')}</span><b>${s.toFixed(6)}</b></div>`+
+        `<div class="stat"><span class="k">bound: ${tex('1+\\int_1^{N}\\frac{dx}{x^2} = 2-\\frac1N')}</span><b>${(2-1/N).toFixed(6)}</b></div>`+
+        `<div class="stat"><span class="k">Euler’s exact sum ${tex('\\pi^2/6')}</span><b>${(PI*PI/6).toFixed(6)}</b></div>`+
+        `<p style="margin:0;flex-basis:100%;font-size:14px;color:var(--muted)">Each step after the first sits <strong>under</strong> the curve, so the sum can never exceed 1 + (the area under the curve) &lt; 2.</p>`;
+    }else{
+      html=`<div class="stat"><span class="k">${tex('1+\\frac12+\\frac13+\\cdots+\\frac{1}{N}')}</span><b>${s.toFixed(5)}</b></div>`+
+        `<div class="stat"><span class="k">${tex('\\int_1^{N+1}\\frac{dx}{x} = \\ln(N+1)')}</span><b>${Math.log(N+1).toFixed(5)}</b></div>`+
+        `<p style="margin:0;flex-basis:100%;font-size:14px;color:var(--muted)">Each step sits <strong>on top of</strong> the curve, so the sum is always at least ln(N + 1), which grows without bound.</p>`;
+    }
+    $('s6sout').innerHTML=html;save();
+  });
+  el.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{S.p=+b.dataset.p;widgets.s6s.draw();}));
+  $('s6N').addEventListener('input',e=>{S.v=+e.target.value;widgets.s6s.draw();});
+})();
+
+/* ---------------- Station 7: Gabriel's horn ---------------- */
+(function(){
+  const S=wstate('s7',{v:100});
+  const el=mount('s7',`<canvas aria-label="Gabriel's horn: the curve y equals 1 over x revolved about the x-axis, from x equals 1 to b"></canvas>
+  <div class="wctl">${ctlRange('s7b','Horn built out to x = b',0,400,1,S.v)}</div>
+  <div class="wout" id="s7out"></div>`,
+  function(){
+    const b=logB(S.v/100),c=colors();$('s7b').value=S.v;$('s7b-v').innerHTML='b = '+bTxt(Math.round(b*100)/100>=100?Math.round(b):Math.round(b*100)/100);
+    const cv=el.querySelector('canvas');
+    const xmax=12.5;
+    const F=frame(cv,{x:[-.3,xmax],y:[-1.35,1.35],equal:true,ratio:.36,minH:200,maxH:330,ystep:1});
+    const ctx=F.ctx,end=Math.min(b,xmax+1),k=.32;
+    // body
+    ctx.beginPath();ctx.moveTo(F.X(1),F.Y(1));
+    for(let i=0;i<=300;i++){const x=1+(end-1)*i/300;ctx.lineTo(F.X(x),F.Y(1/x));}
+    for(let i=300;i>=0;i--){const x=1+(end-1)*i/300;ctx.lineTo(F.X(x),F.Y(-1/x));}
+    ctx.closePath();
+    const gr=ctx.createLinearGradient(0,F.Y(1),0,F.Y(-1));gr.addColorStop(0,alpha(c.region,.15));gr.addColorStop(.45,alpha(c.region,.5));gr.addColorStop(1,alpha(c.region,.2));
+    ctx.fillStyle=gr;ctx.fill();
+    // rings
+    const ring=(x,full,w,col)=>{const r=1/x;const rx=Math.max(1,(F.X(x+r*k)-F.X(x)));ctx.beginPath();
+      ctx.ellipse(F.X(x),F.Y(0),rx,F.Y(0)-F.Y(r),0,full?0:-PI/2,full?2*PI:PI/2,false);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke();};
+    [1.5,2,2.7,3.6,4.8,6.3,8.2,10.6].forEach(x=>{if(x<end)ring(x,false,1,alpha(c.ink,.35));});
+    ring(1,true,2,c.ink);
+    if(b<=xmax+1)ring(b,true,1.6,c.hot);
+    // silhouette
+    curve(F,x=>1/x,1,end,c.ink,2.2);curve(F,x=>-1/x,1,end,c.ink,2.2);
+    if(b>xmax)label(F,{px:F.W-18},{px:F.Y(.45)},'… out to x = '+(b>=1000?'1000':Math.round(b)),c.hot,'right','middle','13px system-ui,sans-serif');
+    F.done();
+    const V=PI*(1-1/b);
+    const Sa=2*PI*simpson(u=>Math.sqrt(1+Math.exp(-4*u)),0,Math.log(b),600);
+    $('s7out').innerHTML=`<div class="stat"><span class="k">Volume ${tex('\\pi\\int_1^b\\frac{dx}{x^2}=\\pi\\left(1-\\frac1b\\right)')}</span><b>${V.toFixed(5)}</b></div>`+
+      `<div class="stat"><span class="k">Surface area (computed numerically)</span><b>${fmt(Sa,5)}</b></div>`+
+      `<div class="stat"><span class="k">At least ${tex('\\int_1^b\\frac{2\\pi}{x}\\,dx=2\\pi\\ln b')}</span><b>${fmt(2*PI*Math.log(b),5)}</b></div>`;
+    save();
+  });
+  $('s7b').addEventListener('input',e=>{S.v=+e.target.value;widgets.s7.draw();});
+})();
+
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  window.__II.renderMath(document.body);
+  window.__II_setup();
+  window.__II.refreshWidgets();
+});
+</script>
+</body>
+</html>
