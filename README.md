@@ -7,6 +7,7 @@ Interactive, single-page tools for calculus classes. Each tool lives in its own 
 | Vector-valued function explorer | `vector-explorer/` | https://loganjester.github.io/math/vector-explorer/ |
 | Volumes by slicing | `volumes-by-slicing/` | https://loganjester.github.io/math/volumes-by-slicing/ |
 | Area in polar coordinates | `polar-area/` | https://loganjester.github.io/math/polar-area/ |
+| Improper integrals: taming infinity (discovery lesson) | `improper-integrals/` | https://loganjester.github.io/math/improper-integrals/ |
 
 The home page, https://loganjester.github.io/math/, lists every tool.
 
@@ -14,7 +15,7 @@ The home page, https://loganjester.github.io/math/, lists every tool.
 
 1. Make a new folder with a short, lowercase, hyphenated name (for example `related-rates/`).
 2. Put the tool in that folder as `index.html`.
-3. Add a line for it to the list in the top-level `index.html` and to the table above.
+3. Add a line for it to the list in the top-level `index.html` and to the table above, and give it its own section at the end of this README. Keep this README up to date with every change.
 
 Don't rename folders once a tool is linked from Canvas: the address changes and the old links break.
 
@@ -48,3 +49,28 @@ Shows the area swept out as θ increases, either inside one curve r = f(θ) or b
 - "Useful angles" lists where f = g and where r = 0 on 0 ≤ θ < 2π; click one to use it as a limit.
 
 Type θ as `t` or `theta`, e.g. `1+cos(t)`, `2sin(3t)`, limits like `pi/6`. Recommended Canvas iframe height: 1150.
+
+## Improper integrals: taming infinity
+
+A self-guided discovery lesson for AP Calculus BC (Lesson 8, Jan 6), for students working alone or at their tables. Every station follows the same cycle, shown in a bar at the top of the page: **predict** (a locked-in guess), **explore** (an interactive graph), **check** (instant feedback aimed at common mistakes, with a hint after one wrong try and the solution after two), and **reflect** (writing saved to a journal).
+
+| Station | Topic |
+|---|---|
+| 0 · Can infinity have an area? | Predictions for the areas under 1/x and 1/x² |
+| 1 · Chasing the tail | Infinite intervals as limits; limit notation |
+| 2 · The tipping point | p-integrals on [1, ∞) and (0, 1]; the reflection across y = x |
+| 3 · Hidden asymptotes | Interior and endpoint discontinuities; why FTC gives −2 for ∫₋₁¹ 1/x² dx |
+| 4 · Both directions at once | ∫ from −∞ to ∞; symmetric versus independent limits; π from the witch of Agnesi |
+| 5 · Racing to zero | Integration by parts and L'Hôpital; ∫₀^∞ xⁿe⁻ˣ dx = n! |
+| 6 · Deciding without computing | Comparison and the Basel staircase (optional, beyond the AP exam; previews the Integral Test) |
+| 7 · Gabriel's horn | Finite volume, infinite surface area |
+| 8 · Pitfall gallery | Ten mixed checkpoint problems |
+| Journal | All predictions and writing; download as text or print to PDF for Canvas |
+
+- Link straight to a station by adding its number to the address, e.g. `improper-integrals/#s3`.
+- Answers can be typed exactly (`pi/2`, `1/ln(2)`, `3+3*2^(1/3)`) or as decimals; `inf` means diverges.
+- Progress and writing are saved only in each student's browser; nothing is sent anywhere. Students submit by downloading or printing the journal. Some browsers don't save data for pages embedded in another site, so link to this one in a new tab rather than embedding it in Canvas.
+- Has a light/dark toggle in the top bar. Math is typeset with KaTeX (from jsDelivr) and fonts come from Google Fonts; if those are blocked, formulas show as raw code and the page falls back to system fonts.
+- Pacing notes for the 75-minute block are at the bottom of the Journal page.
+- Design follows the "Calculus Discovery" design system (from Google Stitch): Space Grotesk, DM Sans and JetBrains Mono; teal for the main region, amber for highlights and pitfalls, red for negative area and errors, blue for comparisons and actions, green for correct answers.
+
