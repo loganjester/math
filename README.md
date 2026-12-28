@@ -76,3 +76,6 @@ A self-guided discovery lesson for AP Calculus BC (Lesson 8, Jan 6), for student
 - Pacing notes for the 75-minute block are at the bottom of the My work page.
 - Design follows the "Calculus Discovery" design system (from Google Stitch): Space Grotesk, DM Sans and JetBrains Mono; teal for the main region, amber for highlights and pitfalls, red for negative area and errors, blue for comparisons and actions, green for correct answers.
 
+## Planning documents
+
+`docs/` holds the plan for Calculus Discovery Lab, a proposed set of investigations for the rest of the course. Nothing from it is live yet. Start with `docs/progress.md`. These files are project records, not student material.

@@ -19,3 +19,12 @@ This repo is Logan Jester's collection of interactive calculus tools, served by 
 ## Discovery lessons
 
 Discovery lessons (starting with `improper-integrals/`) follow the "Calculus Discovery" design system from Google Stitch: Space Grotesk / DM Sans / JetBrains Mono; teal for the main region, amber for highlights and pitfalls, red for negative area and errors, blue for actions and comparisons, green for correct answers. Each station runs the cycle predict, explore, check, reflect, and everything a student does is collected on a "My work" page, the only place with the download, print and reset buttons. Reuse `improper-integrals/index.html` as the template for new lessons.
+
+## Calculus Discovery Lab (in planning)
+
+A suite of canvas-centered investigations for MTH 590B. Start with `docs/progress.md`, then `docs/decisions.md`. Specialist agent roles are in `.claude/agents/`; who owns which file is in `docs/agent-handoffs.md`.
+
+- The conventions above still apply. Do not change the stack or layout rules until the teacher has answered the open questions in `docs/decisions.md`.
+- Every number shown to students must be checked in `docs/verification/` or `tests/`.
+- Never state the rule before students have written their own version.
+- Keep `docs/progress.md`, `decisions.md`, `agent-handoffs.md` and `quality-report.md` current.

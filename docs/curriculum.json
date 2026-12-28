@@ -1,0 +1,1272 @@
+{
+  "course": "MTH 590B",
+  "term": "Winter 2027",
+  "textbook": "Stewart, Calculus: Early Transcendentals, 7th edition",
+  "meetingLengthsMinutes": [
+    40,
+    75,
+    80
+  ],
+  "scheduleSource": "Coordinator brief. The schedule PDF was not supplied. Needs teacher review.",
+  "strands": {
+    "A": "Parametric calculus and vectors",
+    "B": "Polar calculus",
+    "C": "Integration and differential equations",
+    "D": "Differential equation models",
+    "E": "Series and approximations"
+  },
+  "strandNote": "Strand names and membership are as given in the project brief.",
+  "verification": {
+    "checkedOn": "2026-12-28",
+    "meaning": "verified true: the number and title appeared together in a search-result excerpt from sourceUrl. No source page was opened, because the network policy blocked them. AP sources are secondary listings, not the College Board. verified false: from general knowledge, not confirmed. checkAgainst gives the page to use."
+  },
+  "toolsNotOnCourseList": [
+    "volumes-by-slicing"
+  ],
+  "lessons": [
+    {
+      "number": 1,
+      "kind": "instruction",
+      "topics": [
+        "Parametric equations, differential calculus, arc length (listed jointly for Lessons 1-2)"
+      ],
+      "strand": "A",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied).",
+        "The brief gives these topics for Lessons 1-2 together; the split between the two days is unknown."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "topicSplit"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": "The slope of a parametric curve compares how fast y and x are changing at the same moment, so the path's shape and the speed along it are separate facts.",
+      "misconceptions": [
+        "dy/dt is the slope of the curve",
+        "The same path must come from the same equations",
+        "d2y/dx2 equals (d2y/dt2)/(d2x/dt2)",
+        "dx/dt = 0 always gives a vertical tangent"
+      ],
+      "apTopics": [
+        {
+          "number": "9.1",
+          "title": "Defining and Differentiating Parametric Equations",
+          "verified": true,
+          "sourceUrl": "https://mmstcmracre.weebly.com/uploads/8/9/1/5/8915735/ab___bc_ap_unit_9_overview.pdf"
+        },
+        {
+          "number": "9.2",
+          "title": "Second Derivatives of Parametric Equations",
+          "verified": true,
+          "sourceUrl": "https://mmstcmracre.weebly.com/uploads/8/9/1/5/8915735/ab___bc_ap_unit_9_overview.pdf"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "10.1",
+          "title": "Curves Defined by Parametric Equations",
+          "verified": true,
+          "sourceUrl": "https://www.math.uci.edu/sites/math.uci.edu/files/syllabus/lower_division/2D_syllabus.doc"
+        },
+        {
+          "number": "10.2",
+          "title": "Calculus with Parametric Curves",
+          "verified": true,
+          "sourceUrl": "https://www.webassign.net/features/textbooks/scalcet7m/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 2,
+      "kind": "instruction",
+      "topics": [
+        "Parametric equations, differential calculus, arc length (listed jointly for Lessons 1-2)",
+        "Introduction to vectors"
+      ],
+      "strand": "A",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied).",
+        "The brief gives these topics for Lessons 1-2 together; the split between the two days is unknown."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "topicSplit"
+      ],
+      "prerequisites": [
+        1
+      ],
+      "discoveryTarget": "Adding up tiny hypotenuses built from dx and dy gives the distance traveled along a path, which equals the curve's length only when no part is retraced.",
+      "misconceptions": [
+        "Arc length equals straight-line displacement",
+        "The integral always gives the length of the picture, even when the path is retraced",
+        "The square root of a sum splits into a sum",
+        "A vector is tied to one location"
+      ],
+      "apTopics": [
+        {
+          "number": "9.3",
+          "title": "Finding Arc Lengths of Curves Given by Parametric Equations",
+          "verified": true,
+          "sourceUrl": "https://mmstcmracre.weebly.com/uploads/8/9/1/5/8915735/ab___bc_ap_unit_9_overview.pdf"
+        },
+        {
+          "number": "9.4",
+          "title": "Defining and Differentiating Vector-Valued Functions",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-9.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "10.2",
+          "title": "Calculus with Parametric Curves",
+          "verified": true,
+          "sourceUrl": "https://www.webassign.net/features/textbooks/scalcet7m/details.html"
+        },
+        {
+          "number": "12.2",
+          "title": "Vectors",
+          "verified": true,
+          "sourceUrl": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 3,
+      "kind": "instruction",
+      "topics": [
+        "Velocity and acceleration vectors"
+      ],
+      "strand": "A",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        1,
+        2
+      ],
+      "discoveryTarget": "Velocity points along the path and its length is the speed, while acceleration can point off the path because it records turning as well as speeding up.",
+      "misconceptions": [
+        "Acceleration always points in the direction of motion",
+        "Zero acceleration in one component means constant speed",
+        "Speed is the derivative of distance from the origin",
+        "Displacement and distance traveled are the same"
+      ],
+      "apTopics": [
+        {
+          "number": "9.4",
+          "title": "Defining and Differentiating Vector-Valued Functions",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-9.html"
+        },
+        {
+          "number": "9.5",
+          "title": "Integrating Vector-Valued Functions",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf"
+        },
+        {
+          "number": "9.6",
+          "title": "Solving Motion Problems Using Parametric and Vector-Valued Functions",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-9.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "13.1",
+          "title": "Vector Functions and Space Curves",
+          "verified": true,
+          "sourceUrl": "https://www.math.uakron.edu/~norfolk/hw223.pdf"
+        },
+        {
+          "number": "13.2",
+          "title": "Derivatives and Integrals of Vector Functions",
+          "verified": true,
+          "sourceUrl": "https://www.math.uakron.edu/~norfolk/hw223.pdf"
+        },
+        {
+          "number": "13.4",
+          "title": "Motion in Space: Velocity and Acceleration",
+          "verified": true,
+          "sourceUrl": "https://www.math.uakron.edu/~norfolk/hw223.pdf"
+        }
+      ],
+      "existingTools": [
+        "vector-explorer"
+      ]
+    },
+    {
+      "number": 4,
+      "kind": "instruction",
+      "topics": [
+        "Differential calculus of polar coordinates"
+      ],
+      "strand": "B",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        1
+      ],
+      "discoveryTarget": "A polar curve is a parametric curve with theta as the parameter, so its slope mixes turning with moving outward and is not dr/dtheta.",
+      "misconceptions": [
+        "dr/dtheta is the slope of the tangent line",
+        "dr/dtheta = 0 gives a horizontal tangent",
+        "Each point has one polar name",
+        "Negative r means the point is not plotted"
+      ],
+      "apTopics": [
+        {
+          "number": "9.7",
+          "title": "Defining Polar Coordinates and Differentiating in Polar Form",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-9.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "10.3",
+          "title": "Polar Coordinates",
+          "verified": true,
+          "sourceUrl": "https://www.math.uci.edu/sites/math.uci.edu/files/syllabus/lower_division/2D_syllabus.doc"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 5,
+      "kind": "instruction",
+      "topics": [
+        "Area bounded by polar curves"
+      ],
+      "strand": "B",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        4
+      ],
+      "discoveryTarget": "Polar area is built from thin sectors rather than rectangles, so radius counts squared, and the limits must sweep the region exactly once.",
+      "misconceptions": [
+        "Area is the integral of r dtheta",
+        "Area between curves uses (f - g) squared",
+        "Limits are always 0 to 2 pi",
+        "Solving f = g finds every intersection, including the pole"
+      ],
+      "apTopics": [
+        {
+          "number": "9.8",
+          "title": "Finding the Area of a Polar Region or the Area Bounded by a Single Polar Curve",
+          "verified": true,
+          "sourceUrl": "https://teachingcalculus.com/2020/01/07/unit-9-parametric-equations-polar-coordinates-and-vector-valued-functions/"
+        },
+        {
+          "number": "9.9",
+          "title": "Finding the Area of the Region Bounded by Two Polar Curves",
+          "verified": true,
+          "sourceUrl": "https://teachingcalculus.com/2020/01/07/unit-9-parametric-equations-polar-coordinates-and-vector-valued-functions/"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "10.4",
+          "title": "Areas and Lengths in Polar Coordinates",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": [
+        "polar-area"
+      ]
+    },
+    {
+      "number": 6,
+      "kind": "review",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 7,
+      "kind": "assessment",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 8,
+      "kind": "instruction",
+      "topics": [
+        "Improper integrals, Part 1",
+        "Improper integrals, Part 2"
+      ],
+      "strand": "C",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": "An unbounded region can have finite area, and whether it does depends on how fast the function shrinks or blows up, which a limit decides.",
+      "misconceptions": [
+        "An infinitely long region must have infinite area",
+        "If f(x) goes to 0 the integral converges",
+        "The Fundamental Theorem can be applied across an interior asymptote",
+        "Opposite infinite areas cancel"
+      ],
+      "apTopics": [
+        {
+          "number": "6.13",
+          "title": "Evaluating Improper Integrals",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/613-evaluating-improper-integrals.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "7.8",
+          "title": "Improper Integrals",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": [
+        "improper-integrals"
+      ],
+      "unconfirmed": {
+        "date": "2027-01-06",
+        "durationMinutes": 75,
+        "source": "from repo notes, unconfirmed"
+      }
+    },
+    {
+      "number": 9,
+      "kind": "instruction",
+      "topics": [
+        "Arc length",
+        "Average value"
+      ],
+      "strand": "C",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        2
+      ],
+      "discoveryTarget": "Arc length of y = f(x) is the parametric length with x as the parameter, and average value is the height of the rectangle with the same signed area.",
+      "misconceptions": [
+        "Average value is the mean of the two endpoint values",
+        "Average value is the same as average rate of change",
+        "Longer interval or larger area always means longer curve",
+        "sqrt(1 + f'(x)^2) simplifies to 1 + f'(x)"
+      ],
+      "apTopics": [
+        {
+          "number": "8.1",
+          "title": "Finding the Average Value of a Function on an Interval",
+          "verified": true,
+          "sourceUrl": "https://teachingcalculus.com/2019/12/03/unit-8-applications-of-integration/"
+        },
+        {
+          "number": "8.13",
+          "title": "The Arc Length of a Smooth, Planar Curve and Distance Traveled",
+          "verified": true,
+          "sourceUrl": "https://teachingcalculus.com/2019/12/03/unit-8-applications-of-integration/"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "6.5",
+          "title": "Average Value of a Function",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        },
+        {
+          "number": "8.1",
+          "title": "Arc Length",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": [],
+      "unconfirmed": {
+        "date": "2027-01-08",
+        "durationMinutes": null,
+        "source": "from repo notes (\"Friday\"), unconfirmed"
+      }
+    },
+    {
+      "number": 10,
+      "kind": "instruction",
+      "topics": [
+        "Introduction to differential equations"
+      ],
+      "strand": "C",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": "A differential equation states a rule about change, its solutions are functions rather than numbers, and one starting value usually picks out one of them.",
+      "misconceptions": [
+        "The solution is a number",
+        "The constant can be added at the end",
+        "'Proportional to y' and 'proportional to t' mean the same",
+        "A constant function cannot be a solution"
+      ],
+      "apTopics": [
+        {
+          "number": "7.1",
+          "title": "Modeling Situations with Differential Equations",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-7.html"
+        },
+        {
+          "number": "7.2",
+          "title": "Verifying Solutions for Differential Equations",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-7.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "9.1",
+          "title": "Modeling with Differential Equations",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 11,
+      "kind": "instruction",
+      "topics": [
+        "Slope fields"
+      ],
+      "strand": "C",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        10
+      ],
+      "discoveryTarget": "The equation alone gives the slope at every point, so the shape and long-run behavior of solutions can be read without solving anything.",
+      "misconceptions": [
+        "The segments are pieces of one curve",
+        "Solution curves can cross where the slope is uniquely defined",
+        "Slopes always depend on x",
+        "Equilibrium means the slope is zero at one point only"
+      ],
+      "apTopics": [
+        {
+          "number": "7.3",
+          "title": "Sketching Slope Fields",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-7.html"
+        },
+        {
+          "number": "7.4",
+          "title": "Reasoning Using Slope Fields",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-7.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "9.2",
+          "title": "Direction Fields and Euler's Method",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 12,
+      "kind": "instruction",
+      "topics": [
+        "Euler's method"
+      ],
+      "strand": "C",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied).",
+        "AP 7.5 title is the secondary listing's wording; the College Board's title may be longer."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        11
+      ],
+      "discoveryTarget": "Following each tangent for a short step and then re-reading the slope approximates a solution, and concavity tells which side the error falls on.",
+      "misconceptions": [
+        "Every step uses the first slope",
+        "Euler's points lie on the true solution",
+        "Smaller steps remove the error completely",
+        "Euler's method always underestimates"
+      ],
+      "apTopics": [
+        {
+          "number": "7.5",
+          "title": "Euler's Method",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-7.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "9.2",
+          "title": "Direction Fields and Euler's Method",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 13,
+      "kind": "review",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 14,
+      "kind": "assessment",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 15,
+      "kind": "placeholder",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied).",
+        "Tentative placeholder. Keep empty."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 16,
+      "kind": "instruction",
+      "topics": [
+        "Separable differential equations",
+        "Initial value problems"
+      ],
+      "strand": "D",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        10,
+        11
+      ],
+      "discoveryTarget": "When the rate factors into an x-part and a y-part, each side can be integrated on its own, and the initial condition fixes both the constant and the branch.",
+      "misconceptions": [
+        "Any equation can be separated",
+        "The constant is added after solving for y",
+        "Dividing by y loses nothing",
+        "The solution is valid for every x"
+      ],
+      "apTopics": [
+        {
+          "number": "7.6",
+          "title": "General Solutions Using Separation of Variables",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-7.html"
+        },
+        {
+          "number": "7.7",
+          "title": "Particular Solutions using Initial Conditions and Separation of Variables",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-7.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "9.3",
+          "title": "Separable Equations",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 17,
+      "kind": "instruction",
+      "topics": [
+        "Exponential growth and decay"
+      ],
+      "strand": "D",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        16
+      ],
+      "discoveryTarget": "If a quantity changes at a rate proportional to itself, equal time steps multiply it by equal factors, and exponentials are the only functions that do this.",
+      "misconceptions": [
+        "Constant percent growth means constant amount growth",
+        "Half-life depends on the starting amount",
+        "k is the percent change over one time unit",
+        "After two half-lives nothing is left"
+      ],
+      "apTopics": [
+        {
+          "number": "7.8",
+          "title": "Exponential Models with Differential Equations",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-7.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "3.8",
+          "title": "Exponential Growth and Decay",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        },
+        {
+          "number": "9.3",
+          "title": "Separable Equations",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        },
+        {
+          "number": "9.4",
+          "title": "Models for Population Growth",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 18,
+      "kind": "instruction",
+      "topics": [
+        "Logistic growth"
+      ],
+      "strand": "D",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        11,
+        16,
+        17
+      ],
+      "discoveryTarget": "Growth limited by a ceiling has its peak rate at half the carrying capacity, and this and the long-run value can be read from the equation without solving it.",
+      "misconceptions": [
+        "Growth is fastest at the start or near the ceiling",
+        "Every solution is S-shaped",
+        "The population stops exactly at the carrying capacity in finite time",
+        "A population cannot start above the carrying capacity"
+      ],
+      "apTopics": [
+        {
+          "number": "7.9",
+          "title": "Logistic Models with Differential Equations",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-7.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "9.4",
+          "title": "Models for Population Growth",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 19,
+      "kind": "instruction",
+      "topics": [
+        "Geometric series",
+        "Power series"
+      ],
+      "strand": "E",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied).",
+        "AP 10.13 needs the ratio and endpoint tests, which are not named on the supplied topic list."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        8
+      ],
+      "discoveryTarget": "Partial sums can settle on a number, a geometric series does so exactly when |r| < 1, and letting the ratio be x turns the sum into a function on an interval.",
+      "misconceptions": [
+        "Infinitely many positive terms must add to infinity",
+        "Terms going to 0 guarantees convergence",
+        "The first term is always 1",
+        "1/(1 - x) equals its series for every x"
+      ],
+      "apTopics": [
+        {
+          "number": "10.1",
+          "title": "Defining Convergent and Divergent Infinite Series",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        },
+        {
+          "number": "10.2",
+          "title": "Working with Geometric Series",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        },
+        {
+          "number": "10.13",
+          "title": "Radius and Interval of Convergence of Power Series",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        },
+        {
+          "number": "10.15",
+          "title": "Representing Functions as Power Series",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "11.2",
+          "title": "Series",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        },
+        {
+          "number": "11.8",
+          "title": "Power Series",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        },
+        {
+          "number": "11.9",
+          "title": "Representations of Functions as Power Series",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 20,
+      "kind": "instruction",
+      "topics": [
+        "Differentiation of power series",
+        "Integration of power series"
+      ],
+      "strand": "E",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        19
+      ],
+      "discoveryTarget": "Inside its radius of convergence a power series can be differentiated and integrated term by term, so one known series produces many new functions.",
+      "misconceptions": [
+        "The constant of integration can be ignored",
+        "The radius of convergence changes",
+        "Endpoint behavior is always kept",
+        "The method only works for polynomials"
+      ],
+      "apTopics": [
+        {
+          "number": "10.15",
+          "title": "Representing Functions as Power Series",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        },
+        {
+          "number": "10.13",
+          "title": "Radius and Interval of Convergence of Power Series",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "11.9",
+          "title": "Representations of Functions as Power Series",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 21,
+      "kind": "instruction",
+      "topics": [
+        "Introduction to Taylor series"
+      ],
+      "strand": "E",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        20
+      ],
+      "discoveryTarget": "Matching a function's derivatives at one point forces each coefficient to be the nth derivative over n factorial, so local information can rebuild a function far away.",
+      "misconceptions": [
+        "The factorials are a convention",
+        "A Taylor series always equals its function everywhere",
+        "Matching the value at a point is enough",
+        "More terms help at every x"
+      ],
+      "apTopics": [
+        {
+          "number": "10.14",
+          "title": "Finding Taylor or Maclaurin Series for a Function",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        },
+        {
+          "number": "10.15",
+          "title": "Representing Functions as Power Series",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "11.10",
+          "title": "Taylor and Maclaurin Series",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 22,
+      "kind": "instruction",
+      "topics": [
+        "Taylor polynomials centered at x = a"
+      ],
+      "strand": "E",
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied).",
+        "AP 10.12 (Lagrange error bound) is a proposed link; error bounds are not named on the supplied topic list."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework"
+      ],
+      "prerequisites": [
+        21
+      ],
+      "discoveryTarget": "Moving the center changes where a polynomial is trustworthy, and its error grows with distance from the center and shrinks with degree when the derivatives are controlled.",
+      "misconceptions": [
+        "Use x to the n instead of (x - a) to the n",
+        "Evaluate derivatives at x instead of a",
+        "The nth-degree polynomial always has n + 1 nonzero terms",
+        "The next term is always the error bound"
+      ],
+      "apTopics": [
+        {
+          "number": "10.11",
+          "title": "Finding Taylor Polynomial Approximations of Functions",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        },
+        {
+          "number": "10.12",
+          "title": "Lagrange Error Bound",
+          "verified": true,
+          "sourceUrl": "https://calculus.flippedmath.com/unit-10.html"
+        }
+      ],
+      "stewartSections": [
+        {
+          "number": "11.10",
+          "title": "Taylor and Maclaurin Series",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        },
+        {
+          "number": "11.11",
+          "title": "Applications of Taylor Polynomials",
+          "verified": false,
+          "sourceUrl": null,
+          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+        }
+      ],
+      "existingTools": []
+    },
+    {
+      "number": 23,
+      "kind": "review",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 24,
+      "kind": "assessment",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 25,
+      "kind": "review",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 26,
+      "kind": "review",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 27,
+      "kind": "review",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    },
+    {
+      "number": 28,
+      "kind": "assessment",
+      "topics": [],
+      "strand": null,
+      "durationMinutes": null,
+      "date": null,
+      "homework": null,
+      "sourceNotes": [
+        "Coordinator brief (schedule PDF not supplied)."
+      ],
+      "needsTeacherReview": [
+        "durationMinutes",
+        "date",
+        "homework",
+        "content"
+      ],
+      "prerequisites": [],
+      "discoveryTarget": null,
+      "misconceptions": [],
+      "apTopics": [],
+      "stewartSections": [],
+      "existingTools": []
+    }
+  ]
+}
