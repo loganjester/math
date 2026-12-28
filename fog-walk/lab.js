@@ -27,7 +27,7 @@ function scene(stage, lab) {
   function fog(points, r = 46) { const c = P.c, o = document.createElement('canvas'); o.width = P.w; o.height = P.h; const k = o.getContext('2d'); k.fillStyle = P.color('panel-mid'); k.fillRect(0, 0, P.w, P.h); k.globalAlpha = .35; k.fillStyle = P.color('paper');
     for (let i = 0; i < 26; i++) { const a = (i * 137.5) % 360, x = (i * 0.618 % 1) * P.w, y = (i * 0.414 % 1) * P.h; k.beginPath(); k.ellipse(x, y, 130 + (i % 5) * 26, 34 + (i % 4) * 9, a / 900, 0, 7); k.fill(); }
     k.globalAlpha = 1; k.globalCompositeOperation = 'destination-out'; for (const [x, y] of points) { const g = k.createRadialGradient(P.X(x), P.Y(y), r * .45, P.X(x), P.Y(y), r * 1.5); g.addColorStop(0, '#000'); g.addColorStop(1, 'transparent'); k.fillStyle = g; k.fillRect(0, 0, P.w, P.h); }
-    c.save(); c.globalAlpha = (1 - lift) * .9; c.drawImage(o, 0, 0, P.w, P.h); c.restore(); }
+    c.save(); c.globalAlpha = (1 - lift) * (mode === 'lift' ? .985 : .9); c.drawImage(o, 0, 0, P.w, P.h); c.restore(); }
   const goal = () => { P.line([[2, P.y0], [2, P.y1]], 'slice', 1.5, [6, 5]); P.text('x = 2', 2, P.y1, { dy: 16, col: 'slice' }); };
   const trail = (pts, col = 'focus', w = 3) => { P.line(pts, col, w); pts.forEach(([x, y]) => P.dot(x, y, col, pts.length > 20 ? 2.5 : 5)); };
 
