@@ -22,12 +22,34 @@ An independent critic simulated a fast clicker, a student with the common miscon
 | 14 | P2 | Throttles: the prediction came after its answer, and doubling exceeded the range | Predict first, by halving; plot one gate at a time |
 | 15 | P2 | Fog Walk: merging paths seem to break uniqueness, and Part 1 was too long | Zoom, extension status, longer estimate |
 
-**Not yet re-critiqued:** version 2 as a whole. That happens on the built pages.
+## Critique 2: the built labs (2026-12-28)
+
+Independent critics played each built lab in a browser as a fast clicker, a student with common misconceptions, and a student who knows the content. They are simulations, not student evidence. Every finding below was fixed unless marked open, and most now have a test.
+
+| Lab | Most serious problems found | Fix |
+|---|---|---|
+| Walk in the fog (14 findings) | Half-right rules praised; My work showed evidence the student never collected; careless walking was rewarded; projector mode gave away reveals | Messages name what is wrong; records only what was done; a walk must average within 6°; one part at a time |
+| Twelve flags | **P0:** the wrong rule `xy + 1` fits every flag in row y = 1 or column x = 1, and the lab confirmed it | If a wrong rule survives the student's tests, the lab plants a flag that breaks it |
+| | Results could be seen before predicting; no sketching; matching could be solved by elimination | Buttons wait for the prediction; new sketching step; no count of correct matches, and "Show me" after two misses |
+| Two throttles | Results before predictions; a setting counted while dragging past it; scope unclear | Go waits; the dot must rest; labeled as slope only, with a stopping point in the teacher notes |
+| One point | `!` could not be typed; correct rounded answers got "Not yet"; little about series | `!` works in every lab; "Right idea, but rounded"; new questions on the next terms and general term of sin x |
+| How far can you trust it? | Sweeping the slider "found" the answers; wrong suspects seemed confirmed; too long, with the day's topic starting late | A degree counts on release; a reply to each suspect; three writing prompts removed, step 8 optional, students compute the derivatives at 4 |
+
+**Open**
+- How far can you trust it? still spends four short steps at center 0 before the day's topic. The teacher notes say how to start at step 5.
+- Two throttles does not cover arc length or vectors, which share Lessons 1 and 2.
+- The fixes were tested by the builder. No critic has played the labs again since.
 
 ## Mathematical checks
 
-`python3 docs/verification/run_all.py`: all five scripts pass (2026-12-28).
+`python3 docs/verification/run_all.py`: all five scripts pass (2026-12-28). Each lab test also checks the numbers its lab uses.
 
-## Browser, accessibility and interaction tests
+## Browser tests
 
-None. Nothing has been built.
+All six pass (2026-12-28): `twelve-flags`, `fog-walk`, `one-point`, `how-far`, `two-throttles`, `teacher`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
+
+## Not tested
+
+- Students. All timings are estimates.
+- A real phone, tablet, projector or screen reader, and browsers other than Chromium.
+- Fonts and KaTeX from their live addresses. The build environment blocks both, so tests used KaTeX 0.16.9 from npm and fallback fonts.

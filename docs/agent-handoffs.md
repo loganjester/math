@@ -6,10 +6,10 @@ Role definitions are in `.claude/agents/`. The main session is the orchestrator:
 |---|---|---|
 | Curriculum architect | `curriculum-architect` | `docs/curriculum-map.md`, `docs/curriculum.json` |
 | Mathematics researcher | `mathematics-researcher` | `docs/mathematical-design.md`, `docs/verification/` |
-| Discovery designer | `discovery-designer` | `docs/discovery-design.md`, `*/definition.js` |
-| Visualization engineer | `visualization-engineer` | `lab/shared/view/`, `*/scene.js`, `*/math.js` |
-| UX designer | `ux-designer` | `lab/shared/lab.css`, `lab/shared/ui/shell.js` |
-| Platform engineer | `platform-engineer` | `docs/architecture.md`, `lab/shared/math/`, the rest of `lab/shared/ui/`, `lab/index.html` |
+| Discovery designer | `discovery-designer` | `docs/discovery-design.md`, the steps in each `lab.js`, `teacher/notes.js` |
+| Visualization engineer | `visualization-engineer` | `lab/shared/plane.js`, the scene in each `lab.js`, each `math.js` |
+| UX designer | `ux-designer` | `lab/shared/lab.css`, `teacher/index.html` |
+| Platform engineer | `platform-engineer` | `docs/architecture.md`, `lab/shared/lab.js`, `lab/shared/math.js` |
 | Student critic | `student-critic` | Findings in `docs/quality-report.md` |
 | QA engineer | `qa-engineer` | `tests/`, results in `docs/quality-report.md` |
 | Orchestrator | main session | `docs/product-vision.md`, `roadmap.md`, `decisions.md`, `progress.md`, this file, `README.md` |
@@ -19,7 +19,7 @@ Role definitions are in `.claude/agents/`. The main session is the orchestrator:
 ```mermaid
 graph LR
   C[Curriculum target] --> M[Math verified] --> D[Two or more designs] --> V[Feasibility] --> X1[Critique the design]
-  X1 --> B[Build scene and definition] --> X2[Critique the build]
+  X1 --> B[Build lab.js and math.js] --> X2[Critique the build]
   B --> Q[QA]
   X2 --> R[Orchestrator reconciles] --> Q2[Retest] --> S[Commit]
   Q --> R
@@ -33,3 +33,7 @@ Shared modules come first and are built by one role at a time. After that, inves
 |---|---|---|
 | 2026-12-28 | Curriculum, mathematics, landscape research | Ran in parallel and independently |
 | 2026-12-28 | Student critic | Reviewed designs v1; 15 findings, all addressed in v2 (`quality-report.md`) |
+| 2026-12-28 | Curriculum architect | Calendar supplied; dates, minutes and topics corrected |
+| 2026-12-28 | Orchestrator | Built the shared code, Walk in the fog, Twelve flags and the teacher page |
+| 2026-12-28 | Lab builders, two in parallel | One point and How far; Two throttles. Told not to edit shared files; reported problems there instead |
+| 2026-12-28 | Student critics, three | Played all five labs; findings and fixes in `quality-report.md` |

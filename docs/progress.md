@@ -1,19 +1,24 @@
 # Progress
 
-**Start here in a new session.** Then read `decisions.md`.
+**Start here in a new session.** Then read `building-a-lab.md` and `decisions.md`.
 
-**Now:** Phase 1 finished, waiting for the teacher's answers to the open questions in `decisions.md`. No investigation has been built.
+**Now:** five labs and the teacher page are built and tested (2026-12-28). No student has used them.
 
-**Next, after approval:** build the smallest platform Fog Walk needs, then Fog Walk (`discovery-design.md`, section 1). Update `CLAUDE.md` with the approved stack and layout rules first.
+**Next**
+1. The teacher plays each lab, first Twelve flags (Jan 13) and Walk in the fog (Jan 15).
+2. Fix what that turns up, and what the first class shows.
+3. Build the next labs in calendar order; see `roadmap.md`.
 
 | Done | Where |
 |---|---|
-| Specialist roles | `.claude/agents/`, `agent-handoffs.md` |
-| Curriculum map (from the brief; PDF missing) | `curriculum-map.md`, `curriculum.json` |
-| Mathematics verified by code | `mathematical-design.md`, `verification/run_all.py` (needs `pip install sympy mpmath`) |
-| Landscape research (mostly from search summaries; most sites were blocked) | `research-landscape.md` |
-| Vision, architecture, roadmap | `product-vision.md`, `architecture.md`, `roadmap.md` |
-| Designs for three investigations, and the opportunity map | `discovery-design.md` |
-| Independent critique of the designs | `quality-report.md` |
+| Labs | `twelve-flags/`, `fog-walk/`, `one-point/`, `how-far/`, `two-throttles/`, shared code in `lab/shared/` |
+| Teacher page: calendar, plans, notes | `teacher/` |
+| Tests and critiques | `tests/`, `quality-report.md` |
+| How to write a lab | `building-a-lab.md` |
+| Curriculum map with real dates | `curriculum-map.md`, `curriculum.json` |
+| Verified mathematics | `mathematical-design.md`, `verification/run_all.py` (needs `pip install sympy mpmath`) |
+| Original designs, research, vision | `discovery-design.md`, `research-landscape.md`, `product-vision.md` |
 
-**Environment notes.** The cloud session cannot reach cdn.jsdelivr.net; take KaTeX from npm for tests. It also cannot reach collegeboard.org or webassign.net, so AP and Stewart numbers marked unverified need the book or a different session.
+**Waiting on the teacher:** the textbook, and where convergence tests, interval of convergence and error bounds are taught.
+
+**Running tests.** `node tests/fog-walk.mjs`. Where cdn.jsdelivr.net is blocked, run `npm install katex@0.16.9` outside the repo and set `KATEX_DIR` to its `dist` folder. Set `SHOTS` to an existing folder to save screenshots.

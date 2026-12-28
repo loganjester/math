@@ -1,4 +1,6 @@
 import { serve, browser, open, pick, click, write, next, overflow, assert } from './harness.mjs';
+import * as M from '../twelve-flags/math.js';
+for (const x of [-3, -1.2, .4, 2, 3]) assert(Math.abs((M.bell(x + 1e-5) - M.bell(x - 1e-5)) / 2e-5 - M.bellField(x, M.bell(x))) < 1e-8, 'sketch solution'); assert(M.bell(0) === 2 && M.counter('y+x', []) === null && M.counter('x*y+1', [[1, 1]]) && M.counter('2x', []), 'rule check');
 const shots = process.env.SHOTS; const s = await serve(), b = await browser(); const p = await open(b, s.url + 'twelve-flags/'); let k = 0;
 const snap = async n => shots && p.screenshot({ path: `${shots}/flag-${String(++k).padStart(2, '0')}-${n}.png` }); const panel = p.locator('.panel'), txt = () => panel.innerText();
 const lock = () => click(p, 'Lock in my prediction'), three = async v => { for (const [i, l] of ['from −0.9', 'from −1', 'from −1.1'].entries()) await panel.getByLabel(l, { exact: true }).fill(v[i]); await lock(); };

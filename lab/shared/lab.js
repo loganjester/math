@@ -1,5 +1,5 @@
 // The lab shell: one graph, one step at a time, hints, saving, and the My work page.
-import { readNumber, close, fmt } from './math.js';
+import { readNumber, close, rounded, fmt } from './math.js';
 export { fmt };
 export const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); }
@@ -10,13 +10,13 @@ export function typeset(node) { try { window.renderMathInElement?.(node, { delim
 /* TeX to plain text, for the download */
 function plain(s) {
   const g = '\\{((?:[^{}]|\\{[^{}]*\\})*)\\}', R = (re, f) => { for (let i = 0; i < 6; i++) { const t = s.replace(re, f); if (t === s) break; s = t; } };
-  s = s.replace(/\\(displaystyle|left|right|big|Big|,|;|!|quad|qquad)(?![a-z])/g, ' ').replace(/\\[td]frac/g, '\\frac');
+  s = s.replace(/\\(displaystyle|left|right|big|Big|quad|qquad)(?![A-Za-z])/g, ' ').replace(/\\[,;!]/g, ' ').replace(/\\[lr]vert(?![A-Za-z])/g, '|').replace(/\\[td]frac/g, '\\frac');
   R(new RegExp('\\\\(?:text|mathrm)' + g, 'g'), (m, a) => a); R(new RegExp('\\\\sqrt' + g, 'g'), (m, a) => `√(${a})`);
   R(new RegExp('\\\\frac' + g + g, 'g'), (m, a, b) => (/^[\w.'′]+$/.test(a) ? a : `(${a})`) + '/' + (/^[\w.'′]+$/.test(b) ? b : `(${b})`) + ' ');
   s = s.replace(/\\frac(\w)(\w)/g, '$1/$2');
   const S = { infty: '∞', to: '→', pi: 'π', theta: 'θ', Delta: 'Δ', le: '≤', ge: '≥', cdot: '·', cdots: '…', ldots: '…', dots: '…', approx: '≈', times: '×', int: '∫', sum: 'Σ', neq: '≠', ne: '≠', pm: '±', xi: 'ξ' };
   s = s.replace(/\\Delta\s*/g, 'Δ').replace(/\\([A-Za-z]+)/g, (m, a) => S[a] ?? a).replace(/\\\\/g, ' ');
-  R(new RegExp('\\^' + g, 'g'), (m, a) => a.length === 1 ? '^' + a : `^(${a})`); R(new RegExp('_' + g, 'g'), (m, a) => '_' + a);
+  R(new RegExp('\\^' + g, 'g'), (m, a) => a.length === 1 || /^\(.*\)$/.test(a) ? '^' + a : `^(${a})`); R(new RegExp('_' + g, 'g'), (m, a) => '_' + a);
   return s.replace(/[{}\\]/g, '').replace(/\s+/g, ' ').trim();
 }
 export function toText(html) { const d = document.createElement('div'); d.innerHTML = String(html).replace(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g, (m, a, b) => ' ' + esc(plain((a ?? b).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))) + ' ');
@@ -121,15 +121,15 @@ export function createLab(def) {
   }
   function number(i, node) {
     const F = i.fields || [{ label: i.label || '', answer: i.answer, tol: i.tol }], predict = F.every(f => f.answer == null), out = el('div', { class: 'say', 'aria-live': 'polite' }), one = !i.fields;
-    const inp = F.map((f, k) => el('input', { type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': f.label ? toText(f.label) : toText(i.number), onkeydown: e => e.key === 'Enter' && check() }));
+    const inp = F.map((f, k) => el('input', { type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': f.label ? toText(f.label) : toText(i.number), oninput: () => put(i.id, { d: inp.map(x => x.value) }), onkeydown: e => e.key === 'Enter' && check() }));
     const btn = el('button', { class: 'btn primary', onclick: check }, predict ? 'Lock in my prediction' : 'Check'), tell = el('button', { class: 'btn', onclick: () => { put(i.id, { s: 'shown' }); show(); refresh(); } }, 'Show me');
     node.append(el('div', { class: 'q', html: i.number }), el('div', { class: 'row' }, ...F.map((f, k) => el('label', { class: 'f' }, f.label ? el('span', { html: f.label }) : null, inp[k])), i.unit ? el('span', {}, i.unit) : null), el('div', { class: 'row' }, btn, tell), out);
     function check() { const raw = inp.map(x => x.value.trim()); let v; try { v = raw.map(readNumber); } catch (e) { say(out, 'no', '', esc(e.message) + ' Numbers like 1.25, −3 or 2/3 work.'); return; }
       const a = work.a[i.id], val = { v: one ? raw[0] : raw, x: v, n: (a?.n || 0) + 1, first: a?.first ?? raw.join(', ') };
       if (predict) put(i.id, { ...val, s: 'locked' }); else { const bad = F.map((f, k) => close(v[k], typeof f.answer === 'function' ? f.answer(lab) : f.answer, f.tol) ? -1 : k).filter(k => k >= 0); put(i.id, { ...val, bad, s: bad.length ? 'wrong' : 'right' }); } show(); refresh(); }
-    function show() { const a = work.a[i.id], end = ['locked', 'right', 'shown'].includes(a?.s); if (a?.v != null) [a.v].flat().forEach((t, k) => { inp[k].value = t; }); inp.forEach(x => { x.readOnly = end; }); btn.hidden = end; tell.hidden = end || (a?.n || 0) < 2 || !i.sol;
+    function show() { const a = work.a[i.id], end = ['locked', 'right', 'shown'].includes(a?.s); const kept = !end && a?.d || (a?.v != null ? [a.v].flat() : []); kept.forEach((t, k) => { inp[k].value = t; }); inp.forEach(x => { x.readOnly = end; }); btn.hidden = end; tell.hidden = end || (a?.n || 0) < 2 || !i.sol;
       if (a?.s === 'right') say(out, 'yes', 'Yes.', i.yes); else if (a?.s === 'shown') say(out, '', '', i.sol); else if (a?.s === 'locked') say(out, '', '', 'Locked in.');
-      else if (a?.s === 'wrong') { const hit = (i.fb || []).find(([t]) => typeof t === 'function' ? t(one ? a.x[0] : a.x) : one && close(a.x[0], t)); say(out, 'no', one ? 'Not yet.' : `Not yet: check ${a.bad.map(k => toText(F[k].label)).join(', ')}.`, hit?.[1]); } else out.className = 'say', out.textContent = ''; }
+      else if (a?.s === 'wrong') { const hit = (i.fb || []).find(([t]) => typeof t === 'function' ? t(one ? a.x[0] : a.x) : one && close(a.x[0], t)), near = !hit && a.bad.every(k => rounded([a.v].flat()[k], a.x[k], typeof F[k].answer === 'function' ? F[k].answer(lab) : F[k].answer)); if (near) say(out, 'no', 'Right idea, but rounded.', 'Type the exact value, such as a fraction.'); else say(out, 'no', one ? 'Not yet.' : `Not yet: check ${a.bad.map(k => toText(F[k].label)).join(', ')}.`, hit?.[1]); } else out.className = 'say', out.textContent = ''; }
     show(); return null;
   }
   function text(i, node) {
@@ -151,7 +151,7 @@ export function createLab(def) {
     document.body.classList.toggle('at-work', on); workB.textContent = on ? 'Back to the lab' : 'My work'; if (!on) { if (!quiet) go(work.step, true); return; }
     const name = el('input', { type: 'text', class: 'name', id: 'who', value: work.name, oninput: () => { work.name = name.value; save(); } });
     const reset = el('button', { class: 'btn danger', onclick: () => { if (!reset.classList.contains('armed')) { reset.classList.add('armed'); reset.textContent = 'Click again to erase everything'; setTimeout(() => { reset.classList.remove('armed'); reset.textContent = 'Start over'; }, 4000); return; } wiped = true; try { localStorage.removeItem(KEY); } catch {} location.hash = ''; location.reload(); } }, 'Start over');
-    workEl.replaceChildren(el('h2', {}, 'My work'), el('p', {}, `${def.title}. ${def.when}`), el('div', { class: 'row' }, el('label', { class: 'f', for: 'who' }, 'Name', name)),
+    workEl.replaceChildren(el('h2', {}, 'My work'), el('p', {}, `${def.title}${/[?!.]$/.test(def.title) ? '' : '.'} ${def.when}`), el('div', { class: 'row' }, el('label', { class: 'f', for: 'who' }, 'Name', name)),
       el('p', { class: 'noprint' }, canSave ? 'Saved in this browser on this device only. Download it or save it as a PDF to turn it in.' : 'This browser is not saving your work. Download it before you close the page.'),
       el('div', { class: 'tools noprint' }, el('button', { class: 'btn primary', onclick: download }, 'Download as text'), el('button', { class: 'btn', onclick: () => print() }, 'Print or save as PDF'), reset));
     steps.slice(0, work.reached + 1).forEach((s, n) => { const E = entries(s); if (!E.length) return; workEl.append(el('h3', {}, `${n + 1}. ${s.title}`), ...E.map(e => e.idea ? el('div', { class: 'idea', html: e.idea }) : el('div', { class: 'entry' }, e.q ? el('p', { class: 'q', html: e.q }) : null, e.a ? el('p', { class: 'a' }, e.a) : null, e.m ? el('p', { class: 'm' }, e.m) : null))); });

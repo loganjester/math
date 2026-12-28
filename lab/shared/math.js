@@ -3,6 +3,7 @@
 /* ---- expressions typed by students: compile('y+h*m', ['x','y','h','m']) -> f({x,y,h,m}) ---- */
 const FN = { sqrt: Math.sqrt, cbrt: Math.cbrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, arctan: Math.atan,
   exp: Math.exp, ln: Math.log, log: Math.log, abs: Math.abs };
+const factorial = n => { if (!Number.isInteger(n) || n < 0 || n > 170) return NaN; let p = 1; for (let k = 2; k <= n; k++) p *= k; return p; };
 const CONST = { pi: Math.PI, e: Math.E };
 
 export function compile(src, vars = []) {
@@ -14,7 +15,7 @@ export function compile(src, vars = []) {
     if (/\s/.test(s[i])) { i++; continue; }
     const n = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
     if (n) { tk.push({ k: 'n', v: parseFloat(n[0]) }); i += n[0].length; continue; }
-    if ('+-*/^()'.includes(s[i])) { tk.push({ k: s[i] }); i++; continue; }
+    if ('+-*/^()!'.includes(s[i])) { tk.push({ k: s[i] }); i++; continue; }
     const w = words.find(w => s.startsWith(w, i));
     if (!w) throw new Error(`I can't read “${s[i]}”.`);
     tk.push(FN[w] && !vars.includes(w) ? { k: 'f', v: w } : vars.includes(w) ? { k: 'v', v: w } : { k: 'n', v: CONST[w] });
@@ -29,7 +30,8 @@ export function compile(src, vars = []) {
     else return a; } };
   const unary = () => { if (at('-')) { p++; const a = unary(); return e => -a(e); } if (at('+')) { p++; return unary(); } return power(); };
   const power = () => { const b = prim(); if (at('^')) { p++; const x = unary(); return e => Math.pow(b(e), x(e)); } return b; };
-  const prim = () => { const t = tk[p++]; if (!t) throw new Error('That looks unfinished.');
+  const prim = () => { let a = atom(); while (at('!')) { p++; const b = a; a = e => factorial(b(e)); } return a; };
+  const atom = () => { const t = tk[p++]; if (!t) throw new Error('That looks unfinished.');
     if (t.k === 'n') return () => t.v;
     if (t.k === 'v') return e => e[t.v];
     if (t.k === 'f') { if (!at('(')) throw new Error(`Put parentheses after ${t.v}.`); const a = prim(); return e => FN[t.v](a(e)); }
@@ -41,6 +43,8 @@ export function compile(src, vars = []) {
 }
 /** A typed number or exact expression such as 2/3 or 1+2e^(-2). Throws with a readable message. */
 export function readNumber(src) { const v = compile(src)({}); if (!Number.isFinite(v)) throw new Error('That is not a finite number.'); return v; }
+/** True when a typed decimal such as .27 is the answer, rounded. */
+export const rounded = (raw, v, answer) => { const d = /^[-−–]?\d*\.(\d{2,})$/.exec(String(raw).trim()); return !!d && Math.abs(v - answer) <= .50001 * 10 ** -d[1].length; };
 export const close = (a, b, tol) => Math.abs(a - b) <= (tol ?? Math.max(1e-6, 0.004 * Math.abs(b)));
 /** True if f and g (functions of an env object) agree at every sample. */
 export const sameRule = (f, g, envs) => envs.every(e => { const a = f(e), b = g(e); return Number.isFinite(a) && Math.abs(a - b) < 1e-7 * (1 + Math.abs(b)); });

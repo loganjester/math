@@ -1,6 +1,6 @@
 # Product vision
 
-**Status: proposed, awaiting teacher approval.**
+**Status: approved 2026-12-28.**
 
 ## The idea
 

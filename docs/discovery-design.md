@@ -1,5 +1,7 @@
 # Discovery design
 
+> **These are the designs from before building.** Each two-part design became one lab per class meeting, and steps changed during building and testing. The labs themselves are the current version.
+
 **Status: proposed.** Numbers come from `mathematical-design.md`, where each is checked by code. Times are estimates; no student has tried these yet. This is the second version: an independent critique of the first found 15 problems, listed with their fixes in `quality-report.md`.
 
 Part 1 details the three vertical-slice investigations, in recommended build order. Part 2 maps and ranks the rest.

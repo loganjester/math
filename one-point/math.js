@@ -33,8 +33,8 @@ export function derivativesOf(f, top = 4, r = .2, N = 13) {
   const t = Array.from({ length: N }, (_, i) => Math.cos(Math.PI * (i + .5) / N)), y = t.map(s => f(r * s)); if (!y.every(Number.isFinite)) return null;
   const c = through(t.map((s, i) => [s, y[i]])), size = Math.max(1, ...y.map(Math.abs));
   for (const s of [.93, .4, .11, .03, -.05, -.3, -.7]) if (!(Math.abs(evalP(c, s) - f(r * s)) < 1e-7 * size)) return null;
-  return Array.from({ length: top + 1 }, (_, n) => { const v = c[n] * factorial(n) / r ** n; return Math.abs(v - Math.round(v)) < 1e-4 ? Math.round(v) : v; });
+  return Array.from({ length: top + 1 }, (_, n) => { const v = c[n] * factorial(n) / r ** n; return Math.abs(v - Math.round(v)) < 5e-6 ? Math.round(v) : v; });
 }
 export const readFunction = src => { const g = compile(src, ['x']); return x => g({ x }); };
-export const fits = (d, card) => !!d && card.every((v, n) => Math.abs(d[n] - v) < 1e-3);
+export const fits = (d, card) => !!d && card.every((v, n) => Math.abs(d[n] - v) < 5e-6);
 export const sameFunction = (f, g) => [-.5, .3, .5, .9, 1.4].every(x => { const a = f(x), b = g(x); return !Number.isFinite(a) || !Number.isFinite(b) || Math.abs(a - b) < 1e-7 * (1 + Math.abs(a)); });
