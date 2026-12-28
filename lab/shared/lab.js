@@ -12,10 +12,10 @@ function plain(s) {
   const g = '\\{((?:[^{}]|\\{[^{}]*\\})*)\\}', R = (re, f) => { for (let i = 0; i < 6; i++) { const t = s.replace(re, f); if (t === s) break; s = t; } };
   s = s.replace(/\\(displaystyle|left|right|big|Big|,|;|!|quad|qquad)(?![a-z])/g, ' ').replace(/\\[td]frac/g, '\\frac');
   R(new RegExp('\\\\(?:text|mathrm)' + g, 'g'), (m, a) => a); R(new RegExp('\\\\sqrt' + g, 'g'), (m, a) => `√(${a})`);
-  R(new RegExp('\\\\frac' + g + g, 'g'), (m, a, b) => (/^[\w.'′]+$/.test(a) ? a : `(${a})`) + '/' + (/^[\w.'′]+$/.test(b) ? b : `(${b})`));
+  R(new RegExp('\\\\frac' + g + g, 'g'), (m, a, b) => (/^[\w.'′]+$/.test(a) ? a : `(${a})`) + '/' + (/^[\w.'′]+$/.test(b) ? b : `(${b})`) + ' ');
   s = s.replace(/\\frac(\w)(\w)/g, '$1/$2');
   const S = { infty: '∞', to: '→', pi: 'π', theta: 'θ', Delta: 'Δ', le: '≤', ge: '≥', cdot: '·', cdots: '…', ldots: '…', dots: '…', approx: '≈', times: '×', int: '∫', sum: 'Σ', neq: '≠', ne: '≠', pm: '±', xi: 'ξ' };
-  s = s.replace(/\\([A-Za-z]+)/g, (m, a) => S[a] ?? a).replace(/\\\\/g, ' ');
+  s = s.replace(/\\Delta\s*/g, 'Δ').replace(/\\([A-Za-z]+)/g, (m, a) => S[a] ?? a).replace(/\\\\/g, ' ');
   R(new RegExp('\\^' + g, 'g'), (m, a) => a.length === 1 ? '^' + a : `^(${a})`); R(new RegExp('_' + g, 'g'), (m, a) => '_' + a);
   return s.replace(/[{}\\]/g, '').replace(/\s+/g, ' ').trim();
 }
