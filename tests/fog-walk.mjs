@@ -9,8 +9,8 @@ try {
   const walk = async n => { await click(p, `${n} steps`); let x = 0, y = 1; const h = 2 / n; for (let i = 0; i < n; i++) { const t = y + h * (x - y); await p.getByRole('slider', { name: 'End of your next step' }).focus(); for (let j = Math.round(Math.abs(t - y) / .02); j > 0; j--) await p.keyboard.press(t > y ? 'ArrowUp' : 'ArrowDown'); y = y + Math.sign(t - y) * Math.round(Math.abs(t - y) / .02) * .02; x += h; await click(p, 'Take the step'); } };
   await walk(2); await snap('hand2'); await walk(8); await snap('hand8'); await write(p); await next(p);
   // the slip passes at h = 1
-  const rule = panel.getByLabel('Rule for next y'); await rule.fill('y + q'); await click(p, 'Run it with h = 1'); assert(/can't read/.test(await panel.innerText()), 'bad rule message');
-  await rule.fill('y + m'); await click(p, 'at every stop'); await click(p, 'Run it with h = 1'); assert(/Landed at 1\.0000/.test(await p.locator('.readout').innerText()), 'slip at h=1'); await snap('robot');
+  const rule = panel.getByLabel('Rule for next y'); await rule.fill('y + q'); await click(p, 'Run it with h = 1'); assert(/Choose when/.test(await panel.innerText()), 'must choose'); await click(p, 'at every stop'); await click(p, 'Run it with h = 1'); assert(/can't read/.test(await panel.innerText()), 'bad rule message');
+  await rule.fill('y + m'); await click(p, 'Run it with h = 1'); assert(/Landed at 1\.0000/.test(await p.locator('.readout').innerText()), 'slip at h=1'); await snap('robot');
   await pick(p, 'no'); await click(p, 'Lock in my prediction'); await next(p);
   await click(p, 'Run it with h = ½'); const slopes = async v => { for (let i = 0; i < 3; i++) await panel.getByLabel(`Slope of step ${i + 1}`).fill(String(v[i])); await click(p, 'Check the slopes'); };
   await slopes([-1, 0, 0]); assert(/Check step 1/.test(await panel.innerText()), 'wrong slope caught'); await slopes([-2, 1, 1]); assert(/does not follow/.test(await panel.innerText()), 'slip exposed: ' + await panel.innerText()); await snap('inspect-slip');

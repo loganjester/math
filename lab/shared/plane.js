@@ -39,7 +39,7 @@ export class Plane {
   draw() { if (!this.fit()) return; this.big = document.documentElement.classList.contains('present'); const c = this.c; c.clearRect(0, 0, this.w, this.h); this.paint(this); this.handles.forEach(h => h.place()); }
   font(px, fam = '--f-mono', wt = 500) { this.c.font = `${wt} ${this.big ? px * 1.35 : px}px ${css(fam)}`; }
   grid({ axes = true, labels = true } = {}) {
-    const c = this.c, sx = niceStep(this.x1 - this.x0, this.w / 90), sy = this.equal ? sx : niceStep(this.y1 - this.y0, this.h / 70);
+    const c = this.c, sx = niceStep(this.x1 - this.x0, Math.max(5, this.w / 90)), sy = this.equal ? sx : niceStep(this.y1 - this.y0, Math.max(4, this.h / 70));
     c.lineWidth = 1; c.strokeStyle = this.color('grid'); c.beginPath();
     const xs = [], ys = []; for (let i = Math.ceil(this.x0 / sx); i * sx <= this.x1; i++) xs.push(i * sx); for (let i = Math.ceil(this.y0 / sy); i * sy <= this.y1; i++) ys.push(i * sy);
     xs.forEach(x => { c.moveTo(this.X(x), 0); c.lineTo(this.X(x), this.h); }); ys.forEach(y => { c.moveTo(0, this.Y(y)); c.lineTo(this.w, this.Y(y)); }); c.stroke();
