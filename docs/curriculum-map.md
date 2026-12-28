@@ -2,9 +2,44 @@
 
 Textbook: Stewart, *Calculus: Early Transcendentals*, 7th edition. The same data, in machine-readable form, is in `docs/curriculum.json`.
 
-The schedule PDF has not been supplied. Topics and lesson numbers below come from the project brief. Dates, meeting lengths and homework are **Needs teacher review**. Discovery targets, prerequisites and misconceptions are proposals based on the mathematics, not on classroom data.
+Dates, meeting lengths, topics and homework are from the teacher's one-page summary (Periods 1 and 2). Discovery targets, prerequisites and misconceptions are proposals based on the mathematics, not on classroom data.
 
-## Schedule
+## Calendar
+
+| Lesson | Date | Minutes | Topic, as printed | Homework | Lab |
+|---|---|---|---|---|---|
+| 1 | Wed Dec 2 | 40 | Parametric Equations: differential calculus and arc length PART 1 | HW 1 WebAssign | `two-throttles/` |
+| 2 | Fri Dec 4 | 75 | Parametric Equations: differential calculus and arc length PART 2 + Intro to Vectors | HW 2 CANVAS | `two-throttles/` |
+| 3 | Mon Dec 7 | 40 | Velocity and acceleration vectors | HW 3 CANVAS | – |
+| 4 | Wed Dec 9 | 75 | The Differential Calculus of Polar Coordinates | HW 4 WebAssign | – |
+| 5 | Fri Dec 11 | 75 | Area bounded by a polar curve | HW 5 WebAssign | – |
+| 6 | Mon Dec 14 | 75 | REVIEW for TEST 1 | REVIEW for TEST 1 | – |
+| 7 | Wed Dec 16 | 75 | TEST 1 | Enjoy the break! | – |
+| 8 | Wed Jan 6 | 75 | Improper Integrals PART 1, PART 2 | HW 6 WebAssign, HW 7 WebAssign | `improper-integrals/` |
+| 9 | Fri Jan 8 | 75 | Arc Length and Average Value | HW 8 WebAssign | – |
+| 10 | Mon Jan 11 | 40 | Introduction to Differential Equations | HW 9 WebAssign | – |
+| 11 | Wed Jan 13 | 75 | Slope Fields | HW 10 WebAssign | `twelve-flags/` |
+| 12 | Fri Jan 15 | 75 | Euler's Method | Read materials in Module Lesson 16 | `fog-walk/` |
+| 13 | Wed Jan 20 | 75 | REVIEW for Test 2 (MLK 1/18) | HW 11 WebAssign | – |
+| 14 | Fri Jan 22 | 75 | TEST 2 | REVIEW for TEST 2 | – |
+| 15 | Mon Jan 25 | 75 | HOS Day? Place holder….we will adjust… | – | – |
+| 16 | Wed Jan 27 | 75 | Solving a Separable Differential Equation and Initial Value Problems PART 2 | HW 12 WebAssign | – |
+| 17 | Fri Jan 29 | 75 | Exponential Growth and Decay | HW 13 WebAssign | – |
+| 18 | Wed Feb 3 | 75 | Logistic Growth Models (Dept Day 2/1) | HW 14 WebAssign | – |
+| 19 | Fri Feb 5 | 75 | Introductions to Geometric Series and Power Series | HW 15 Amplify | – |
+| 20 | Mon Feb 8 | 40 | Differentiating and Integrating Power Series | HW 16 Amplify | – |
+| 21 | Wed Feb 10 | 75 | Intro to Taylor series | HW 17 Amplify | `one-point/` |
+| 22 | Fri Feb 12 | 75 | Taylor Polynomials centered at x=a | HW 18 Amplify | `how-far/` |
+| 23 | Wed Feb 17 | 75 | REVIEW for TEST 3 (no classes 2/15) | REVIEW for TEST 3 | – |
+| 24 | Fri Feb 19 | 75 | TEST 3 | REVIEW for TEST 4 | – |
+| 25 | Mon Feb 22 | 40 | REVIEW for TEST 4 | REVIEW for TEST 4 | – |
+| 26 | Wed Feb 24 | 75 | REVIEW for TEST 4 | REVIEW for TEST 4 | – |
+| 27 | Fri Feb 26 | 75 | REVIEW for TEST 4 | REVIEW for TEST 4 | – |
+| 28 | Mon Mar 1 | 80 | Test 4: Cumulative Final Exam | Enjoy the break! | – |
+
+Lesson 16 is labeled "PART 2"; no Part 1 appears on the summary. No classes on January 18, February 1 or February 15. The Lesson 13 and 14 homework entries look swapped (HW 11 on the review day, "Review for Test 2" on the test day), which may be intended.
+
+## Alignment
 
 Numbers without a star were seen with their titles in a search excerpt from a named source. A star (\*) means not confirmed. See "How the numbers were checked".
 
@@ -41,7 +76,7 @@ Numbers without a star were seen with their titles in a search excerpt from a na
 
 Strands: **A** parametric calculus and vectors, **B** polar calculus, **C** integration and differential equations, **D** differential equation models, **E** series and approximations, as given in the project brief.
 
-Lesson 8 is recorded in the repo as a 75-minute block on January 6, and Lesson 9 as that Friday (January 8, 2027). Both are from repo notes, unconfirmed. `volumes-by-slicing/` is not on this course's topic list.
+`volumes-by-slicing/` is not on this course's topic list.
 
 ## How the ideas connect
 
@@ -255,9 +290,6 @@ The College Board and WebAssign pages could not be opened from this session beca
 
 ## Needs teacher review
 
-1. The schedule PDF: every date, meeting length and homework assignment.
-2. How the listed topics divide between Lessons 1 and 2.
-3. Lesson 8 on January 6 (75 minutes) and Lesson 9 on January 8. If these are right, Lessons 1–7 fall before January 6. Is that so?
-4. Where convergence tests, interval of convergence and error bounds are taught. The Lesson 8 tool tells students the Integral Test and p-series come "Lesson 19 on", but the topic list does not mention them.
-5. Lesson 15: still open?
-6. The starred Stewart sections and AP 9.5.
+1. Where convergence tests, interval of convergence and error bounds are taught. The Lesson 8 tool tells students the Integral Test and p-series come "Lesson 19 on", but the topic list does not mention them.
+2. Lesson 15: still a placeholder, so nothing is planned for it.
+3. The starred Stewart sections and AP 9.5.

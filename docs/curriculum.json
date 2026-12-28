@@ -7,7 +7,7 @@
     75,
     80
   ],
-  "scheduleSource": "Coordinator brief. The schedule PDF was not supplied. Needs teacher review.",
+  "scheduleSource": "MTH_590B_W27_One-page_summary.pdf (Periods 1, 2), supplied by the teacher 2026-12-28",
   "strands": {
     "A": "Parametric calculus and vectors",
     "B": "Polar calculus",
@@ -31,17 +31,14 @@
         "Parametric equations, differential calculus, arc length (listed jointly for Lessons 1-2)"
       ],
       "strand": "A",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 40,
+      "date": "2026-12-02",
+      "homework": "HW 1 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied).",
         "The brief gives these topics for Lessons 1-2 together; the split between the two days is unknown."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "topicSplit"
       ],
       "prerequisites": [],
@@ -80,7 +77,9 @@
           "sourceUrl": "https://www.webassign.net/features/textbooks/scalcet7m/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Parametric Equations: differential calculus and arc length PART 1",
+      "lab": "two-throttles"
     },
     {
       "number": 2,
@@ -90,17 +89,14 @@
         "Introduction to vectors"
       ],
       "strand": "A",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2026-12-04",
+      "homework": "HW 2 CANVAS",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied).",
         "The brief gives these topics for Lessons 1-2 together; the split between the two days is unknown."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "topicSplit"
       ],
       "prerequisites": [
@@ -141,7 +137,9 @@
           "sourceUrl": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Parametric Equations: differential calculus and arc length PART 2 + Intro to Vectors",
+      "lab": "two-throttles"
     },
     {
       "number": 3,
@@ -150,17 +148,13 @@
         "Velocity and acceleration vectors"
       ],
       "strand": "A",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 40,
+      "date": "2026-12-07",
+      "homework": "HW 3 CANVAS",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         1,
         2
@@ -215,7 +209,8 @@
       ],
       "existingTools": [
         "vector-explorer"
-      ]
+      ],
+      "topicAsPrinted": "Velocity and acceleration vectors"
     },
     {
       "number": 4,
@@ -224,17 +219,13 @@
         "Differential calculus of polar coordinates"
       ],
       "strand": "B",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2026-12-09",
+      "homework": "HW 4 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         1
       ],
@@ -261,7 +252,8 @@
           "sourceUrl": "https://www.math.uci.edu/sites/math.uci.edu/files/syllabus/lower_division/2D_syllabus.doc"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "The Differential Calculus of Polar Coordinates"
     },
     {
       "number": 5,
@@ -270,17 +262,13 @@
         "Area bounded by polar curves"
       ],
       "strand": "B",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2026-12-11",
+      "homework": "HW 5 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         4
       ],
@@ -316,23 +304,21 @@
       ],
       "existingTools": [
         "polar-area"
-      ]
+      ],
+      "topicAsPrinted": "Area bounded by a polar curve"
     },
     {
       "number": 6,
       "kind": "review",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2026-12-14",
+      "homework": "REVIEW for TEST 1",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -340,23 +326,21 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "REVIEW for TEST 1"
     },
     {
       "number": 7,
       "kind": "assessment",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2026-12-16",
+      "homework": "Enjoy the break!",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -364,7 +348,8 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "TEST 1"
     },
     {
       "number": 8,
@@ -374,17 +359,13 @@
         "Improper integrals, Part 2"
       ],
       "strand": "C",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-01-06",
+      "homework": "HW 6 WebAssign, HW 7 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [],
       "discoveryTarget": "An unbounded region can have finite area, and whether it does depends on how fast the function shrinks or blows up, which a limit decides.",
       "misconceptions": [
@@ -417,7 +398,8 @@
         "date": "2027-01-06",
         "durationMinutes": 75,
         "source": "from repo notes, unconfirmed"
-      }
+      },
+      "topicAsPrinted": "Improper Integrals PART 1, PART 2"
     },
     {
       "number": 9,
@@ -427,17 +409,13 @@
         "Average value"
       ],
       "strand": "C",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-01-08",
+      "homework": "HW 8 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         2
       ],
@@ -483,7 +461,8 @@
         "date": "2027-01-08",
         "durationMinutes": null,
         "source": "from repo notes (\"Friday\"), unconfirmed"
-      }
+      },
+      "topicAsPrinted": "Arc Length and Average Value"
     },
     {
       "number": 10,
@@ -492,17 +471,13 @@
         "Introduction to differential equations"
       ],
       "strand": "C",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 40,
+      "date": "2027-01-11",
+      "homework": "HW 9 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [],
       "discoveryTarget": "A differential equation states a rule about change, its solutions are functions rather than numbers, and one starting value usually picks out one of them.",
       "misconceptions": [
@@ -534,7 +509,8 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Introduction to Differential Equations"
     },
     {
       "number": 11,
@@ -543,17 +519,13 @@
         "Slope fields"
       ],
       "strand": "C",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-01-13",
+      "homework": "HW 10 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         10
       ],
@@ -587,7 +559,9 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Slope Fields",
+      "lab": "twelve-flags"
     },
     {
       "number": 12,
@@ -596,18 +570,14 @@
         "Euler's method"
       ],
       "strand": "C",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-01-15",
+      "homework": "Read materials in Module Lesson 16",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied).",
         "AP 7.5 title is the secondary listing's wording; the College Board's title may be longer."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         11
       ],
@@ -635,23 +605,22 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Euler's Method",
+      "lab": "fog-walk"
     },
     {
       "number": 13,
       "kind": "review",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-01-20",
+      "homework": "HW 11 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -659,23 +628,21 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "REVIEW for Test 2 (MLK 1/18)"
     },
     {
       "number": 14,
       "kind": "assessment",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-01-22",
+      "homework": "REVIEW for TEST 2",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -683,24 +650,22 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "TEST 2"
     },
     {
       "number": 15,
       "kind": "placeholder",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
+      "durationMinutes": 75,
+      "date": "2027-01-25",
       "homework": null,
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied).",
         "Tentative placeholder. Keep empty."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -708,7 +673,8 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "HOS Day? Place holder….we will adjust…"
     },
     {
       "number": 16,
@@ -718,17 +684,13 @@
         "Initial value problems"
       ],
       "strand": "D",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-01-27",
+      "homework": "HW 12 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         10,
         11
@@ -763,7 +725,8 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Solving a Separable Differential Equation and Initial Value Problems PART 2"
     },
     {
       "number": 17,
@@ -772,17 +735,13 @@
         "Exponential growth and decay"
       ],
       "strand": "D",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-01-29",
+      "homework": "HW 13 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         16
       ],
@@ -824,7 +783,8 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Exponential Growth and Decay"
     },
     {
       "number": 18,
@@ -833,17 +793,13 @@
         "Logistic growth"
       ],
       "strand": "D",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-02-03",
+      "homework": "HW 14 WebAssign",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         11,
         16,
@@ -873,7 +829,8 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Logistic Growth Models (Dept Day 2/1)"
     },
     {
       "number": 19,
@@ -883,18 +840,14 @@
         "Power series"
       ],
       "strand": "E",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-02-05",
+      "homework": "HW 15 Amplify",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied).",
         "AP 10.13 needs the ratio and endpoint tests, which are not named on the supplied topic list."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         8
       ],
@@ -954,7 +907,8 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Introductions to Geometric Series and Power Series"
     },
     {
       "number": 20,
@@ -964,17 +918,13 @@
         "Integration of power series"
       ],
       "strand": "E",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 40,
+      "date": "2027-02-08",
+      "homework": "HW 16 Amplify",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         19
       ],
@@ -1008,7 +958,8 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Differentiating and Integrating Power Series"
     },
     {
       "number": 21,
@@ -1017,17 +968,13 @@
         "Introduction to Taylor series"
       ],
       "strand": "E",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-02-10",
+      "homework": "HW 17 Amplify",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         20
       ],
@@ -1061,7 +1008,9 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Intro to Taylor series",
+      "lab": "one-point"
     },
     {
       "number": 22,
@@ -1070,18 +1019,14 @@
         "Taylor polynomials centered at x = a"
       ],
       "strand": "E",
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-02-12",
+      "homework": "HW 18 Amplify",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied).",
         "AP 10.12 (Lagrange error bound) is a proposed link; error bounds are not named on the supplied topic list."
       ],
-      "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework"
-      ],
+      "needsTeacherReview": [],
       "prerequisites": [
         21
       ],
@@ -1122,23 +1067,22 @@
           "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
         }
       ],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Taylor Polynomials centered at x=a",
+      "lab": "how-far"
     },
     {
       "number": 23,
       "kind": "review",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-02-17",
+      "homework": "REVIEW for TEST 3",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -1146,23 +1090,21 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "REVIEW for TEST 3 (no classes 2/15)"
     },
     {
       "number": 24,
       "kind": "assessment",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-02-19",
+      "homework": "REVIEW for TEST 4",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -1170,23 +1112,21 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "TEST 3"
     },
     {
       "number": 25,
       "kind": "review",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 40,
+      "date": "2027-02-22",
+      "homework": "REVIEW for TEST 4",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -1194,23 +1134,21 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "REVIEW for TEST 4"
     },
     {
       "number": 26,
       "kind": "review",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-02-24",
+      "homework": "REVIEW for TEST 4",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -1218,23 +1156,21 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "REVIEW for TEST 4"
     },
     {
       "number": 27,
       "kind": "review",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 75,
+      "date": "2027-02-26",
+      "homework": "REVIEW for TEST 4",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -1242,23 +1178,21 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "REVIEW for TEST 4"
     },
     {
       "number": 28,
       "kind": "assessment",
       "topics": [],
       "strand": null,
-      "durationMinutes": null,
-      "date": null,
-      "homework": null,
+      "durationMinutes": 80,
+      "date": "2027-03-01",
+      "homework": "Enjoy the break!",
       "sourceNotes": [
         "Coordinator brief (schedule PDF not supplied)."
       ],
       "needsTeacherReview": [
-        "durationMinutes",
-        "date",
-        "homework",
         "content"
       ],
       "prerequisites": [],
@@ -1266,7 +1200,8 @@
       "misconceptions": [],
       "apTopics": [],
       "stewartSections": [],
-      "existingTools": []
+      "existingTools": [],
+      "topicAsPrinted": "Test 4: Cumulative Final Exam"
     }
   ]
 }
