@@ -1,6 +1,6 @@
 # Architecture
 
-**Status: proposed. The first table is decision 1 for the teacher; see `decisions.md`.**
+**Status: option B approved and built. The layout and primitives below describe what exists.**
 
 ## Stack options
 
@@ -24,57 +24,19 @@ Reconsider C if the lab ever needs accounts, a database or several developers.
 ## Layout
 
 ```
-lab/                          Lab home: investigations by lesson; ?view=teacher adds notes
-  shared/
-    math/      numeric.js (Euler, RK4, Simpson), poly.js, expr.js     pure functions, no DOM
-    view/      plane.js, point.js, vector.js, field.js, table.js      canvas primitives
-    ui/        shell.js, steps.js, prompts.js, hints.js, work.js      investigation shell
-    lab.css    Calculus Discovery tokens from improper-integrals/
-  curriculum.json             copied from docs/ and used to build the index
-two-throttles/index.html      one folder per investigation, at the top level like every other tool
-fog-walk/index.html
-one-point/index.html
-tests/                        node --test for math, Playwright for pages
-docs/                         planning and quality records
+lab/shared/   lab.js (steps, questions, hints, saving, My work), plane.js (graph, dragging, slope marks),
+              math.js (expression reader, Euler, accurate solver, number display), lab.css
+fog-walk/ twelve-flags/ one-point/ how-far/ two-throttles/    index.html, lab.js, math.js in each
+teacher/      calendar, plans and notes; not linked from student pages
+tests/        one Playwright file per lab, plus harness.mjs
+docs/         planning and quality records; curriculum.json also feeds the teacher page
 ```
 
-Each investigation folder holds `index.html` plus three modules: `definition.js` (text, steps, hints, model answers, teacher notes), `math.js` (its pure functions) and `scene.js` (its canvas).
-
-## Primitives
-
-| Requested | Module | Notes |
-|---|---|---|
-| CoordinatePlane | `view/plane.js` | Equal scales by default; pan and zoom; crisp on high-density screens |
-| DraggablePoint | `view/point.js` | Mouse, touch, arrow keys; 44 px target; announces its position |
-| DynamicCurve | `view/plane.js` | Function or parametric; breaks at discontinuities |
-| VectorArrow | `view/vector.js` | True scale; an explicit "zero vector" mark |
-| ParameterSlider, NumericalTable | `ui/`, `view/table.js` | Table rows are the student's saved trials |
-| PredictionPrompt, ConjectureEditor | `ui/prompts.js` | Lock on submit; the original is kept when the student revises |
-| HintSequence, EquationReveal | `ui/hints.js` | Records hints opened, for My work |
-| InvestigationStepper | `ui/steps.js` | Steps unlock on what the student *did*; a "Move on anyway" link avoids dead ends and is recorded |
-| TeacherControls | `ui/shell.js` | Presentation mode, jump to step, set parameters, reset |
-
-## Definition format
-
-```js
-export default {
-  id: 'fog-walk', version: 1, lessons: [11, 12],
-  target: '…',                      // teacher view only
-  steps: [
-    { id: 'first-walk', role: 'explore', scene: { equation: 'A', h: 1 },
-      prompt: '…', done: work => work.walks.length >= 2,
-      hints: ['redirect', 'name a quantity', 'one worked move'] },
-    { id: 'which-side', role: 'predict', choices: [...], reveal: '…' },
-  ],
-  teacher: { minutes: {...}, misconceptions: [...], questions: [...] }
-}
-```
-
-`role` is one of hook, explore, guide, predict, conjecture, formalize, stress, transfer, reflect. A test fails if an investigation lacks a prediction, conjecture, stress test or transfer, or if a formal statement comes before the student's conjecture.
+How to write a lab: `building-a-lab.md`.
 
 ## State and privacy
 
-- `localStorage` under `lab:<id>:v<version>`, wrapped in try/catch. If storage is blocked, the page works and says that work will not be saved.
+- `localStorage` under `lab:<id>:v<version>` (raise the version when saved data would no longer fit), wrapped in try/catch. If storage is blocked, the page works and says that work will not be saved.
 - Nothing is sent anywhere. A teacher sees student work only when students download or print **My work**.
 - Presentation mode uses a separate key, so a demonstration never overwrites saved work.
 
@@ -86,9 +48,8 @@ The site is static and public. Teacher notes can be kept out of a student's *way
 
 | Layer | Tool | Covers |
 |---|---|---|
-| Mathematics | `node --test`, built into Node | Numerical methods against closed forms; the values in `mathematical-design.md` |
-| Definitions | `node --test` | Required roles, order, hint count, teacher notes |
-| Pages | Playwright | Complete run by mouse and by keyboard, console errors, light and dark, 390 px, 1366×768, reduced motion, storage blocked |
+| Mathematics | `docs/verification/run_all.py` | The numbers and claims the labs rely on |
+| Labs | `node tests/<lab>.mjs` | A complete run with common wrong answers, resuming after reload, console errors, every step at 390 px in light and dark |
 
 Playwright is a development-time tool only. KaTeX still comes from cdn.jsdelivr.net, pinned. The cloud sandbox blocks that host, so page tests serve the same KaTeX version from npm.
 

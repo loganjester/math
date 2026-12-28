@@ -67,7 +67,7 @@ export function createLab(def) {
   const stage = el('section', { class: 'stage', 'aria-label': 'Graph' }), nav = el('ol', { class: 'steps', 'aria-label': 'Steps' });
   const scroll = el('div', { class: 'scroll' }), back = el('button', { class: 'btn', onclick: () => go(work.step - 1) }, 'Back');
   const next = el('button', { class: 'btn primary', onclick: () => work.step === steps.length - 1 ? showWork(true) : go(work.step + 1) });
-  const skip = el('button', { class: 'link', onclick: () => { work.skip[lab.step.id] = 1; go(work.step + 1); } }, 'Move on anyway');
+  const skip = el('button', { class: 'link', onclick: () => { work.skip[lab.step.id] = 1; save(); work.step === steps.length - 1 ? showWork(true) : go(work.step + 1); } }, 'Move on anyway');
   const more1 = el('button', { class: 'btn', onclick: () => { peek[lab.step.id] = (peek[lab.step.id] || 0) + 1; refresh(); } }, 'Show next part'), peek = {};
   const notice = el('p', { class: 'notice', hidden: canSave }, 'This browser is not saving your work. Download it from My work before you close the page.');
   const themeB = el('button', { class: 'btn icon', onclick: () => { const d = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; root.dataset.theme = d ? 'light' : 'dark'; try { localStorage.setItem('lab-theme', root.dataset.theme); } catch {} }, 'aria-label': 'Switch between light and dark' }, '◐');

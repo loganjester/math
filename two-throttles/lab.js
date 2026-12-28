@@ -53,7 +53,7 @@ function scene(stage, lab) {
   P.paint = () => {
     if (mode === 'free' || mode === 'end') { asphalt(); P.grid(); free.log.forEach(b => P.line([[b.x, b.y], b.end], b.on ? 'focus' : 'hot', 2.5, b.on ? [] : [6, 5], b.on ? .9 : .6)); if (trail) P.line(trail, 'focus', 3.5);
       const c = P.c; c.beginPath(); c.arc(P.X(G[0]), P.Y(G[1]), NEAR * pxs(), 0, 7); c.strokeStyle = P.color('slice'); c.lineWidth = 2; c.setLineDash([6, 5]); c.stroke(); c.setLineDash([]); flag(...G); if (!free.log.length) { P.dot(...S0, 'ink', 3); P.text('Start', ...S0, { dx: 24, dy: 20 }); } P.text('Gate', ...G, { dx: 34, dy: -22 }); const k = car ?? free; drawCar(k.x, k.y, k.dir); }
-    if (mode === 'gate' || mode === 'center') { asphalt(); P.grid(); const [x, y] = mode === 'gate' ? G : [0, 0], L = (mode === 'gate' ? runs(lab) : crossRuns(lab)).slice(-14); (mode === 'gate' ? [GATE_SLOPE] : CROSS).forEach(s => strip(x, y, s)); bursts(x, y, L); if (trail) P.line(trail, 'focus', 3.5); P.dot(x, y, 'ink', 5); if (mode === 'gate') P.text('Gate', x, y, { dx: 34, dy: -20 }); const k = car ?? { x, y, dir: mode === 'gate' ? 0 : PI / 2 }; drawCar(k.x, k.y, k.dir, k.off ? 'hot' : 'focus'); }
+    if (mode === 'gate' || mode === 'center') { asphalt(); P.grid(); const [x, y] = mode === 'gate' ? G : [0, 0], L = (mode === 'gate' ? runs(lab) : crossRuns(lab)).slice(-14); if (!(mode === 'center' && wait())) (mode === 'gate' ? [GATE_SLOPE] : CROSS).forEach(s => strip(x, y, s)); bursts(x, y, L); if (trail) P.line(trail, 'focus', 3.5); P.dot(x, y, 'ink', 5); if (mode === 'gate') P.text('Gate', x, y, { dx: 34, dy: -20 }); const k = car ?? { x, y, dir: mode === 'gate' ? 0 : PI / 2 }; drawCar(k.x, k.y, k.dir, k.off ? 'hot' : 'focus'); }
     if (mode === 'pad') paintPad();
     if (mode === 'zero') { P.grid(); const { p, r } = CARS[zero.car], T = zt ?? (zero.seen[zero.car] ? 1 : -1); if (T > -1) { const L = []; for (let t = -1; t <= T + 1e-9; t += .02) L.push(p(t)); L.push(p(T)); band(L, 26, 'panel-mid'); P.line(L, 'region', 3); for (let t = -1; t <= T + 1e-9; t += .1) P.dot(...p(t), 'slice', 3.5, false); }
       P.dot(0, 0, 'ink', 4); const v = r(T), w = Math.hypot(...v) > 1e-3 ? v : r(T - .05); drawCar(...p(T), Math.atan2(w[1], w[0])); meters(T); }
@@ -70,17 +70,19 @@ function scene(stage, lab) {
   function showThrottles() { const j = jammed(); if (j != null) th.h = j; for (const k of 'hv') { rows[k].t.value = num(th[k]); rows[k].r.value = th[k]; } const { r, t, s, n } = rows.h; r.disabled = j != null; t.readOnly = j != null; s.textContent = j != null ? 'Jammed' : 'Horizontal'; n.classList.toggle('stuck', j != null); }
 
   function drive(x, y, b, after) { busy = true; goB.setAttribute('aria-disabled', 'true'); const m = mode; run = animate(Math.max(350, Math.min(2600, b.time * 1000)), k => { car = { x: x + (b.end[0] - x) * k, y: y + (b.end[1] - y) * k, dir: b.dir }; trail = [[x, y], [car.x, car.y]]; P.draw(); }); run.done.then(() => { busy = false; trail = null; goB.removeAttribute('aria-disabled'); after(m === mode); if (m === mode) P.draw(); lab.changed(); }); }
+  const wait = () => !lab.open && (id === 'center' && !lab.done('howmany') || id === 'gate' && !lab.done('half') && runs(lab).some(r => same(r, 1.5, -2)));
   function go() {
+    if (wait()) { out.textContent = 'Lock in your prediction first.'; return; }
     if (busy || !read('h') || !read('v')) return; const { h, v } = th; if (Math.hypot(h, v) < 1e-9) { out.textContent = 'Both throttles are at 0, so the car does not move.'; return; }
     if (mode === 'free') { const { x, y } = free, b = hop(x, y, h, v); drive(x, y, b, here => { free.log.push({ x, y, h, v, end: b.end, on: b.on, time: b.time }); if (b.on) { [free.x, free.y] = b.end; free.dir = b.dir; if (b.arrived) free.there = true; }
       if (!here) return; out.innerHTML = b.arrived ? `You reached the gate. Bursts used: <b>${free.log.length}</b>.` : `Burst ${free.log.length}: <b>${fixed(b.time, 2)} s</b>. ` + (b.on ? `Now at (${fixed(free.x, 2)}, ${fixed(free.y, 2)}).` : 'Off the road. The burst is saved in red, and the car goes back to where it was.'); if (b.on || reduced()) car = null; else setTimeout(() => { if (mode === 'free' && !busy) { car = null; P.draw(); } }, 900); }); return; }
     const at = mode === 'gate' ? G : [0, 0], store = mode === 'gate' ? runs(lab) : crossRuns(lab), b = burst(...at, h, v, RUN), J = judge(h, v, mode === 'gate' ? [GATE_SLOPE] : CROSS), rec = { h, v, on: J.on, off: J.off, k: J.k, time: b.time }, p = part();
     drive(...at, b, here => { store.push(rec); if (!rec.on && car) car.off = true; if (p) { const q = jam(lab)[p]; q.log.push(rec); if (rec.on) q.ok = rec; else q.i++; }
-      if (here) { out.innerHTML = `${set2(h, v)}: <b>${rec.on ? 'on the strip' : `${miss(J.off)} off the strip`}</b>, ${RUN} unit in <b>${fixed(b.time, 2)} s</b>.`; if (p) { th.v = 0; showThrottles(); } } });
+      if (here) { out.innerHTML = `${set2(h, v)}: <b>${rec.on ? 'on the strip' : `${miss(J.off)} off the strip`}</b>, ${RUN} unit in <b>${fixed(b.time, 2)} s</b>.${id === 'gate' && rec.on && lab.done('what') && found(lab).length < 2 && !found(lab).includes(rec) && !GIVEN.some(g => same(rec, ...g)) ? ' It works, but it is too close to one you already have to count.' : ''}`; if (p) { th.v = 0; showThrottles(); } } });
   }
 
-  /* ---- the pad ---- */
-  P.handle({ label: 'A setting you can drag', step: .1, get: () => [pad.h, pad.v], set: (x, y) => { const q = v => Math.round(Math.max(-5, Math.min(5, v)) * 20) / 20; pad.h = q(x); pad.v = q(y); padRead(); if (Math.hypot(pad.h, pad.v) > 4 && judge(pad.h, pad.v, [GATE_SLOPE]).on && !pad.fast) { pad.fast = true; lab.changed(); } else lab.save(); }, visible: padOn, text: () => `${num(pad.h)} horizontal, ${num(pad.v)} vertical` });
+  /* ---- the pad ---- */ let settle; // a setting counts once the dot has rested on it
+  P.handle({ label: 'A setting you can drag', step: .1, get: () => [pad.h, pad.v], set: (x, y) => { const q = v => Math.round(Math.max(-5, Math.min(5, v)) * 20) / 20; pad.h = q(x); pad.v = q(y); padRead(); clearTimeout(settle); const quick = () => Math.hypot(pad.h, pad.v) > 4 && judge(pad.h, pad.v, [GATE_SLOPE]).on; if (!pad.fast && quick()) settle = setTimeout(() => { if (quick()) { pad.fast = true; lab.changed(); } }, 350); lab.save(); }, visible: padOn, text: () => `${num(pad.h)} horizontal, ${num(pad.v)} vertical` });
   function padRead() { const s = Math.hypot(pad.h, pad.v); out.innerHTML = !padOn() ? '' : s < 1e-9 ? 'Both throttles at 0: the car does not move.' : `${set2(pad.h, pad.v)}: <b>${judge(pad.h, pad.v, [GATE_SLOPE]).on ? 'on the strip' : 'off the strip'}</b>, ${RUN} unit in <b>${fixed(RUN / s, 2)} s</b>.`; }
   const plotB = el('button', { class: 'btn primary', onclick: () => { run?.stop(); const n = padRuns(lab).length; reveal = 0; plotB.textContent = 'Play it again'; run = animate(Math.min(7000, 450 * (n + 2)), k => { reveal = k; P.draw(); }); const r = run; r.done.then(() => { if (reveal < 1) return; pad.shown = true; if (mode !== 'pad') return; padRead(); P.draw(); const R = padRuns(lab); lab.say(`${R.filter(q => q.on).length} working settings lie on or close to one line. ${R.filter(q => !q.on).length} others are away from it.`); lab.changed(); }); } }, 'Plot my settings');
 
@@ -118,7 +120,7 @@ const WHY = {
   inverted: () => 'Too flat. On this strip, is the vertical throttle bigger or smaller than the horizontal one? Look at 1.5 and −2.',
   steep: () => 'Too steep: too much vertical for this much horizontal.', flat: () => 'Too flat: not enough vertical for this much horizontal.' };
 const jamItem = p => ({ mount: node => { const box = el('div', { 'aria-live': 'polite' }); node.append(box); let key; return () => { const q = jam(theLab)[p], k = q.log.length + '' + !!q.ok; if (k === key) return; key = k; box.replaceChildren(); const say = (cls, html) => box.append(el('div', { class: 'say ' + cls, html }));
-  q.log.filter(r => !r.on).slice(-1).forEach(r => { if (!q.ok) say('no', `With ${num(r.h)} across, ${num(r.v)} was ${miss(r.off)} off. ${WHY[diagnose(r.h, r.v)](r.h)} <b>The throttle has slipped and jammed again at ${num(JAMS[p][q.i % JAMS[p].length])}.</b> One try.`); }); if (q.ok) say('yes', `<b>On the strip</b> with ${num(q.ok.h)} across and ${num(q.ok.v)} up${q.log.length > 1 ? `, on try ${q.log.length}` : ', first try'}.`); }; },
+  q.log.filter(r => !r.on).slice(-1).forEach(r => { if (!q.ok) say('no', `With ${num(r.h)} across, ${num(r.v)} was ${miss(r.off)} off. ${WHY[diagnose(r.h, r.v)](r.h)} <b>The throttle has slipped and jammed again at ${num(JAMS[p][q.i % JAMS[p].length])}.</b>`); }); if (q.ok) say('yes', `<b>On the strip</b> with ${num(q.ok.h)} across and ${num(q.ok.v)} up${q.log.length > 1 ? `, on try ${q.log.length}` : ', first try'}.`); }; },
   done: lab => !!jam(lab)[p].ok, label: p === 'a' ? 'Horizontal throttle jammed forward' : 'Horizontal throttle jammed in reverse', record: lab => runText(jam(lab)[p].log) });
 let theLab;
 
@@ -140,8 +142,8 @@ const steps = [
     { html: lab => runs(lab).length ? runTable(runs(lab)) : '' } ],
     hints: ['Halving worked. What else could you do to both numbers?', 'The strip runs two ways from the gate.'] },
   { id: 'jam', role: 'conjecture', title: 'The horizontal throttle jams', scene: 'gate', items: [
-    { html: '<p>The horizontal throttle is stuck at <b>0.9</b>. You get <b>one try</b> at the vertical one. Work it out before you press Go.</p>' }, jamItem('a'),
-    { html: '<p>Now it is stuck in reverse, at <b>−1.5</b>. The car must still stay on the strip. One try.</p>' }, jamItem('b'),
+    { html: '<p>The horizontal throttle is jammed. The number is in the box. You get <b>one try</b> at the vertical one before it slips to a new place. Work it out before you press Go.</p>' }, jamItem('a'),
+    { html: '<p>Now it is jammed in reverse. The car must still stay on the strip.</p>' }, jamItem('b'),
     { id: 'climb', text: 'The strip has a negative slope, but your car just climbed. How can both be true?', model: 'Slope compares up with right. The car went up while going left. Driven that way, a strip of negative slope climbs.' } ],
     hints: ['Look at your settings that worked: 1.5 with −2, and 0.75 with −1. What do you do to one number of a pair to get the other?', 'How much vertical goes with each 1 of horizontal?', 'If 1.5 goes with −2, then 0.3 goes with −0.4. How many 0.3s are in the jammed number?'] },
   { id: 'claim', role: 'conjecture', title: 'Make your claim', scene: 'gate', items: [
@@ -203,4 +205,4 @@ const steps = [
     hints: ['To turn “per second” into “per unit of x”, what do you divide by?', 'dx/dt = −3 sin t.'] }
 ];
 
-createLab({ id: 'two-throttles', version: 1, title: 'Two throttles', when: 'Lessons 1 and 2, and review', steps, scene: (stage, lab) => scene(stage, theLab = lab) });
+createLab({ id: 'two-throttles', version: 1, title: 'Two throttles', when: 'Slope of parametric curves: Lessons 1 and 2, and review', steps, scene: (stage, lab) => scene(stage, theLab = lab) });

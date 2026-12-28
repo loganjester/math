@@ -1,15 +1,16 @@
 # Decisions
 
-## Waiting for the teacher
+## Answered by the teacher, 2026-12-28
 
-| # | Question | Recommendation | Why it matters |
-|---|---|---|---|
-| 1 | **Stack.** Keep self-contained files, share browser modules, or move to React and Vite? | Shared browser modules, no build step (`architecture.md`, option B) | Changes one rule in `CLAUDE.md`; sets how every later tool is built |
-| 2 | **Build order.** | Fog Walk, One Point, Two Throttles | The brief starts with parametric, but those lessons appear to be over |
-| 3 | **Teacher notes.** The site is public, so notes cannot be secret there. Accept a separate, unlinked teacher view, or keep notes off the site? | Separate view, with anything sensitive (answer keys to graded work) never put on the site | Student data and answer exposure |
-| 4 | **Layout.** Labs put one large environment at the center. `CLAUDE.md` says to reuse the `improper-integrals/` page as the template. | Keep its colors, type, My work page and privacy rules; use a new layout | Changes one rule in `CLAUDE.md` |
+| Question | Answer |
+|---|---|
+| Stack | Plain web pages with shared browser modules, no build step |
+| Order | Slope fields and Euler first, then Taylor, then parametric |
+| Teacher notes | A separate page |
+| Layout | Whatever makes sense; consult the design and pedagogy roles as needed |
+| Schedule | Supplied. Each lab matches that day's topic, so the two-part designs became one lab per class meeting |
 
-Also needed: the schedule PDF, and where convergence tests, interval of convergence and error bounds are taught (they are not in the lesson list).
+**Open:** where convergence tests, interval of convergence and error bounds are taught. The textbook will be supplied later; problems may be used or adapted from it.
 
 ## Made
 
@@ -23,3 +24,7 @@ Also needed: the schedule PDF, and where convergence tests, interval of converge
 | 2026-12-28 | First data card is e^(2x), not e^x | All of e^x's derivatives are 1, so students cannot tell which data matter |
 | 2026-12-28 | Concavity trap uses an ellipse, not the loop (t², t³ − 3t) | On the loop the wrong formula always has the right sign |
 | 2026-12-28 | Open writing is not auto-graded | The page could not do it honestly |
+| 2026-12-28 | Fewer, larger shared files than first planned (`lab.js`, `plane.js`, `math.js`, `lab.css`) | Less to learn; nothing was split until something needed it |
+| 2026-12-28 | Projector and preview modes reveal one part at a time | Showing a whole step at once gave away the reveals |
+| 2026-12-28 | Sample answers open on request, after the student saves | Showing them at once turned writing into a toll gate |
+| 2026-12-28 | Lagrange error bound is an optional step in Lesson 22 | It is not in the topic list |

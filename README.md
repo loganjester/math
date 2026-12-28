@@ -8,13 +8,18 @@ Interactive, single-page tools for calculus classes. Each tool lives in its own 
 | Volumes by slicing | `volumes-by-slicing/` | https://loganjester.github.io/math/volumes-by-slicing/ |
 | Area in polar coordinates | `polar-area/` | https://loganjester.github.io/math/polar-area/ |
 | Improper integrals: taming infinity (discovery lesson) | `improper-integrals/` | https://loganjester.github.io/math/improper-integrals/ |
+| Twelve flags: slope fields (lab, Lesson 11, Jan 13) | `twelve-flags/` | https://loganjester.github.io/math/twelve-flags/ |
+| Walk in the fog: Euler’s method (lab, Lesson 12, Jan 15) | `fog-walk/` | https://loganjester.github.io/math/fog-walk/ |
+| One point: introduction to Taylor series (lab, Lesson 21, Feb 10) | `one-point/` | https://loganjester.github.io/math/one-point/ |
+| How far can you trust it?: Taylor polynomials centered at x = a (lab, Lesson 22, Feb 12) | `how-far/` | https://loganjester.github.io/math/how-far/ |
+| Two throttles: parametric derivatives (lab, Lessons 1–2 and review) | `two-throttles/` | https://loganjester.github.io/math/two-throttles/ |
 
 The home page, https://loganjester.github.io/math/, lists every tool.
 
 ## Adding a new tool
 
 1. Make a new folder with a short, lowercase, hyphenated name (for example `related-rates/`).
-2. Put the tool in that folder as `index.html`.
+2. Put the tool in that folder as `index.html`. A Calculus Discovery lab also has `lab.js` and `math.js`; see `docs/building-a-lab.md`.
 3. Add a line for it to the list in the top-level `index.html` and to the table above, and give it its own section at the end of this README. Keep this README up to date with every change.
 
 Don't rename folders once a tool is linked from Canvas: the address changes and the old links break.
@@ -76,6 +81,29 @@ A self-guided discovery lesson for AP Calculus BC (Lesson 8, Jan 6), for student
 - Pacing notes for the 75-minute block are at the bottom of the My work page.
 - Design follows the "Calculus Discovery" design system (from Google Stitch): Space Grotesk, DM Sans and JetBrains Mono; teal for the main region, amber for highlights and pitfalls, red for negative area and errors, blue for comparisons and actions, green for correct answers.
 
+## Calculus Discovery labs
+
+Five labs for MTH 590B, each matched to a class meeting. One large graph fills the page, with one step at a time beside it. Students predict, try things, write their own version of the rule, test it on a case chosen to break it, and only then see the formal version.
+
+| Lab | Class | What students do |
+|---|---|---|
+| [Twelve flags](https://loganjester.github.io/math/twelve-flags/) | Lesson 11, Wed Jan 13: slope fields | Measure slopes with 12 flags, find the equation behind them, and explain why walkers who start a tenth apart end up nearly 30 apart. Then read and match other fields. |
+| [Walk in the fog](https://loganjester.github.io/math/fog-walk/) | Lesson 12, Fri Jan 15: Euler’s method | Walk by local slope, write a rule for a robot (it runs whatever is typed, right or wrong), shrink the steps, lift the fog, and find a step size that breaks “concave up means too low.” |
+| [One point](https://loganjester.github.io/math/one-point/) | Lesson 21, Wed Feb 10: intro to Taylor series | Build a copy of a sealed function from its derivatives at one point, and find out where the factorials come from. |
+| [How far can you trust it?](https://loganjester.github.io/math/how-far/) | Lesson 22, Fri Feb 12: Taylor polynomials centered at x = a | Find where more terms help and where they hurt, then choose a center that makes an estimate cheap. |
+| [Two throttles](https://loganjester.github.io/math/two-throttles/) | Lessons 1–2: parametric derivatives; also review | Steer a car with separate horizontal and vertical rates, and find what working settings have in common. |
+
+- **Steps:** an item appears when the one before it is done. “Move on anyway” is always available and is noted on My work. Hints open one at a time.
+- **Feedback:** predictions are locked but never graded. Checked questions respond to common mistakes, and offer the answer after two misses. Writing is saved, not graded; students can compare it with a sample answer and add a second thought.
+- **My work:** collects predictions, first and final answers, number of tries, trials from the graph, writing and key ideas. It is the only place with download, print and Start over. Work is saved only in the student’s own browser.
+- **Link to a step** by number, e.g. `fog-walk/#3`. Students can open only steps they have reached.
+- **For teachers:** `teacher/` has the course calendar, a 75-minute plan for each lab, likely misconceptions, questions to ask and answers. No student page links to it, but the site is public. Add `?present=1` to a lab’s address for projector mode (larger type, “Show next part” in place of answering) or `?open=1` to preview every step. Both keep their data separate.
+- **Use a new tab** rather than embedding in Canvas. Some browsers don’t save data for embedded pages, and the graph needs the room.
+- **Keyboard:** every draggable point can be moved with the arrow keys (Shift for bigger steps).
+- The labs share code in `lab/shared/`, so they must be opened from the website, not by double-clicking a file. Tests are in `tests/` (`node tests/fog-walk.mjs`, and so on; they need Playwright).
+
+The class plans are estimates. The labs have not been used with students yet.
+
 ## Planning documents
 
-`docs/` holds the plan for Calculus Discovery Lab, a proposed set of investigations for the rest of the course. Nothing from it is live yet. Start with `docs/progress.md`. These files are project records, not student material.
+`docs/` holds the course map, verified mathematics, design notes, decisions and test results for the labs. Start with `docs/progress.md`. These are project records, not student material.
