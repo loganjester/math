@@ -6,7 +6,7 @@ const FN = { sqrt: Math.sqrt, cbrt: Math.cbrt, sin: Math.sin, cos: Math.cos, tan
 const CONST = { pi: Math.PI, e: Math.E };
 
 export function compile(src, vars = []) {
-  const s = String(src).trim().replace(/π/g, 'pi').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/÷/g, '/')
+  const s = String(src).trim().toLowerCase().replace(/^[a-z'′ ]*=\s*/, '').replace(/π/g, 'pi').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/÷/g, '/')
     .replace(/²/g, '^2').replace(/³/g, '^3').replace(/½/g, '(1/2)').replace(/\*\*/g, '^');
   const words = [...Object.keys(FN), ...Object.keys(CONST), ...vars].sort((a, b) => b.length - a.length);
   const tk = [];

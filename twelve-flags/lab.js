@@ -1,4 +1,4 @@
-import { createLab, el, table, typeset, esc } from '../lab/shared/lab.js';
+import { createLab, el, table, esc } from '../lab/shared/lab.js';
 import { Plane, animate } from '../lab/shared/plane.js';
 import { solve, fixed, fmt } from '../lab/shared/math.js';
 import { f, path, STARTS, FLAGS, level, FIELDS, rule, isRule, lineFacts } from './math.js';

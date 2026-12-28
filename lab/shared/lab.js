@@ -68,12 +68,13 @@ export function createLab(def) {
   const scroll = el('div', { class: 'scroll' }), back = el('button', { class: 'btn', onclick: () => go(work.step - 1) }, 'Back');
   const next = el('button', { class: 'btn primary', onclick: () => work.step === steps.length - 1 ? showWork(true) : go(work.step + 1) });
   const skip = el('button', { class: 'link', onclick: () => { work.skip[lab.step.id] = 1; go(work.step + 1); } }, 'Move on anyway');
+  const more1 = el('button', { class: 'btn', onclick: () => { peek[lab.step.id] = (peek[lab.step.id] || 0) + 1; refresh(); } }, 'Show next part'), peek = {};
   const notice = el('p', { class: 'notice', hidden: canSave }, 'This browser is not saving your work. Download it from My work before you close the page.');
   const themeB = el('button', { class: 'btn icon', onclick: () => { const d = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; root.dataset.theme = d ? 'light' : 'dark'; try { localStorage.setItem('lab-theme', root.dataset.theme); } catch {} }, 'aria-label': 'Switch between light and dark' }, '◐');
   const workB = el('button', { class: 'btn', onclick: () => showWork(!document.body.classList.contains('at-work')) }, 'My work');
   const workEl = el('main', { id: 'work' });
   document.body.append(el('div', { id: 'lab' }, el('header', { class: 'bar' }, el('h1', {}, def.title), el('span', { class: 'when' }, def.when), el('span', { class: 'sp' }), workB, themeB), stage,
-    el('section', { class: 'panel', 'aria-label': 'Steps and questions' }, nav, scroll, notice, el('div', { class: 'foot' }, back, el('span', { class: 'sp' }), skip, next))), workEl, live);
+    el('section', { class: 'panel', 'aria-label': 'Steps and questions' }, nav, scroll, notice, el('div', { class: 'foot' }, back, el('span', { class: 'sp' }), more1, skip, next))), workEl, live);
   if (open) work.reached = steps.length - 1;
   steps.forEach((s, n) => nav.append(el('li', {}, el('button', { onclick: () => go(n) }))));
 
@@ -90,8 +91,9 @@ export function createLab(def) {
     if (!present || quiet) history.replaceState(null, '', '#' + (n + 1));
   }
   function refresh() {
-    let openSoFar = true;
-    for (const { i, node, refresh: r } of live_items) { node.hidden = !openSoFar || !!(i.when && !i.when(lab)); if (!node.hidden) r?.(); if (!isDone(i) && !present) openSoFar = false; }
+    let openSoFar = true, pass = open ? peek[lab.step.id] || 0 : 0, waiting = false;
+    for (const { i, node, refresh: r } of live_items) { node.hidden = !openSoFar || !!(i.when && !i.when(lab)); if (!node.hidden) r?.(); else if (!openSoFar) waiting = true; if (openSoFar && !isDone(i) && pass-- <= 0) openSoFar = false; }
+    more1.hidden = !open || !waiting;
     const s = lab.step, ok = stepDone(s); if (ok) delete work.skip[s.id]; next.textContent = work.step === steps.length - 1 ? 'See my work' : 'Next'; next.disabled = !ok && !open && !s.optional; skip.hidden = !next.disabled; back.disabled = work.step === 0;
     [...nav.querySelectorAll('button')].forEach((b, k) => { const t = steps[k], can = k <= work.reached; b.disabled = !can; b.className = can && k < work.reached + 1 && stepDone(t) ? 'done' : work.skip[t.id] ? 'skip' : ''; b.setAttribute('aria-label', `Step ${k + 1}${can ? ': ' + t.title + (stepDone(t) ? ', done' : work.skip[t.id] ? ', skipped' : '') : ', not open yet'}`); k === work.step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
     scene.refresh?.(s);
@@ -119,7 +121,7 @@ export function createLab(def) {
   }
   function number(i, node) {
     const F = i.fields || [{ label: i.label || '', answer: i.answer, tol: i.tol }], predict = F.every(f => f.answer == null), out = el('div', { class: 'say', 'aria-live': 'polite' }), one = !i.fields;
-    const inp = F.map((f, k) => el('input', { type: 'text', inputmode: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': f.label ? toText(f.label) : toText(i.number), onkeydown: e => e.key === 'Enter' && check() }));
+    const inp = F.map((f, k) => el('input', { type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': f.label ? toText(f.label) : toText(i.number), onkeydown: e => e.key === 'Enter' && check() }));
     const btn = el('button', { class: 'btn primary', onclick: check }, predict ? 'Lock in my prediction' : 'Check'), tell = el('button', { class: 'btn', onclick: () => { put(i.id, { s: 'shown' }); show(); refresh(); } }, 'Show me');
     node.append(el('div', { class: 'q', html: i.number }), el('div', { class: 'row' }, ...F.map((f, k) => el('label', { class: 'f' }, f.label ? el('span', { html: f.label }) : null, inp[k])), i.unit ? el('span', {}, i.unit) : null), el('div', { class: 'row' }, btn, tell), out);
     function check() { const raw = inp.map(x => x.value.trim()); let v; try { v = raw.map(readNumber); } catch (e) { say(out, 'no', '', esc(e.message) + ' Numbers like 1.25, −3 or 2/3 work.'); return; }
@@ -132,10 +134,10 @@ export function createLab(def) {
   }
   function text(i, node) {
     const t = el('textarea', { 'aria-label': toText(i.text), oninput: () => { put(i.id, { d: t.value }); } }), out = el('div', { class: 'say', 'aria-live': 'polite' }), more = el('textarea', { 'aria-label': 'Second thought', oninput: () => put(i.id, { more: more.value }) });
-    const btn = el('button', { class: 'btn primary', onclick: () => { const v = t.value.trim(); if (v.length < (i.min ?? 15)) { say(out, 'no', '', 'Write a full thought first. A rough one is fine.'); return; } put(i.id, { v, s: 'saved' }); show(); refresh(); } }, 'Save'), add = el('button', { class: 'btn', onclick: () => { put(i.id, { more: work.a[i.id].more ?? '' }); show(); more.focus(); } }, 'Add a second thought');
-    node.append(el('div', { class: 'q', html: i.text }), t, el('div', { class: 'row' }, btn), out, el('div', { class: 'row' }, add), more);
+    const cmp = el('button', { class: 'btn', onclick: () => { put(i.id, { seen: 1 }); show(); } }, 'Compare with a sample answer'), btn = el('button', { class: 'btn primary', onclick: () => { const v = t.value.trim(); if (v.length < (i.min ?? 15)) { say(out, 'no', '', 'Write a full thought first. A rough one is fine.'); return; } put(i.id, { v, s: 'saved' }); show(); refresh(); } }, 'Save'), add = el('button', { class: 'btn', onclick: () => { put(i.id, { more: work.a[i.id].more ?? '' }); show(); more.focus(); } }, 'Add a second thought');
+    node.append(el('div', { class: 'q', html: i.text }), t, el('div', { class: 'row' }, btn), out, el('div', { class: 'row' }, cmp, add), more);
     function show() { const a = work.a[i.id], end = a?.s === 'saved'; t.value = (end ? a.v : a?.d) || ''; t.readOnly = end; btn.hidden = end; add.hidden = !end || a.more != null; more.hidden = !end || a.more == null; if (end && a.more != null) more.value = a.more;
-      if (end && i.model) say(out, '', 'One way to say it:', i.model); else if (end) say(out, '', '', 'Saved to My work.'); else out.className = 'say', out.textContent = ''; }
+      cmp.hidden = !end || !i.model || a.seen; add.textContent = a?.seen ? 'What would you change?' : 'Add a second thought'; if (end && i.model && a.seen) say(out, '', 'Sample answer:', i.model); else if (end) say(out, '', '', 'Saved to My work.'); else out.className = 'say', out.textContent = ''; }
     show(); return null;
   }
 
