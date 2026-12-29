@@ -9,6 +9,8 @@ Everyone has had a first calculus course: limits, derivatives, the chain rule, i
 | Lab | Also taught by then | Not yet taught |
 |---|---|---|
 | Two throttles (Lessons 1 and 2) | Nothing more | Anything about parametric slopes or arc length |
+| The region that never ends (Lesson 8, Part 1) | Parametric and polar calculus, vectors; integration by parts and L’Hôpital’s Rule | Improper integrals of any kind, the words converge and diverge for integrals, Gabriel’s horn, the p-test |
+| The hidden wall (Lesson 8, Part 2) | The region that never ends, minutes earlier: improper integrals over infinite intervals, converge, diverge, \(1/x^p\) on [1, ∞) | Integrals of functions with vertical asymptotes |
 | Twelve flags (Lesson 11) | Parametric and polar calculus, vectors, improper integrals, arc length, average value; one 40-minute introduction to differential equations: what one is, checking a solution, initial conditions | Slope fields, Euler's method, separation of variables |
 | Walk in the fog (Lesson 12) | Slope fields, the day before | Euler's method, separation of variables |
 | The lost solution (Lesson 16) | Euler's method, separation of variables | Exponential and logistic models |

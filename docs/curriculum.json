@@ -403,7 +403,9 @@
         "durationMinutes": 75,
         "source": "from repo notes, unconfirmed"
       },
-      "topicAsPrinted": "Improper Integrals PART 1, PART 2"
+      "topicAsPrinted": "Improper Integrals PART 1, PART 2",
+      "lab": "endless-region",
+      "secondLab": "hidden-wall"
     },
     {
       "number": 9,

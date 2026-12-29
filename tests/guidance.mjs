@@ -1,6 +1,6 @@
 // The help around a question: hints belong to a question on screen, and the "To do" line says what is missing.
 import { serve, browser, open, pick, click, assert, overflow } from './harness.mjs';
-const s = await serve(), b = await browser(), LABS = ['twelve-flags', 'fog-walk', 'lost-solution', 'one-point', 'how-far', 'two-throttles'], left = p => p.locator('.left').innerText();
+const s = await serve(), b = await browser(), LABS = ['endless-region', 'hidden-wall', 'twelve-flags', 'fog-walk', 'lost-solution', 'one-point', 'how-far', 'two-throttles'], left = p => p.locator('.left').innerText();
 const lab = async l => { const p = await open(b, s.url + l + '/');
   const bad = await p.evaluate(() => window.__lab.steps.flatMap(s => (s.hints || []).filter(h => !Array.isArray(h) || !s.items.some(i => i.id === h[0] && i.html == null)).map(h => `${s.title}: ${h[0]}`))); assert(!bad.length, `${l}: hints for questions that do not exist: ${bad}`);
   assert(/^To do: /.test(await left(p)), l + ': says what to do'); const n = await p.evaluate(() => window.__lab.steps.length);

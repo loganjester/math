@@ -43,3 +43,5 @@ Shared modules come first and are built by one role at a time. After that, inves
 | 2026-12-29 | Student critic | Played The lost solution; 12 findings, all addressed (`quality-report.md`) |
 | 2026-12-29 | Simulated students, eight runs | Four kinds of student played all six labs; times and findings in `quality-report.md` |
 | 2026-12-29 | Orchestrator | Reworded all six labs, added saved copies, tied hints and the “To do” line |
+| 2026-12-29 | Orchestrator | Split Lesson 8 into The region that never ends and The hidden wall; added `lab/shared/area.js` |
+| 2026-12-29 | Simulated students, two | Played both new labs; findings in `quality-report.md` |

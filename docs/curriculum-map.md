@@ -15,7 +15,7 @@ Dates, meeting lengths, topics and homework are from the teacher's one-page summ
 | 5 | Fri Dec 11 | 75 | Area bounded by a polar curve | HW 5 WebAssign | – |
 | 6 | Mon Dec 14 | 75 | REVIEW for TEST 1 | REVIEW for TEST 1 | – |
 | 7 | Wed Dec 16 | 75 | TEST 1 | Enjoy the break! | – |
-| 8 | Wed Jan 6 | 75 | Improper Integrals PART 1, PART 2 | HW 6 WebAssign, HW 7 WebAssign | `improper-integrals/` |
+| 8 | Wed Jan 6 | 75 | Improper Integrals PART 1, PART 2 | HW 6 WebAssign, HW 7 WebAssign | `endless-region/`, `hidden-wall/`; more in `improper-integrals/` |
 | 9 | Fri Jan 8 | 75 | Arc Length and Average Value | HW 8 WebAssign | – |
 | 10 | Mon Jan 11 | 40 | Introduction to Differential Equations | HW 9 WebAssign | – |
 | 11 | Wed Jan 13 | 75 | Slope Fields | HW 10 WebAssign | `twelve-flags/` |
@@ -52,7 +52,7 @@ Stewart sections were read from the 9th edition’s contents page. AP numbers wi
 | 5 | Area bounded by polar curves | B | 4 | 9.8, 9.9 | 10.4 | `polar-area/` |
 | 6 | Review | – | – | – | – | – |
 | 7 | Assessment | – | – | – | – | – |
-| 8 | Improper integrals, Part 1; Improper integrals, Part 2 | C | – | 6.13 | 7.8 | `improper-integrals/` |
+| 8 | Improper integrals, Part 1; Improper integrals, Part 2 | C | – | 6.13 | 7.8 | `endless-region/`, `hidden-wall/`, `improper-integrals/` |
 | 9 | Arc length; Average value | C | 2 | 8.1, 8.13 | 6.5, 8.1 | – |
 | 10 | Introduction to differential equations | C | – | 7.1, 7.2 | 9.1 | – |
 | 11 | Slope fields | C | 10 | 7.3, 7.4 | 9.2 | – |
@@ -252,7 +252,7 @@ Each entry is the mistaken belief itself. They are proposals based on the mathem
 | Series (19) | (a) when a geometric sum settles; (b) replacing the ratio with x |
 | Taylor (21–22) | (a) forcing the coefficients; (b) moving the center and watching the error |
 
-Slope fields and Euler's method (11–12) work better as one connected pair sharing a graph. Improper integrals (8) already has nine stations and needs no second investigation.
+Slope fields and Euler's method (11–12) work better as one connected pair sharing a graph. Improper integrals (8) is two short labs, one for infinite intervals and one for vertical asymptotes. The older nine-station lesson is kept for review and going further.
 
 ## Fitting a meeting
 

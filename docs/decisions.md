@@ -37,4 +37,7 @@
 | 2026-12-29 | Hints are tied to a question | Simulated students kept getting hints for finished questions or ones not yet shown |
 | 2026-12-29 | A “To do” line says why Next is gray | Students could not see an unfinished question below the fold |
 | 2026-12-29 | Optional now: Lost solution steps 6 and 10, How far step 10, One point card B | Slower simulated students needed 70 to 108 minutes |
+| 2026-12-29 | Improper integrals split into two labs: infinite intervals, then vertical asymptotes | The teacher asked. The nine-station lesson was too much for one 75-minute class, and mixed the two types inside the p-integral station |
+| 2026-12-29 | `improper-integrals/` stays at its address, for review and going further | Canvas links point there, and the labs leave out comparison, n!, Gabriel’s horn and the ten mixed problems |
+| 2026-12-29 | The hidden wall says “wall” for a vertical asymptote until the naming step | The word asks students to look for something in the way; the real name is given beside it |
 | 2026-12-28 | Say “direction field” and “Taylor’s Inequality” once each, beside the AP names | They are the book's names |

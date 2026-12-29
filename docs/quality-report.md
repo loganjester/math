@@ -65,6 +65,8 @@ Eight AI agents played the labs through the screen only, two per kind of student
 | The lost solution | 34 | 84 | 71, skipped parts | 92 |
 | One point | 24 | 46 | 89 | 94 |
 | How far can you trust it? | 34 | 65 | 91 | 108 |
+| The region that never ends | – | 31 | – | 46 |
+| The hidden wall | – | 40 | – | 64 |
 | Two throttles | 29 | 55 | 104 | 101 |
 
 | Found | Changed |
@@ -81,13 +83,15 @@ Eight AI agents played the labs through the screen only, two per kind of student
 
 **Replay after rewording.** One careful-reader agent went back to 15 of the steps that had caused trouble. Four were fully clear and the rest had smaller problems: a formula shown as raw code in One point (introduced by the rewording, never live), some unclear phrases, and hints or “To do” lines that did not fit. The unclear instructions, hints and “To do” lines were then fixed. The lab tests now stop if raw math code shows. That last round has not been replayed.
 
+**The two improper integrals labs.** Played by a typical student and a careful reader, one run each. Fixed after the runs: areas were computed from an unrounded slider value (0.4988 shown where 0.5 was right); tables rounded up to the limit; the table task counted p = 1.1 as growing forever; “Yes.” after −2 looked like approval; ∫₀⁹ (x−1)^(−2/3) dx accepted 9 from students who ignored the wall, so it now asks for each piece; feedback named the wrong item in a two-choice question on the first miss; idioms and “next to the graph” reworded. The two times for The hidden wall subtract minutes the player lost working the menus. **Not replayed since.** Both labs together take a typical student about 70 minutes with no discussion, so they do not both fit in one 75-minute class.
+
 ## Mathematical checks
 
-`python3 docs/verification/run_all.py`: all six scripts pass (2026-12-29). Each lab test also checks the numbers its lab uses.
+`python3 docs/verification/run_all.py`: all seven scripts pass (2026-12-29). Each lab test also checks the numbers its lab uses.
 
 ## Browser tests
 
-All ten pass (2026-12-29): `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`, `saving`, `guidance`, `canvas`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
+All twelve pass (2026-12-29): `endless-region`, `hidden-wall`, `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`, `saving`, `guidance`, `canvas`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
 
 ## Not tested
 

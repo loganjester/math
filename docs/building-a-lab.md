@@ -1,6 +1,6 @@
 # Building a lab
 
-Each lab is a folder with `index.html` (the same for every lab except its `<title>`), `lab.js` (steps, graph, text) and `math.js` (pure functions). `fog-walk/` is the reference. The item types and the shape of a step are documented above `createLab` in `lab/shared/lab.js`; the graph is `lab/shared/plane.js`.
+Each lab is a folder with `index.html` (the same for every lab except its `<title>`), `lab.js` (steps, graph, text) and `math.js` (pure functions). `fog-walk/` is the reference. The item types and the shape of a step are documented above `createLab` in `lab/shared/lab.js`; the graph is `lab/shared/plane.js`. `lab/shared/area.js` has shaded regions, named sliders and typed one-variable formulas.
 
 - **One graph, one step at a time.** `scene(stage, lab)` builds the graph and a controls row, and returns `{ enter(step), refresh(step) }`. Steps carry a `scene` name that `enter` switches on.
 - **Items reveal in order.** An item stays hidden until every earlier item in its step is done, so put the prediction before the thing that answers it. In projector and preview modes a “Show next part” button opens the next item without an answer.

@@ -1,6 +1,6 @@
 // Saving a copy of the work, opening it on another device, and refusing files that do not belong.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { serve, browser, open, click, assert, overflow } from './harness.mjs';
-const s = await serve(), b = await browser(), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-')), LABS = ['twelve-flags', 'fog-walk', 'lost-solution', 'one-point', 'how-far', 'two-throttles'];
+const s = await serve(), b = await browser(), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-')), LABS = ['endless-region', 'hidden-wall', 'twelve-flags', 'fog-walk', 'lost-solution', 'one-point', 'how-far', 'two-throttles'];
 const on = async (p, n) => { for (let i = 0; i < n; i++) { const m = p.getByRole('button', { name: 'Move on anyway' }); await (await m.isVisible() ? m : p.locator('.foot .primary')).click(); } };
 const choose = async (p, f) => { const say = p.locator('#work .swap'); await say.evaluate(e => { e.textContent = ''; }); await p.locator('#work input[type=file]').setInputFiles(f); await say.filter({ hasText: /\S/ }).waitFor(); }, msg = p => p.locator('#work .swap').innerText(), title = p => p.locator('.scroll h2').innerText();
 try {

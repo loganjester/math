@@ -8,6 +8,8 @@ Interactive, single-page tools for calculus classes. Each tool lives in its own 
 | Volumes by slicing | `volumes-by-slicing/` | https://loganjester.github.io/math/volumes-by-slicing/ |
 | Area in polar coordinates | `polar-area/` | https://loganjester.github.io/math/polar-area/ |
 | Improper integrals: taming infinity (discovery lesson) | `improper-integrals/` | https://loganjester.github.io/math/improper-integrals/ |
+| The region that never ends: improper integrals, Type I (lab, Lesson 8, Jan 6, Part 1) | `endless-region/` | https://loganjester.github.io/math/endless-region/ |
+| The hidden wall: improper integrals, Type II (lab, Lesson 8, Jan 6, Part 2) | `hidden-wall/` | https://loganjester.github.io/math/hidden-wall/ |
 | Twelve flags: slope fields (lab, Lesson 11, Jan 13) | `twelve-flags/` | https://loganjester.github.io/math/twelve-flags/ |
 | Walk in the fog: Euler’s method (lab, Lesson 12, Jan 15) | `fog-walk/` | https://loganjester.github.io/math/fog-walk/ |
 | The lost solution: separable equations (lab, Lesson 16, Jan 27) | `lost-solution/` | https://loganjester.github.io/math/lost-solution/ |
@@ -58,7 +60,7 @@ Type θ as `t` or `theta`, e.g. `1+cos(t)`, `2sin(3t)`, limits like `pi/6`. Reco
 
 ## Improper integrals: taming infinity
 
-A self-guided discovery lesson for AP Calculus BC (Lesson 8, Jan 6), for students working alone or at their tables. Every station follows the same cycle, shown in a bar at the top of the page: **predict** (a locked-in guess), **explore** (an interactive graph), **check** (instant feedback aimed at common mistakes, with a hint after one wrong try and the solution after two), and **reflect** (writing collected on the **My work** page).
+A longer self-guided lesson for AP Calculus BC. In class, the two shorter labs for Lesson 8, [The region that never ends](https://loganjester.github.io/math/endless-region/) and [The hidden wall](https://loganjester.github.io/math/hidden-wall/), now cover the core of stations 0 to 4. Use this one for review, for the pitfall gallery, or to go further: comparison, n! and Gabriel’s horn. It is for students working alone or at their tables. Every station follows the same cycle, shown in a bar at the top of the page: **predict** (a locked-in guess), **explore** (an interactive graph), **check** (instant feedback aimed at common mistakes, with a hint after one wrong try and the solution after two), and **reflect** (writing collected on the **My work** page).
 
 | Station | Topic |
 |---|---|
@@ -84,10 +86,12 @@ A self-guided discovery lesson for AP Calculus BC (Lesson 8, Jan 6), for student
 
 ## Calculus Discovery labs
 
-Six labs for MTH 590B, each matched to a class meeting. One large graph fills the page, with one step at a time beside it. Students predict, try things, write their own version of the rule, test it on a case chosen to break it, and only then see the formal version.
+Eight labs for MTH 590B, each matched to a class meeting. One large graph fills the page, with one step at a time beside it. Students predict, try things, write their own version of the rule, test it on a case chosen to break it, and only then see the formal version.
 
 | Lab | Class | What students do |
 |---|---|---|
+| [The region that never ends](https://loganjester.github.io/math/endless-region/) | Lesson 8, Wed Jan 6, Part 1: improper integrals over infinite intervals | Move a finish line outward under 1/x² and 1/x, settle with a formula what a table can’t, find the border at p = 1, and see why each end needs its own limit. |
+| [The hidden wall](https://loganjester.github.io/math/hidden-wall/) | Lesson 8, Wed Jan 6, Part 2: improper integrals with vertical asymptotes | Get −2 for a region above the axis, stop just before the asymptote, find out why the p rule turns around, and pick out hidden asymptotes in five integrals. |
 | [Twelve flags](https://loganjester.github.io/math/twelve-flags/) | Lesson 11, Wed Jan 13: slope fields | Measure slopes with 12 flags, find the equation behind them, and explain why walkers who start a tenth apart end up nearly 30 apart. Then sketch a solution and match other fields. |
 | [Walk in the fog](https://loganjester.github.io/math/fog-walk/) | Lesson 12, Fri Jan 15: Euler’s method | Walk by local slope, write a rule for a robot (it runs whatever is typed, right or wrong), shrink the steps, lift the fog, and find a step size that breaks “concave up means too low.” |
 | [The lost solution](https://loganjester.github.io/math/lost-solution/) | Lesson 16, Wed Jan 27: separable equations | For students who can already separate variables. See typed formulas drawn on the slope field, find out which equations can be separated, why one path stops at x = 1, and which solution the method loses. |
@@ -105,7 +109,7 @@ Six labs for MTH 590B, each matched to a class meeting. One large graph fills th
 - **Keyboard:** every draggable point can be moved with the arrow keys (Shift for bigger steps).
 - The labs share code in `lab/shared/`, so they must be opened from the website, not by double-clicking a file. Tests are in `tests/` (`node tests/fog-walk.mjs`, and so on; they need Playwright).
 
-The class plans are estimates. The labs have not been used with students yet. AI agents playing four kinds of student have worked through all six (`tests/playtest/`). Their times are in the teacher notes and `docs/quality-report.md`, and they are a rough guide only.
+The class plans are estimates. The labs have not been used with students yet. AI agents playing four kinds of student have worked through the labs (`tests/playtest/`). Their times are in the teacher notes and `docs/quality-report.md`, and they are a rough guide only.
 
 ## Planning documents
 

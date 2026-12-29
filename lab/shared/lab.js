@@ -42,7 +42,7 @@ export function readCopy(t, def, blank) { let f; try { f = JSON.parse(t); } catc
  * A hint is [item id, html]. It sits under that item, and is offered only until the item is finished.
  *   { html }                     text, or a function (lab) => html, redrawn on every change
  *   { id, choice: q, opts: [[key, label, feedback?]], right?, sol? }   no `right` = a prediction: locks, never graded
- *   { id, number: q, fields?: [{label, answer, tol, x?: true if it may contain x}], answer?, tol?, fb?: [[value | (v)=>bool, html]], sol?, unit? }   no answer = prediction
+ *   { id, number: q, fields?: [{label, answer, tol, x?: true if it may contain x}], answer?, tol?, fb?: [[value | (v)=>bool, html]], sol?, lead?: shown in place of “Yes.”, unit? }   no answer = prediction
  *   { id, text: q, model?, min?, optional? }     free writing; `model` is shown after saving, for comparison
  *   { id, todo: text | fn, done: lab => bool, record?: lab => string }    something to do in the graph
  *   { id, mount(node, lab) -> refresh?, done?: lab => bool, record?: lab => string }     anything else
@@ -154,7 +154,7 @@ export function createLab(def) {
       const a = work.a[i.id], val = { v: one ? raw[0] : raw, x: v, n: (a?.n || 0) + 1, first: a?.first ?? raw.join(', ') };
       if (predict) put(i.id, { ...val, s: 'locked' }); else { const bad = F.map((f, k) => close(v[k], typeof f.answer === 'function' ? f.answer(lab) : f.answer, f.tol) ? -1 : k).filter(k => k >= 0); put(i.id, { ...val, bad, s: bad.length ? 'wrong' : 'right' }); } show(); refresh(); }
     function show() { const a = work.a[i.id], end = ['locked', 'right', 'shown'].includes(a?.s); const kept = !end && a?.d || (a?.v != null ? [a.v].flat() : []); kept.forEach((t, k) => { inp[k].value = t; }); inp.forEach(x => { x.readOnly = end; }); btn.hidden = end; tell.hidden = end || (a?.n || 0) < 2 || !i.sol;
-      if (a?.s === 'right') say(out, 'yes', 'Yes.', i.yes); else if (a?.s === 'shown') say(out, '', '', i.sol); else if (a?.s === 'locked') say(out, '', '', 'Locked in.');
+      if (a?.s === 'right') say(out, 'yes', i.lead ?? 'Yes.', i.yes); else if (a?.s === 'shown') say(out, '', '', i.sol); else if (a?.s === 'locked') say(out, '', '', 'Locked in.');
       else if (a?.s === 'wrong') { const hit = (i.fb || []).find(([t]) => typeof t === 'function' ? t(one ? a.x[0] : a.x) : one && close(a.x[0], t)), near = !hit && a.bad.every(k => rounded([a.v].flat()[k], a.x[k], typeof F[k].answer === 'function' ? F[k].answer(lab) : F[k].answer)); if (near) say(out, 'no', 'Right idea, but rounded.', 'Type the exact value, such as a fraction.'); else say(out, 'no', one ? 'Not yet.' : `Not yet. Look again at ${a.bad.map(k => toText(F[k].label)).join(' and ')}.`, hit?.[1]); } else out.className = 'say', out.textContent = ''; }
     show(); return null;
   }
