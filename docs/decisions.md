@@ -40,4 +40,7 @@
 | 2026-12-29 | Improper integrals split into two labs: infinite intervals, then vertical asymptotes | The teacher asked. The nine-station lesson was too much for one 75-minute class, and mixed the two types inside the p-integral station |
 | 2026-12-29 | `improper-integrals/` stays at its address, for review and going further | Canvas links point there, and the labs leave out comparison, n!, Gabriel’s horn and the ten mixed problems |
 | 2026-12-29 | The hidden wall says “wall” for a vertical asymptote until the naming step | The word asks students to look for something in the way; the real name is given beside it |
+| 2026-12-29 | Every lab ends with a written summary, the main ideas, one correction and three practice problems (`lab/shared/closing.js`) | The teacher asked for takeaways, practice and probably writing. A consultant agent checked research: writing helps modestly, more when it is structured, and feedback on a summary should come after the student writes it |
+| 2026-12-29 | The ending replaces the old Look back steps and some other writing | The labs already had 3 to 10 writing boxes and filled the period. Removed or made optional: see “Ending” in `building-a-lab.md` |
+| 2026-12-29 | “Go to the ending” is on every step | The ending matters most and is the first thing lost when time runs out |
 | 2026-12-28 | Say “direction field” and “Taylor’s Inequality” once each, beside the AP names | They are the book's names |

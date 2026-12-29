@@ -2,7 +2,7 @@
 
 **Start here in a new session.** Then read `building-a-lab.md` and `decisions.md`.
 
-**Now:** eight labs and the teacher page are built and tested (2026-12-29). All eight are live on `main`. **The region that never ends** and **The hidden wall** split the Lesson 8 improper integrals lesson in two. In progress: key takeaways and practice problems at the end of every lab. `improper-integrals/` stays for review and going further. No student has used the labs. Simulated students have (`quality-report.md`).
+**Now:** eight labs and the teacher page are built and tested (2026-12-29). All eight are live on `main`; the endings below are on the working branch until merged. **The region that never ends** and **The hidden wall** split the Lesson 8 improper integrals lesson in two. Every lab now ends with a written summary, main ideas and three practice problems (`lab/shared/closing.js`). `improper-integrals/` stays for review and going further. No student has used the labs. Simulated students have (`quality-report.md`).
 
 **Next**
 1. The teacher plays each lab, first the two Lesson 8 labs (Jan 6), then Twelve flags (Jan 13) and Walk in the fog (Jan 15).

@@ -1,4 +1,5 @@
 import { createLab, el, table, esc } from '../lab/shared/lab.js';
+import { closing, wrote, guessed, mistake } from '../lab/shared/closing.js';
 import { Plane, animate } from '../lab/shared/plane.js';
 import { solve, fixed, fmt } from '../lab/shared/math.js';
 import { f, path, STARTS, FLAGS, level, FIELDS, rule, isRule, lineFacts, counter, bell, bellField } from './math.js';
@@ -129,7 +130,7 @@ const steps = [
     hints: [['sub', 'The derivative of −x − 1 is a number. For the right side, add x and −x − 1.'], ['family', 'Test one choice at a time. Find its derivative. Then find x + y. Are they the same?'], ['C', 'Put x = 0 and y = −0.9 into the family. Remember that e⁰ = 1.']] },
   { id: 'sketch', role: 'transfer', title: 'Sketch one yourself', scene: 'sketch', items: [
     { html: '<p>New field: \\(y\' = -\\tfrac12 xy\\). Sketch the solution through \\((0, 2)\\) by dragging the six dots. The curve joins them for you. Follow the marks.</p>' }, sketcher,
-    { id: 'sym', text: 'The slope is \\(-\\tfrac12\\) times \\(x\\) times \\(y\\). Which factor makes the curve flat at \\(x = 0\\)? Which one makes it flat again far from 0?', model: 'At x = 0 the factor x is 0, so the slope is 0. Far out, y gets close to 0 faster than x grows, so the product xy also gets close to 0.' } ],
+    { id: 'sym', optional: true, text: 'If you have time: The slope is \\(-\\tfrac12\\) times \\(x\\) times \\(y\\). Which factor makes the curve flat at \\(x = 0\\)? Which one makes it flat again far from 0?', model: 'At x = 0 the factor x is 0, so the slope is 0. Far out, y gets close to 0 faster than x grows, so the product xy also gets close to 0.' } ],
     hints: [['sketched', 'Start at (0, 2) and move right a little at a time. What slope do the marks have there?'], ['sketched', 'Compute the slope at (1, 1.5). Is the curve falling faster or slower than at x = 0?'], ['sym', 'What is y close to at the ends of your curve?']] },
   { id: 'level', role: 'transfer', title: 'Read a field without solving it', optional: true, scene: 'level', items: [
     { html: '<p>A new field: \\(y\' = \\tfrac12\\,y(2 - y)\\). Walkers start at heights 0.5, 3 and −0.5. Predict before you send them.</p>' },
@@ -141,16 +142,20 @@ const steps = [
     hints: [['heights', 'Where are the marks flat?'], ['eq', 'Between those two heights, are the slopes positive or negative? Above 2? Below 0?']] },
   { id: 'match', role: 'transfer', title: 'Match the fields', scene: 'match', items: [
     { html: '<p>Four fields, four equations. In each picture, find one thing that tells you which equation it is. You should need very little arithmetic.</p>' }, matcher,
-    { id: 'feature', text: 'Pick one of the fields, A to D, and write about it. What do you see there that fits only one of the four equations?', model: 'Good features: marks that match along whole rows (the slope depends only on y), marks that match down whole columns (only on x), places where the marks are flat, and places where they are vertical.' } ],
+    { id: 'feature', optional: true, text: 'If you have time: Pick one of the fields, A to D, and write about it. What do you see there that fits only one of the four equations?', model: 'Good features: marks that match along whole rows (the slope depends only on y), marks that match down whole columns (only on x), places where the marks are flat, and places where they are vertical.' } ],
     hints: [['matched', 'If the slope depends only on x, which marks must be parallel to each other?'], ['matched', 'Where is each equation equal to 0? Where does it have no value?']] },
   { id: 'two', role: 'stress', title: 'Can two paths ever meet?', optional: true, scene: 'two', items: [
     { html: '<p>Back to \\(y\' = x + y\\). Follow two paths to the <b>left</b>. Drag the starting points and look near \\(x = -6\\).</p>' },
     { id: 'meet', choice: 'Do the two paths meet?', opts: [['yes', 'Yes, they merge'], ['no', 'No, they only get close']] }, { todo: 'Zoom in at \\(x = -6\\).', done: lab => lab.w.two.zoomed },
     { id: 'gap', text: 'Every path has the form \\(y = -x - 1 + Ce^x\\), and these two have different values of C. Use that to decide whether they ever meet.', model: 'They never meet. The gap between two paths is \\(|C_1 - C_2|\\,e^x\\). That shrinks as x goes to −∞, but it is never 0.' },
     { idea: true, html: `<h3>When paths cannot meet</h3><p><span class="kind thm">Theorem:</span> if \\(f\\) and its derivative with respect to \\(y\\) (treating \\(x\\) as a constant) are continuous near a point, exactly one solution curve passes through it. So two different solution curves cannot meet there.</p><p>The condition matters. For \\(y' = 3y^{2/3}\\), both \\(y = 0\\) and \\(y = x^3\\) pass through the origin.</p>` } ] },
-  { id: 'back', role: 'reflect', title: 'Look back', scene: 'name', items: [
-    { html: lab => !lab.done('first') || !lab.done('spread') ? '<p>Think back to the three walkers who started a tenth apart.</p>' : `<p>Before you knew anything, you guessed heights of <span class="num">${esc([lab.ans('first')?.v ?? '–'].flat().join(', '))}</span> and said the walkers would be “${esc(lab.recall('spread'))}.”</p>` },
-    { id: 'less', text: 'Imagine a new plane with a new hidden rule. You get only a few flags. Where would you plant them to find the rule, and why there?' },
-    { id: 'next', text: 'A slope field shows the shape of a solution. Suppose you needed an actual number, such as the height at \\(x = 2\\), and had no formula. How could you use the slopes to estimate it?' } ] }
+  ...closing({ scene: 'name', about: 'slope fields and solution curves',
+    earlier: lab => (lab.done('first') && lab.done('spread') ? `<p>At the start you guessed heights of <span class="num">${esc([lab.ans('first')?.v ?? '–'].flat().join(', '))}</span> and said the walkers would be “${esc(lab.recall('spread'))}”.</p>` : '') + wrote(lab, 'why', 'In step 5'),
+    ideas: ['A slope field shows \\(y\'\\), the slope of the solution, at each point.', 'A solution curve follows the marks at every point it passes through.', 'To check that a formula is a solution, put it into both sides of the equation.', 'Two solutions that start close together can end far apart.'],
+    problems: [
+      { id: 'p1', number: '<b>Problem 1.</b> For \\(y\' = x - 2y\\), find these two numbers.', fields: [{ label: 'the slope at \\((4, 1)\\)', answer: 2 }, { label: 'at \\(x = 6\\), the y-value where the slope is 0', answer: 3 }], fb: [[x => Math.abs(x[0] + 7) < .01, 'You used x and y the wrong way around. In (4, 1), x is 4.'], [x => Math.abs(x[1]) < .01, 'At (6, 0) the slope is 6. Marks can be flat away from the axes.'], [x => Math.abs(x[1] - 12) < .01, 'Solve 6 − 2y = 0.']], yes: 'The slope is 0 all along the line \\(y = x/2\\).', sol: 'At (4, 1): 4 − 2 · 1 = 2. At x = 6: 6 − 2y = 0 gives y = 3.' },
+      mistake('p2', 'To solve \\(y\' = y - 2x\\), integrate the right side: \\(y = xy - x^2 + C\\).', 'The classmate treated y as a constant. But y changes when x changes, so its integral with respect to x is not xy. One function that does solve it is \\(y = 2x + 2\\): the left side is 2, and the right side is \\((2x + 2) - 2x = 2\\).'),
+      { id: 'p3', choice: '<b>Problem 3.</b> In a slope field, all the marks in the same <b>row</b> are parallel. The slope changes from row to row. Which equation fits?', right: 'y', opts: [['x', '\\(y\' = x - 1\\)', 'Along a row, x changes. So these slopes would change along a row.'], ['y', '\\(y\' = y - 1\\)', 'Along a row, y stays the same, so the slope does too.'], ['xy', '\\(y\' = xy\\)', 'Along the row y = 1, the slope is x, so it changes.']] } ],
+    hints: [['p1', 'Put x = 4 and y = 1 into the equation. Then put x = 6 and set the slope equal to 0.'], ['p2', 'Is y a constant?'], ['p3', 'In one row, which letter stays the same?']] })
 ];
 createLab({ id: 'twelve-flags', version: 1, title: 'Twelve flags', when: 'Lesson 11, Wednesday, January 13', steps, scene });

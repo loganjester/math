@@ -1,4 +1,4 @@
-import { serve, browser, open, pick, click, write, next, overflow, assert } from './harness.mjs';
+import { serve, browser, open, pick, click, write, next, overflow, ending, assert } from './harness.mjs';
 import * as M from '../two-throttles/math.js';
 const near = (a, b, e = 1e-6, m = '') => assert(Math.abs(a - b) < e, `${m} ${a} vs ${b}`), { PI } = Math;
 /* the mathematics, against docs/mathematical-design.md A3 to A5 and e_design_checks.py */
@@ -36,10 +36,9 @@ try {
   for (const [c, g] of [['A', 'sharp'], ['B', 'curve'], ['C', 'sharp']]) { await pick(p, g); await click(p, 'Lock in my prediction'); await click(p, 'Car ' + c); await click(p, 'Drive'); await p.waitForTimeout(40); await snap('car' + c); }
   await wrongThenRight(['none', 'sharp', 'zero'], 'look'); await next(p);
   await pick(p, 'loop'); await click(p, 'Lock in my prediction'); await click(p, 'Roll'); await ans('pi/4'); await has(/need to be equal/, 'pi/4'); await ans('pi/2'); await wrongThenRight(['zero', 'one'], 'inf'); await snap('pebble'); await next(p);
-  await write(p); await write(p); await snap('back'); await next(p);
-  await wrongThenRight(['pos', 'zero'], 'neg'); await ans('2/3'); await write(p); await ans('4/3'); await has(/divide by dx\/dt/, 'time rate'); await ans('-0.63'); await snap('bend'); await p.locator('.foot .primary').click(); await snap('work');
+  await wrongThenRight(['pos', 'zero'], 'neg'); await ans('2/3'); await write(p); await ans('4/3'); await has(/divide by dx\/dt/, 'time rate'); await ans('-0.63'); await snap('bend'); await next(p); await ending(p, async q => { await q.boxes('2/5'); await q.has(/not the position/); await q.boxes('9/4'); await q.spot(); await q.boxes('-1', '0', '1'); await q.has(/x is not changing/); await q.boxes('-1', '1', '0'); }); await snap('back'); await p.locator('.foot .primary').click(); await snap('work');
   const w = await p.locator('#work').innerText(); assert(/0\.9, −1\.4: 4\.\d° off/.test(w) && /four thirds/.test(w) && /Slope of a parametric curve/.test(w), 'work page'); const [d] = await Promise.all([p.waitForEvent('download'), click(p, 'Download as text')]); if (shots) await d.saveAs(`${shots}/thr.txt`);
-  assert(!p.errors.length, p.errors.join('\n')); await p.reload(); await p.waitForSelector('.scroll h2'); assert(/Which way does the road bend/.test(await p.locator('.scroll h2').innerText()), 'resumes');
+  assert(!p.errors.length, p.errors.join('\n')); await p.reload(); await p.waitForSelector('.scroll h2'); assert(/Try it/.test(await p.locator('.scroll h2').innerText()), 'resumes');
   await p.evaluate(() => { location.hash = 5; }); await p.waitForTimeout(60); await snap('pad-resumed');
   // a burst and the plotting with motion on; leaving mid-burst still saves it
   { const q = await open(b, s.url + 'two-throttles/?open=1', { reducedMotion: 'no-preference' }); await q.getByRole('textbox', { name: 'Horizontal throttle, typed' }).fill('1'); await q.getByRole('textbox', { name: 'Vertical throttle, typed' }).fill('-1'); await click(q, 'Go'); await q.waitForTimeout(250); await snap('moving', q); await q.waitForTimeout(500); assert(/Off the road/.test(await q.locator('.stage .readout').innerText()), 'moving burst'); await click(q, 'Go'); await q.waitForTimeout(80); await q.evaluate(() => { location.hash = 5; }); await q.waitForTimeout(100); assert(await q.evaluate(() => window.__lab.w.free.log.length) === 2, 'saved'); await click(q, 'Plot my settings'); await q.waitForTimeout(1900); await snap('plotting', q); assert(!q.errors.length, q.errors.join()); }

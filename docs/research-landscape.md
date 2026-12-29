@@ -108,6 +108,13 @@ Strength describes how well the evidence supports the specific choice for *our* 
 8. **Fade support according to what the student does.** Offer hints after an attempt, then a worked solution. Let fluent students skip ahead. *Moderate in principle*: [guidance helps inquiry](http://wiki.learningdesignalliance.org/claims/guidance-boosts-inquiry-half-sd/); the triggers are ours to test.
 9. **Plan the talk as well as the screen.** Teacher notes should include pair prompts and ways to widen participation. *Moderate*: IODE's [conceptual gains](https://link.springer.com/article/10.1007/BF03036787) came from discussion-based classes, and [inequity can follow uneven participation](https://danielreinholz.com/wp-content/uploads/2022/11/2022-JRME-Inequitable-Active-Learning-Pre-Print.pdf).
 
+10. **End with structured writing, then feedback, then a few mixed problems** (added 2026-12-29; a consultant agent read these, some only as abstracts or summaries).
+    - Writing to learn: small positive effect, g = 0.30 over 56 studies, 38% of them in mathematics ([summary of Graham et al. 2020](https://www.clearinghouse.edu.tum.de/wp-content/uploads/2023/08/CHU-KR-29_ENG_Graham-2020.pdf)). *Moderate.*
+    - Explaining helps right away, more with structure. Evidence after a delay is limited ([Rittle-Johnson et al. 2017](https://eric.ed.gov/?id=EJ1149060)). Explaining one's own methods can sometimes hurt ([2017](https://doi.org/10.3758/s13423-016-1079-5)). *Mixed*, and the reason to limit the writing.
+    - Comparing with a standard improved self-assessment, in university students ([Froese & Roelle](https://d-nb.info/1380997011/34)). *Promising.*
+    - Mixed practice: 61% against 38% on a test a month later, in 54 seventh-grade classes ([Rohrer et al. 2020](https://files.eric.ed.gov/fulltext/ED595322.pdf)). *Strong*, but it tested months of mixed homework, not three problems.
+    - No study we found tests this exact ending, or endings in calculus.
+
 None of this shows that *our* investigations work. Only classroom use can.
 
 ## 5. Limitations

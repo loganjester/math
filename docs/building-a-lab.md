@@ -16,3 +16,14 @@ Each lab is a folder with `index.html` (the same for every lab except its `<titl
 - **Number boxes** may set `x: true` to accept an expression in x that simplifies to a constant.
 - **Colors by role:** `region` teal for the true or main object, `focus` blue for what the student controls, `slice` amber for references and comparisons, `hot` red for errors.
 - **Test:** a file in `tests/` that plays the whole lab, including the common wrong answers, then checks every step at 390 px in light and dark. Set `KATEX_DIR` to a local `katex@0.16.9/dist` where the CDN is blocked, and `SHOTS` to a folder for screenshots. Look at the screenshots.
+
+## Ending
+
+Spread `...closing({ scene, about, earlier, ideas, problems, hints })` from `lab/shared/closing.js` as the last entry in `steps`. It makes the last two steps.
+
+- `about` names the topic without giving the rule. `earlier` quotes what the student wrote or predicted (`wrote`, `guessed`).
+- `ideas`: 3 or 4 single sentences, each true as stated and already reached in the lab. They appear only after the student has written.
+- `problems`: 1, worked on paper (2–3 minutes); 2, `mistake(...)`, a classmate’s error to explain; 3, quick. Each targets a misconception from `teacher/notes.js`. Mix the methods, keep them original, and check every number in `verification/h_practice.py`. Add the answers to `end` in the teacher notes.
+- Pay for the 12 minutes: remove or make optional some earlier writing.
+
+Removed 2026-12-29: every Look back step, and `habit` (hidden-wall, lost-solution), `words` (fog-walk), `compare` (one-point), `last` (how-far). Made optional: `val`, `h2` (endless-region), `h1` (hidden-wall), `sym`, `feature` (twelve-flags), `whytruth` (fog-walk), `method` (lost-solution), `only` (one-point), `shift` (how-far), `climb` (two-throttles).

@@ -45,3 +45,5 @@ Shared modules come first and are built by one role at a time. After that, inves
 | 2026-12-29 | Orchestrator | Reworded all six labs, added saved copies, tied hints and the “To do” line |
 | 2026-12-29 | Orchestrator | Split Lesson 8 into The region that never ends and The hidden wall; added `lab/shared/area.js` |
 | 2026-12-29 | Simulated students, two | Played both new labs; findings in `quality-report.md` |
+| 2026-12-29 | Learning consultant | Researched how labs should end; design and per-lab problems used for `closing.js` |
+| 2026-12-29 | Orchestrator | Built the shared ending and added it to all eight labs |

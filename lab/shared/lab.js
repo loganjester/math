@@ -22,7 +22,7 @@ function plain(s) {
 export function toText(html) { const d = document.createElement('div'); d.innerHTML = String(html).replace(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g, (m, a, b) => ' ' + esc(plain((a ?? b).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))) + ' ');
   d.querySelectorAll('p,li,tr,h3,div').forEach(p => p.append(' ')); return d.textContent.replace(/\s+/g, ' ').replace(/ ([.,;:)?])/g, '$1').trim(); }
 
-const ROLE = { hook: 'Predict', predict: 'Predict', explore: 'Explore', guide: 'Investigate', conjecture: 'Make a claim', stress: 'Test the claim', formalize: 'Name it', transfer: 'Use it', reflect: 'Look back' };
+const ROLE = { hook: 'Predict', predict: 'Predict', explore: 'Explore', guide: 'Investigate', conjecture: 'Make a claim', stress: 'Test the claim', formalize: 'Name it', transfer: 'Use it', reflect: 'Summary' };
 
 /* Students may type an unsimplified expression in x where the answer is a constant. */
 const constant = t => { const g = compile(t, ['x']), a = g({ x: .37 }), b = g({ x: 2.11 }); if (Math.abs(a - b) > 1e-9) throw new Error('That still changes with x.'); if (!Number.isFinite(a)) return readNumber(t); return a; };
@@ -43,7 +43,7 @@ export function readCopy(t, def, blank) { let f; try { f = JSON.parse(t); } catc
  *   { html }                     text, or a function (lab) => html, redrawn on every change
  *   { id, choice: q, opts: [[key, label, feedback?]], right?, sol? }   no `right` = a prediction: locks, never graded
  *   { id, number: q, fields?: [{label, answer, tol, x?: true if it may contain x}], answer?, tol?, fb?: [[value | (v)=>bool, html]], sol?, lead?: shown in place of “Yes.”, unit? }   no answer = prediction
- *   { id, text: q, model?, min?, optional? }     free writing; `model` is shown after saving, for comparison
+ *   { id, text: q, model?, min?, optional?, auto?, once? }     free writing; `model` can be opened after saving, or opens by itself with `auto`; `once` offers no second thought
  *   { id, todo: text | fn, done: lab => bool, record?: lab => string }    something to do in the graph
  *   { id, mount(node, lab) -> refresh?, done?: lab => bool, record?: lab => string }     anything else
  * Any item may have when: lab => bool. `idea: true` on an html item copies it to My work.
@@ -101,11 +101,14 @@ export function createLab(def) {
 
   const scene = def.scene(stage, lab); let live_items = [];
 
+  /** For when class time runs out: jumps to the closing steps, and marks what was passed over. */
+  const last = steps.findIndex(s => s.ending), toEnd = () => { steps.slice(0, last).forEach(s => { if (!s.optional && !stepDone(s)) work.skip[s.id] = 1; }); go(last); };
+
   /* ---- one step ---- */
   function go(n, quiet) {
     n = Math.max(0, Math.min(steps.length - 1, n)); work.step = n; work.reached = Math.max(work.reached, n); save(); showWork(false, true);
     const s = steps[n]; scroll.replaceChildren(); live_items = [];
-    const h2 = el('h2', { tabindex: -1 }, s.title); scroll.append(el('div', { class: 'role' }, ROLE[s.role], el('span', { class: 'n' }, `Step ${n + 1} of ${steps.length}${s.optional ? ', optional' : ''}`)), h2);
+    const h2 = el('h2', { tabindex: -1 }, s.title); scroll.append(el('div', { class: 'role' }, ROLE[s.role], el('span', { class: 'n' }, `Step ${n + 1} of ${steps.length}${s.optional ? ', optional' : ''}`), last > n ? el('button', { class: 'link', onclick: toEnd }, 'Go to the ending') : null), h2);
     s.items.forEach(i => { const node = el('div', { class: 'item' }); scroll.append(node); const refresh = mount(i, node), hints = i.id && s.hints?.some(h => h[0] === i.id) ? hintBox(s, i) : null; if (hints) node.append(hints); live_items.push({ i, node, refresh, hints }); });
     typeset(scroll); scene.enter?.(s); refresh();
     saved.hidden = n > 0 || present || !canSave;
@@ -123,7 +126,7 @@ export function createLab(def) {
   function hintBox(s, i) {
     const box = el('div', { class: 'hints' }), mine = s.hints.map((h, n) => n).filter(n => s.hints[n][0] === i.id); let last;
     const draw = () => { const S = Array.isArray(work.hints[s.id]) ? work.hints[s.id] : [], L = answered(i) ? [] : mine, shown = L.filter(n => S.includes(n)), more = L.filter(n => !S.includes(n)), key = shown + '|' + more; if (key === last) return; last = key; box.hidden = !L.length; box.replaceChildren();
-      if (shown.length) box.append(typeset(el('ol', {}, ...shown.map(n => el('li', { html: s.hints[n][1] }))))); if (more.length) box.append(el('button', { class: 'btn', onclick: () => { work.hints[s.id] = [...S, more[0]]; save(); draw(); box.querySelector('button')?.focus({ preventScroll: true }); } }, shown.length ? 'Another hint' : 'Give me a hint')); };
+      if (shown.length) box.append(typeset(el('ol', {}, ...shown.map(n => el('li', { html: '<b>Hint:</b> ' + s.hints[n][1] }))))); if (more.length) box.append(el('button', { class: 'btn', onclick: () => { work.hints[s.id] = [...S, more[0]]; save(); draw(); box.querySelector('button')?.focus({ preventScroll: true }); } }, shown.length ? 'Another hint' : 'Give me a hint')); };
     box.redraw = draw; return box; }
 
   /* ---- items ---- */
@@ -159,11 +162,11 @@ export function createLab(def) {
     show(); return null;
   }
   function text(i, node) {
-    const t = el('textarea', { 'aria-label': toText(i.text), oninput: () => { put(i.id, { d: t.value }); } }), out = el('div', { class: 'say', 'aria-live': 'polite' }), more = el('textarea', { 'aria-label': 'Second thought', oninput: () => put(i.id, { more: more.value }) });
-    const cmp = el('button', { class: 'btn', onclick: () => { put(i.id, { seen: 1 }); show(); } }, 'Compare with a sample answer'), btn = el('button', { class: 'btn primary', onclick: () => { const v = t.value.trim(); if (v.length < (i.min ?? 15)) { say(out, 'no', '', 'Write a little more: at least one sentence. It does not have to be right.'); return; } put(i.id, { v, s: 'saved' }); show(); refresh(); } }, 'Save'), add = el('button', { class: 'btn', onclick: () => { put(i.id, { more: work.a[i.id].more ?? '' }); show(); more.focus(); } }, 'Add a second thought');
+    const t = el('textarea', { 'aria-label': toText(i.text), oninput: () => { put(i.id, { d: t.value }); } }), out = el('div', { class: 'say', 'aria-live': 'polite' }), more = el('textarea', { 'aria-label': 'Second thought', placeholder: 'Your new version. It saves as you type.', oninput: () => put(i.id, { more: more.value }) });
+    const cmp = el('button', { class: 'btn', onclick: () => { put(i.id, { seen: 1 }); show(); } }, 'Compare with a sample answer'), btn = el('button', { class: 'btn primary', onclick: () => { const v = t.value.trim(); if (v.length < (i.min ?? 15)) { say(out, 'no', '', 'Write a little more: at least one sentence. It does not have to be right.'); return; } put(i.id, { v, s: 'saved', ...(i.auto ? { seen: 1 } : {}) }); show(); refresh(); } }, 'Save'), add = el('button', { class: 'btn', onclick: () => { put(i.id, { more: work.a[i.id].more ?? '' }); show(); more.focus(); } }, 'Add a second thought');
     node.append(el('div', { class: 'q', html: i.text }), t, el('div', { class: 'row' }, btn), out, el('div', { class: 'row' }, cmp, add), more);
-    function show() { const a = work.a[i.id], end = a?.s === 'saved'; t.value = (end ? a.v : a?.d) || ''; t.readOnly = end; btn.hidden = end; add.hidden = !end || a.more != null; more.hidden = !end || a.more == null; if (end && a.more != null) more.value = a.more;
-      cmp.hidden = !end || !i.model || a.seen; add.textContent = a?.seen ? 'What would you change?' : 'Add a second thought'; if (end && i.model && a.seen) say(out, '', 'Sample answer:', i.model); else if (end) say(out, '', '', 'Saved to My work.'); else out.className = 'say', out.textContent = ''; }
+    function show() { const a = work.a[i.id], end = a?.s === 'saved'; t.value = (end ? a.v : a?.d) || ''; t.readOnly = end; btn.hidden = end; add.hidden = !end || a.more != null || !!i.once; more.hidden = !end || a.more == null; if (end && a.more != null) more.value = a.more;
+      cmp.hidden = !end || !i.model || a.seen; add.textContent = a?.seen ? 'Improve my answer (optional)' : 'Add a second thought'; if (end && i.model && a.seen) say(out, '', 'Sample answer:', i.model); else if (end) say(out, '', '', 'Saved to My work.'); else out.className = 'say', out.textContent = ''; }
     show(); return null;
   }
 
@@ -171,7 +174,7 @@ export function createLab(def) {
   const STAT = { right: a => a.n > 1 ? `Correct after ${a.n} tries. First answer: ${a.first}` : 'Correct on the first try', wrong: () => 'Not solved yet', shown: a => `Answer shown after ${a.n} tries` };
   function entries(s) { const out = []; for (const i of s.items) { if (i.idea) { const h = typeof i.html === 'function' ? i.html(lab) : i.html; if (stepDone(s)) out.push({ idea: h }); continue; } if (i.record) { const r = i.record(lab); if (r) out.push({ q: i.label || (typeof i.todo === 'function' ? i.todo(lab) : i.todo) || '', a: r }); continue; }
       const a = i.id && work.a[i.id]; if (!a || i.html != null || i.todo) continue; const q = i.choice || i.number || i.text; if (!q || !a.s) continue; const A = i.fields ? i.fields.map((f, k) => `${toText(f.label)}: ${a.v[k]}`).join('; ') : lab.recall(i.id);
-      const first = i.choice && a.first != null ? { ...a, first: toText(i.opts.find(o => o[0] === a.first)?.[1] ?? '') } : a; out.push({ q, a: A + (a.more ? `\nSecond thought: ${a.more}` : ''), m: [STAT[a.s]?.(first), a.s === 'shown' ? toText(i.sol || '') : ''].filter(Boolean).join('. ') }); }
+      const first = i.choice && a.first != null ? { ...a, first: toText(i.opts.find(o => o[0] === a.first)?.[1] ?? '') } : a; out.push({ q, a: A + (a.more ? `\nSecond thought: ${a.more}` : ''), m: [STAT[a.s]?.(first), i.auto && a.v ? 'Sample answer shown after saving.' : '', a.s === 'shown' ? toText(i.sol || '') : ''].filter(Boolean).join('. ') }); }
     const h = work.hints[s.id]?.length; if (h) out.push({ m: `Hints opened: ${h} of ${s.hints.length}` }); if (work.skip[s.id]) out.push({ m: 'Moved on before finishing this step.' }); return out; }
   const swap = el('div', { class: 'say swap', 'aria-live': 'polite' }), file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, 'aria-label': 'Saved copy', onchange: async () => { const f = file.files[0]; file.value = ''; if (!f) return; let w; try { w = readCopy(await f.text(), def, blank()); } catch (e) { swap.className = 'say swap no'; swap.textContent = e.message; return; }
     const load = () => { try { localStorage.setItem(KEY, JSON.stringify(w)); } catch { swap.className = 'say swap no'; swap.textContent = 'This browser would not save that copy.'; return; } clearTimeout(timer); wiped = true; history.replaceState(null, '', location.pathname + location.search + '#' + (w.step + 1)); location.reload(); };

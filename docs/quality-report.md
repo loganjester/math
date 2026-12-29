@@ -85,9 +85,11 @@ Eight AI agents played the labs through the screen only, two per kind of student
 
 **The two improper integrals labs.** Played by a typical student and a careful reader, one run each. Fixed after the runs: areas were computed from an unrounded slider value (0.4988 shown where 0.5 was right); tables rounded up to the limit; the table task counted p = 1.1 as growing forever; “Yes.” after −2 looked like approval; ∫₀⁹ (x−1)^(−2/3) dx accepted 9 from students who ignored the wall, so it now asks for each piece; feedback named the wrong item in a two-choice question on the first miss; idioms and “next to the graph” reworded. The two times for The hidden wall subtract minutes the player lost working the menus. **Not replayed since.** Both labs together take a typical student about 70 minutes with no discussion, so they do not both fit in one 75-minute class.
 
+**The new endings.** A careful reader and a struggling student each played four of them (2026-12-29), without playing the lab first. The two steps took them 19 to 29 minutes, against 12 in the plans. Afterward the summary went from two boxes to one, How far’s Problem 1 got shorter, and unclear wording was fixed. Not timed again. No wrong mathematics and no correct answer refused. Known limit: the main ideas appear one step before the problems, so students can go back to them.
+
 ## Mathematical checks
 
-`python3 docs/verification/run_all.py`: all seven scripts pass (2026-12-29). Each lab test also checks the numbers its lab uses.
+`python3 docs/verification/run_all.py`: all eight scripts pass (2026-12-29). Each lab test also checks the numbers its lab uses.
 
 ## Browser tests
 

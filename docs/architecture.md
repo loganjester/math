@@ -25,7 +25,8 @@ Reconsider C if the lab ever needs accounts, a database or several developers.
 
 ```
 lab/shared/   lab.js (steps, questions, hints, saving, My work), plane.js (graph, dragging, slope marks),
-              math.js (expression reader, Euler, accurate solver, number display), lab.css
+              math.js (expression reader, Euler, accurate solver, number display), area.js (shading, sliders, typed formulas),
+              closing.js (the last two steps of every lab), lab.css
 endless-region/ hidden-wall/ fog-walk/ twelve-flags/ lost-solution/ one-point/ how-far/ two-throttles/    index.html, lab.js, math.js in each
 teacher/      calendar, plans and notes; not linked from student pages
 tests/        one Playwright file per lab, plus harness.mjs
