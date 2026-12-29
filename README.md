@@ -2,42 +2,34 @@
 
 Interactive, single-page tools for calculus classes. Each tool lives in its own folder as one `index.html` file, so it runs in any browser and can be embedded in Canvas.
 
-| Tool | Folder | Live address |
-|---|---|---|
-| Vector-valued function explorer | `vector-explorer/` | https://loganjester.github.io/math/vector-explorer/ |
-| Volumes by slicing | `volumes-by-slicing/` | https://loganjester.github.io/math/volumes-by-slicing/ |
-| Area in polar coordinates | `polar-area/` | https://loganjester.github.io/math/polar-area/ |
-| Improper integrals: taming infinity (discovery lesson) | `improper-integrals/` | https://loganjester.github.io/math/improper-integrals/ |
-| The region that never ends: improper integrals, Type I (lab, Lesson 8, Jan 6, Part 1) | `endless-region/` | https://loganjester.github.io/math/endless-region/ |
-| The hidden wall: improper integrals, Type II (lab, Lesson 8, Jan 6, Part 2) | `hidden-wall/` | https://loganjester.github.io/math/hidden-wall/ |
-| Twelve flags: slope fields (lab, Lesson 11, Jan 13) | `twelve-flags/` | https://loganjester.github.io/math/twelve-flags/ |
-| Walk in the fog: Euler’s method (lab, Lesson 12, Jan 15) | `fog-walk/` | https://loganjester.github.io/math/fog-walk/ |
-| The lost solution: separable equations (lab, Lesson 16, Jan 27) | `lost-solution/` | https://loganjester.github.io/math/lost-solution/ |
-| One point: introduction to Taylor series (lab, Lesson 21, Feb 10) | `one-point/` | https://loganjester.github.io/math/one-point/ |
-| How far can you trust it?: Taylor polynomials centered at x = a (lab, Lesson 22, Feb 12) | `how-far/` | https://loganjester.github.io/math/how-far/ |
-| Two throttles: parametric derivatives (lab, Lessons 1–2 and review) | `two-throttles/` | https://loganjester.github.io/math/two-throttles/ |
+## By date and lesson
 
-The home page, https://loganjester.github.io/math/, lists every tool.
+The order follows the MTH 590B calendar, 2026–27. Lessons without a tool are not listed.
 
-## Adding a new tool
+| Date | Lesson | Topic | Lab or tool | Folder |
+|---|---|---|---|---|
+| Wed Dec 2, Fri Dec 4 | 1–2 | Parametric equations: derivatives | [Two throttles](https://loganjester.github.io/math/two-throttles/) (lab) | `two-throttles/` |
+| Mon Dec 7 | 3 | Velocity and acceleration vectors | [Vector-valued function explorer](https://loganjester.github.io/math/vector-explorer/) (tool) | `vector-explorer/` |
+| Fri Dec 11 | 5 | Area bounded by a polar curve | [Area in polar coordinates](https://loganjester.github.io/math/polar-area/) (tool) | `polar-area/` |
+| Wed Jan 6 | 8, Part 1 | Improper integrals, Type I | [The region that never ends](https://loganjester.github.io/math/endless-region/) (lab) | `endless-region/` |
+| Wed Jan 6 | 8, Part 2 | Improper integrals, Type II | [The hidden wall](https://loganjester.github.io/math/hidden-wall/) (lab) | `hidden-wall/` |
+| After Jan 6 | 8, extra | Improper integrals: review and going further | [Improper integrals: taming infinity](https://loganjester.github.io/math/improper-integrals/) (lesson) | `improper-integrals/` |
+| Wed Jan 13 | 11 | Slope fields | [Twelve flags](https://loganjester.github.io/math/twelve-flags/) (lab) | `twelve-flags/` |
+| Fri Jan 15 | 12 | Euler’s method | [Walk in the fog](https://loganjester.github.io/math/fog-walk/) (lab) | `fog-walk/` |
+| Wed Jan 27 | 16 | Separable differential equations | [The lost solution](https://loganjester.github.io/math/lost-solution/) (lab) | `lost-solution/` |
+| Wed Feb 10 | 21 | Introduction to Taylor series | [One point](https://loganjester.github.io/math/one-point/) (lab) | `one-point/` |
+| Fri Feb 12 | 22 | Taylor polynomials centered at x = a | [How far can you trust it?](https://loganjester.github.io/math/how-far/) (lab) | `how-far/` |
+| Any time | – | Volumes (not on this course’s calendar) | [Volumes by slicing](https://loganjester.github.io/math/volumes-by-slicing/) (tool) | `volumes-by-slicing/` |
 
-1. Make a new folder with a short, lowercase, hyphenated name (for example `related-rates/`).
-2. Put the tool in that folder as `index.html`. A Calculus Discovery lab also has `lab.js` and `math.js`; see `docs/building-a-lab.md`.
-3. Add a line for it to the list in the top-level `index.html` and to the table above, and give it its own section at the end of this README. Keep this README up to date with every change.
+The home page, https://loganjester.github.io/math/, lists every tool. **Labs** are guided investigations that share one design ([how they work](#how-the-labs-work)). **Tools** are graphs to explore freely.
 
-Don't rename folders once a tool is linked from Canvas: the address changes and the old links break.
+## Lessons 1–2 · Wed Dec 2, Fri Dec 4 · Two throttles
 
-## Embedding a tool in Canvas
+**Parametric equations: derivatives.** Steer a car with separate horizontal and vertical rates, and find what working settings have in common.
 
-Edit a Canvas page, open the HTML editor (`</>`), and paste:
+## Lesson 3 · Mon Dec 7 · Vector-valued function explorer
 
-```html
-<iframe src="https://loganjester.github.io/math/vector-explorer/"
-        width="100%" height="1100" style="border:0"
-        title="Vector-valued function explorer" allowfullscreen></iframe>
-```
-
-## Vector-valued function explorer
+**Velocity and acceleration vectors.** Type a 2D parametrization and see the position, velocity and acceleration vectors drawn to true scale as t moves.
 
 Open it on a specific curve by adding the curve to the address:
 
@@ -47,9 +39,9 @@ https://loganjester.github.io/math/vector-explorer/?x=t^2&y=3t-t^2&t0=0&t1=3&t=2
 
 `x` and `y` are the formulas, `t0` and `t1` the interval (they can use `pi`), and `t` the starting time. The tool's "Link to this curve" box builds this address for you.
 
-## Area in polar coordinates
+## Lesson 5 · Fri Dec 11 · Area in polar coordinates
 
-Shows the area swept out as θ increases, either inside one curve r = f(θ) or between an outer curve f and an inner curve g, with the integral ½∫r² dθ (or ½∫(f² − g²) dθ) beside it.
+**Area bounded by a polar curve.** Shows the area swept out as θ increases, either inside one curve r = f(θ) or between an outer curve f and an inner curve g, with the integral ½∫r² dθ (or ½∫(f² − g²) dθ) beside it.
 
 - Move θ with the slider, the play button, by dragging on the graph, or with the arrow keys.
 - Switch to the sectors view to compare a sum of 1–60 sectors with the exact area.
@@ -58,9 +50,17 @@ Shows the area swept out as θ increases, either inside one curve r = f(θ) or b
 
 Type θ as `t` or `theta`, e.g. `1+cos(t)`, `2sin(3t)`, limits like `pi/6`. Recommended Canvas iframe height: 1150.
 
-## Improper integrals: taming infinity
+## Lesson 8, Part 1 · Wed Jan 6 · The region that never ends
 
-A longer self-guided lesson for AP Calculus BC. In class, the two shorter labs for Lesson 8, [The region that never ends](https://loganjester.github.io/math/endless-region/) and [The hidden wall](https://loganjester.github.io/math/hidden-wall/), now cover the core of stations 0 to 4. Use this one for review, for the pitfall gallery, or to go further: comparison, n! and Gabriel’s horn. It is for students working alone or at their tables. Every station follows the same cycle, shown in a bar at the top of the page: **predict** (a locked-in guess), **explore** (an interactive graph), **check** (instant feedback aimed at common mistakes, with a hint after one wrong try and the solution after two), and **reflect** (writing collected on the **My work** page).
+**Improper integrals, Type I.** Move a finish line outward under 1/x² and 1/x, settle with a formula what a table can’t, find the border at p = 1, and see why each end needs its own limit.
+
+## Lesson 8, Part 2 · Wed Jan 6 · The hidden wall
+
+**Improper integrals, Type II.** Get −2 for a region above the axis, stop just before the asymptote, find out why the p rule turns around, and pick out hidden asymptotes in five integrals.
+
+## Lesson 8, extra · After Jan 6 · Improper integrals: taming infinity
+
+**Improper integrals: review and going further.** A longer self-guided lesson for AP Calculus BC. In class, the two shorter labs for Lesson 8, [The region that never ends](https://loganjester.github.io/math/endless-region/) and [The hidden wall](https://loganjester.github.io/math/hidden-wall/), now cover the core of stations 0 to 4. Use this one for review, for the pitfall gallery, or to go further: comparison, n! and Gabriel’s horn. It is for students working alone or at their tables. Every station follows the same cycle, shown in a bar at the top of the page: **predict** (a locked-in guess), **explore** (an interactive graph), **check** (instant feedback aimed at common mistakes, with a hint after one wrong try and the solution after two), and **reflect** (writing collected on the **My work** page).
 
 | Station | Topic |
 |---|---|
@@ -84,20 +84,33 @@ A longer self-guided lesson for AP Calculus BC. In class, the two shorter labs f
 - Pacing notes for the 75-minute block are at the bottom of the My work page.
 - Design follows the "Calculus Discovery" design system (from Google Stitch): Space Grotesk, DM Sans and JetBrains Mono; teal for the main region, amber for highlights and pitfalls, red for negative area and errors, blue for comparisons and actions, green for correct answers.
 
-## Calculus Discovery labs
+## Lesson 11 · Wed Jan 13 · Twelve flags
+
+**Slope fields.** Measure slopes with 12 flags, find the equation behind them, and explain why walkers who start a tenth apart end up nearly 30 apart. Then sketch a solution and match other fields.
+
+## Lesson 12 · Fri Jan 15 · Walk in the fog
+
+**Euler’s method.** Walk by local slope, write a rule for a robot (it runs whatever is typed, right or wrong), shrink the steps, lift the fog, and find a step size that breaks “concave up means too low.”
+
+## Lesson 16 · Wed Jan 27 · The lost solution
+
+**Separable differential equations.** For students who can already separate variables. See typed formulas drawn on the slope field, find out which equations can be separated, why one path stops at x = 1, and which solution the method loses.
+
+## Lesson 21 · Wed Feb 10 · One point
+
+**Introduction to Taylor series.** Build a copy of a sealed function from its derivatives at one point, and find out where the factorials come from.
+
+## Lesson 22 · Fri Feb 12 · How far can you trust it?
+
+**Taylor polynomials centered at x = a.** Find where more terms help and where they hurt, then choose a center that makes an estimate easier.
+
+## Any time · Volumes by slicing
+
+Cut a solid into thin pieces, add up the pieces, and watch the sum close in on the integral. Known cross sections and solids of revolution.
+
+## How the labs work
 
 Eight labs for MTH 590B, each matched to a class meeting. One large graph fills the page, with one step at a time beside it. Students predict, try things, write their own version of the rule, test it on a case chosen to break it, and only then see the formal version.
-
-| Lab | Class | What students do |
-|---|---|---|
-| [The region that never ends](https://loganjester.github.io/math/endless-region/) | Lesson 8, Wed Jan 6, Part 1: improper integrals over infinite intervals | Move a finish line outward under 1/x² and 1/x, settle with a formula what a table can’t, find the border at p = 1, and see why each end needs its own limit. |
-| [The hidden wall](https://loganjester.github.io/math/hidden-wall/) | Lesson 8, Wed Jan 6, Part 2: improper integrals with vertical asymptotes | Get −2 for a region above the axis, stop just before the asymptote, find out why the p rule turns around, and pick out hidden asymptotes in five integrals. |
-| [Twelve flags](https://loganjester.github.io/math/twelve-flags/) | Lesson 11, Wed Jan 13: slope fields | Measure slopes with 12 flags, find the equation behind them, and explain why walkers who start a tenth apart end up nearly 30 apart. Then sketch a solution and match other fields. |
-| [Walk in the fog](https://loganjester.github.io/math/fog-walk/) | Lesson 12, Fri Jan 15: Euler’s method | Walk by local slope, write a rule for a robot (it runs whatever is typed, right or wrong), shrink the steps, lift the fog, and find a step size that breaks “concave up means too low.” |
-| [The lost solution](https://loganjester.github.io/math/lost-solution/) | Lesson 16, Wed Jan 27: separable equations | For students who can already separate variables. See typed formulas drawn on the slope field, find out which equations can be separated, why one path stops at x = 1, and which solution the method loses. |
-| [One point](https://loganjester.github.io/math/one-point/) | Lesson 21, Wed Feb 10: intro to Taylor series | Build a copy of a sealed function from its derivatives at one point, and find out where the factorials come from. |
-| [How far can you trust it?](https://loganjester.github.io/math/how-far/) | Lesson 22, Fri Feb 12: Taylor polynomials centered at x = a | Find where more terms help and where they hurt, then choose a center that makes an estimate easier. |
-| [Two throttles](https://loganjester.github.io/math/two-throttles/) | Lessons 1–2: parametric derivatives; also review | Steer a car with separate horizontal and vertical rates, and find what working settings have in common. |
 
 - **Steps:** an item appears when the one before it is done. “Move on anyway” is always available and is noted on My work. Hints open one at a time, directly under the question they belong to. A “To do” line above the buttons says what is left and jumps to it.
 - **Feedback:** predictions are locked but never graded. Checked questions respond to common mistakes, and offer the answer after two misses. Writing is saved, not graded; students can compare it with a sample answer and add a second thought.
@@ -110,6 +123,24 @@ Eight labs for MTH 590B, each matched to a class meeting. One large graph fills 
 - The labs share code in `lab/shared/`, so they must be opened from the website, not by double-clicking a file. Tests are in `tests/` (`node tests/fog-walk.mjs`, and so on; they need Playwright).
 
 The class plans are estimates. The labs have not been used with students yet. AI agents playing four kinds of student have worked through the labs (`tests/playtest/`). Their times are in the teacher notes and `docs/quality-report.md`, and they are a rough guide only.
+
+## Embedding a tool in Canvas
+
+Edit a Canvas page, open the HTML editor (`</>`), and paste:
+
+```html
+<iframe src="https://loganjester.github.io/math/vector-explorer/"
+        width="100%" height="1100" style="border:0"
+        title="Vector-valued function explorer" allowfullscreen></iframe>
+```
+
+## Adding a new tool
+
+1. Make a new folder with a short, lowercase, hyphenated name (for example `related-rates/`).
+2. Put the tool in that folder as `index.html`. A Calculus Discovery lab also has `lab.js` and `math.js`; see `docs/building-a-lab.md`.
+3. Add a line for it to the list in the top-level `index.html` and to the table at the top of this README, and give it its own section, both in date order. Keep this README up to date with every change.
+
+Don't rename folders once a tool is linked from Canvas: the address changes and the old links break.
 
 ## Planning documents
 
