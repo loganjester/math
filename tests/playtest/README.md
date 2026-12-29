@@ -11,7 +11,7 @@ Everyone has had a first calculus course: limits, derivatives, the chain rule, i
 | Two throttles (Lessons 1 and 2) | Nothing more | Anything about parametric slopes or arc length |
 | Twelve flags (Lesson 11) | Parametric and polar calculus, vectors, improper integrals, arc length, average value; one 40-minute introduction to differential equations: what one is, checking a solution, initial conditions | Slope fields, Euler's method, separation of variables |
 | Walk in the fog (Lesson 12) | Slope fields, the day before | Euler's method, separation of variables |
-| The lost solution (Lesson 16) | Euler's method | Separation of variables, exponential and logistic models |
+| The lost solution (Lesson 16) | Euler's method, separation of variables | Exponential and logistic models |
 | One point (Lesson 21) | Separable equations, exponential and logistic models, geometric series, power series, differentiating and integrating power series | Taylor and Maclaurin series and their coefficient formula |
 | How far can you trust it? (Lesson 22) | Taylor series at 0, met one class earlier and still new | Taylor polynomials centered at a, error bounds |
 

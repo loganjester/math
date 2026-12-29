@@ -1004,12 +1004,14 @@ details.teacher summary{cursor:pointer;font-family:var(--f-head);font-weight:600
 <section class="station" id="s9" data-strip="My work" data-title="My work" data-short="Save &amp; submit">
   <p class="kicker" id="jKicker">Improper integrals</p>
   <h2>My work</h2>
-  <p class="lede noprint">Everything you wrote and checked today, plus the key ideas from each station, in one place. Your work saves automatically, but only in this browser on this device, so download it or save it as a PDF to keep your notes.</p>
+  <p class="lede noprint">Everything you wrote and checked today, plus the key ideas from each station, in one place. Your work saves automatically, but only in this browser on this device, so copy it into Canvas, download it, or save it as a PDF to keep it.</p>
   <div class="jhead noprint">
-    <button type="button" class="btn primary" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Download as text</button>
+    <button type="button" class="btn primary" id="cpBtn">Copy my work</button>
+    <button type="button" class="btn" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Download as text</button>
     <button type="button" class="btn" id="printBtn"><svg class="i"><use href="#i-print"/></svg>Print or save as PDF</button>
     <button type="button" class="btn danger" id="resetBtn"><svg class="i"><use href="#i-reset"/></svg><span>Reset everything</span></button>
   </div>
+  <p class="noprint" id="cpMsg" role="status">To turn it in on Canvas: press “Copy my work,” go to the assignment, start your submission, choose Text Entry, paste, and submit.</p>
   <div class="jopts noprint">
     <label><input type="checkbox" id="jChecks" checked> Include my check answers and solutions</label>
     <label><input type="checkbox" id="jIdeas" checked> Include key ideas (definitions, pitfalls, beauty)</label>
@@ -1481,7 +1483,7 @@ function buildJournal(){
       '</div>').join('');
 }
 ['jIdeas','jChecks'].forEach(id=>{$(id).checked=st.jopt?st.jopt[id]!==false:true;$(id).addEventListener('change',e=>{st.jopt=st.jopt||{};st.jopt[id]=e.target.checked;save();buildJournal();});});
-function downloadNotes(){
+function notesText(){
   const items=journalItems();const withIdeas=$('jIdeas').checked,withChecks=$('jChecks').checked;
   let t=`Improper integrals: taming infinity · My work\nName: ${st.name||''}\nSaved: ${new Date().toLocaleString()}\n`;
   items.forEach(it=>{t+=`\n==== ${it.title} (${it.status}${it.score?', '+it.score:''}) ====\n`;
@@ -1489,10 +1491,23 @@ function downloadNotes(){
     if(withChecks&&it.cks.length){t+=`\n[Check yourself]\n`;it.cks.forEach((c,j)=>{t+=`${j+1}. ${c.q}\n   ${c.status}${c.ans?'. Your answer: '+c.ans:''}\n${c.solt?'   Solution: '+c.solt+'\n':''}`;});}
     if(withIdeas&&it.ideas.length){t+=`\n[Key ideas]\n`;it.ideas.forEach(d=>{t+=`- ${d.t}\n`;});}
   });
+  return t;
+}
+function downloadNotes(){
+  const t=notesText();
   const nm=(st.name||'').replace(/[^A-Za-z0-9 _-]/g,'').trim();
   const blob=new Blob([t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download=`Improper integrals - My work${nm?' - '+nm:''}.txt`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 }
+/* The copy event also works inside a Canvas page, where the newer clipboard call may be blocked. */
+async function copyNotes(){
+  const t=notesText();let ok=false;
+  const put=e=>{e.clipboardData.setData('text/plain',t);e.clipboardData.setData('text/html',t.split('\n').map(l=>l.startsWith('==== ')?`<h3>${esc(l.replace(/=/g,'').trim())}</h3>`:l?`<p>${esc(l)}</p>`:'').join(''));e.preventDefault();e.stopImmediatePropagation();ok=true;};
+  document.addEventListener('copy',put,true);try{ok=document.execCommand('copy')&&ok;}catch{ok=false;}document.removeEventListener('copy',put,true);
+  if(!ok)try{await navigator.clipboard.writeText(t);ok=true;}catch{}
+  $('cpMsg').textContent=ok?'Copied. In Canvas, start your submission, choose Text Entry, paste, and submit.':'This browser blocked copying. Use Download as text instead.';
+}
+$('cpBtn').addEventListener('click',copyNotes);
 $('dlBtn').addEventListener('click',downloadNotes);
 $('printBtn').addEventListener('click',()=>{if(!document.querySelector('#s9.on'))go('s9',false);buildJournal();setTimeout(()=>window.print(),50);});
 /* reset: two clicks within 5 seconds, from the My work page */

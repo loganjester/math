@@ -90,27 +90,27 @@ const steps = [
   { id: 'start', role: 'hook', title: 'One equation, three starts', scene: 'start', items: [
     { html: '<p>This is the slope field of \\(y\' = 2xy^2\\). Three walkers start on the y-axis, at heights 1, 0 and −1, and follow the slopes to the right.</p>' },
     guesser,
-    { html: '<p>So far you can sketch solutions and step along them. In this lab you will find their formulas.</p>' } ] },
-  { id: 'from', role: 'explore', title: 'Where an equation comes from', scene: 'from', items: [
-    { html: '<p>This time you are given the curves first, and you will find their slopes. The curves are \\(y^2 = x^3 + C\\). Each value of \\(C\\) gives a different curve.</p>' },
+    { html: '<p>You know how to separate variables. In this lab you will use it to find a formula for each walker. Watch for what the method does not tell you.</p>' } ] },
+  { id: 'from', role: 'explore', title: 'Why separating works', optional: true, scene: 'from', items: [
+    { html: '<p>Skip this step if you can already explain why separating variables works. If not, start with the curves and find their slopes. The curves are \\(y^2 = x^3 + C\\). Each value of \\(C\\) gives a different curve.</p>' },
     { todo: 'Slide C and watch the curve change.', done: lab => lab.w.from.moved },
     { id: 'diff', choice: 'Differentiate both sides with respect to \\(x\\).', right: 'a', opts: [['a', '\\(2y\\,\\dfrac{dy}{dx} = 3x^2\\)', 'y depends on x, so the chain rule gives the extra \\(dy/dx\\).'], ['b', '\\(2y = 3x^2\\)', 'The left side is a function of y, and y depends on x. What does the chain rule add?'], ['c', '\\(2y\\,\\dfrac{dy}{dx} = 3x^2 + C\\)', 'C is a constant. What is its derivative?']] },
     { id: 'slope', choice: 'So the slope at any point \\((x, y)\\) of any of these curves is…', right: 'a', opts: [['a', '\\(\\dfrac{3x^2}{2y}\\)', 'Its slope field is on the graph now. Every curve in the family follows it.'], ['b', '\\(\\dfrac{2y}{3x^2}\\)', 'Divide both sides by 2y.'], ['c', '\\(\\dfrac{3x^2}{2y} + C\\)', 'C disappeared when you differentiated.']] },
     { id: 'where', optional: true, text: 'If you have time: one equation, \\(y\' = \\frac{3x^2}{2y}\\), describes the whole family. Where did \\(C\\) go, and what would someone need to tell you to get it back?', model: 'C disappeared when we differentiated, because the derivative of a constant is 0. One point on the curve is enough to get it back: put its x and y into \\(y^2 = x^3 + C\\).' } ],
     hints: [['diff', 'The derivative of \\(y^2\\) with respect to x is not 2y. Think of y as an unknown function of x inside the square.'], ['slope', 'Solve your last line for \\(dy/dx\\).']] },
-  { id: 'back', role: 'guide', title: 'Now go backward', scene: 'back', items: [
-    { html: '<p>Someone else started with a family of curves, <b>(something with y) = (something with x) + C</b>. They differentiated, solved for the slope, and got</p>\\[y\' = -\\frac{4x}{y}.\\]<p>They lost the curves. Get them back.</p>' },
+  { id: 'back', role: 'guide', title: 'Separate and undo', scene: 'back', items: [
+    { html: '<p>Someone else started with a family of curves, <b>(something with y) = (something with x) + C</b>. They differentiated, solved for the slope, and got</p>\\[y\' = -\\frac{4x}{y}.\\]<p>They lost the curves. Separate the variables to get them back.</p>' },
     undoer('undo1', 'What was the family? Type each side, such as y^3 or 5x^2.', ['y^2/2', '-2x^2'], true, 'Your curves follow the field. They are ellipses. Any multiple of your equation gives the same family.', 'Multiply both sides by y: \\(y\\,y\' = -4x\\). Undo each side: \\(\\tfrac12 y^2 = -2x^2 + C\\). These are ellipses.'),
-    { id: 'method', text: 'Write the steps of your method, so that someone else could use them on another equation. What do you do first?', model: 'Get everything with y on the side with \\(y\'\\) and everything with x on the other side. Then find an antiderivative of each side. On the y side, the \\(y\'\\) is the extra factor that the chain rule put there, so it goes away.' } ],
-    hints: [['undo1', 'Look at the previous step. Just before the slope was solved for, the line was \\(2y\\,y\' = 3x^2\\). Make this equation look like that.'], ['undo1', 'Multiply both sides by y. Now \\(y\\,y\' = -4x\\). What was differentiated to give the left side?']] },
-  { id: 'sort', role: 'conjecture', title: 'Does it always work?', scene: 'sort', items: [
-    { html: '<p>Your method needs every y on one side, with \\(y\'\\), and every x on the other. Here are four equations and their slope fields.</p>' }, sorter,
-    { id: 'test', text: 'You get a new equation, \\(y\' =\\) some expression. How can you tell whether your method will work on it?', model: 'It works when the expression can be factored as (something with only x) times (something with only y). Then you can divide by the y part. A sum such as x + y does not factor like that.' },
+    { id: 'method', text: 'Write the steps for a classmate who missed that lesson. Explain where the \\(y\'\\) goes when you undo the y side.', model: 'Get everything with y on the side with \\(y\'\\) and everything with x on the other side. Then find an antiderivative of each side. On the y side, the \\(y\'\\) is the extra factor that the chain rule put there, so it goes away.' } ],
+    hints: [['undo1', 'Get every y on the side with \\(y\'\\), and every x on the other side.'], ['undo1', 'Multiply both sides by y. Now \\(y\\,y\' = -4x\\). What was differentiated to give the left side?']] },
+  { id: 'sort', role: 'conjecture', title: 'Can you always separate?', scene: 'sort', items: [
+    { html: '<p>To separate, you need every y on one side, with \\(y\'\\), and every x on the other. Here are four equations and their slope fields.</p>' }, sorter,
+    { id: 'test', text: 'You get a new equation, \\(y\' =\\) some expression. How can you tell whether you can separate it?', model: 'It works when the expression can be factored as (something with only x) times (something with only y). Then you can divide by the y part. A sum such as x + y does not factor like that.' },
     { todo: 'If you have time: press <b>Show where the slope is 0</b>, next to the graph.', optional: true, done: lab => !!lab.w.zeros.seen },
     { id: 'flat', optional: true, text: 'If you have time: compare where the slope is 0 in the four fields. How does this show that it is impossible to factor \\(x + y\\) into (an x part) times (a y part)?', model: 'A product is 0 only where one of its factors is 0. A factor with only x is 0 on whole vertical lines, and a factor with only y is 0 on whole horizontal lines. For x + y the slope is 0 along a slanted line, so no product can match it. The same goes for the curve in the field of xy + 1.' } ],
     hints: [['sorted', 'Try to divide or multiply until each side has one letter. If you get stuck, look for a common factor.'], ['test', 'Look at the two that worked. What do their right sides have in common?'], ['flat', 'When is a product equal to 0?']] },
   { id: 'form', role: 'guide', title: 'Find the formula', scene: 'form', items: [
-    { html: '<p>Back to the walkers and \\(y\' = 2xy^2\\). Use your method from step 3.</p>' },
+    { html: '<p>Back to the walkers and \\(y\' = 2xy^2\\). Separate the variables, as you did in step 3.</p>' },
     undoer('undo2', 'What family does it come from?', ['-1/y', 'x^2'], false, '\\(\\dfrac{1}{y^2}\\,y\' = 2x\\), so \\(-\\dfrac1y = x^2 + C\\).'),
     { id: 'c', number: 'Write the family as \\(-\\dfrac1y = x^2 + C\\). One walker starts at \\((0, 1)\\). What is \\(C\\) for that walker?', answer: -1, fb: [[1, 'Put y = 1 into the left side: \\(-\\tfrac11\\). Watch the sign.'], [0, 'Put both x = 0 and y = 1 into the equation.']], sol: '\\(-\\tfrac11 = 0^2 + C\\), so \\(C = -1\\).', yes: 'One point was enough.' },
     solver('main', 'Now solve for y, using your C. The lab will draw your formula. If it is not a solution, red marks show places where its slope does not match the field.', 'Your curve starts at (0, 1) and follows the field.', '\\(-\\tfrac1y = x^2 - 1\\), so \\(y = \\dfrac{-1}{x^2 - 1} = \\dfrac{1}{1 - x^2}\\).') ],
@@ -120,7 +120,7 @@ const steps = [
     { todo: 'Slide C.', done: lab => lab.w.late.moved },
     { id: 'which', choice: 'For which \\(C\\) is the classmate’s curve a solution?', right: 'zero', opts: [['all', 'every C', 'Set C to 1 and look at the marks.'], ['zero', 'only C = 0', 'For every other C the curve cuts across the field somewhere.'], ['two', 'C = 0 and C = 2', 'At C = 2 the slopes match at x = 1. What about x = 2?'], ['none', 'none', 'Try C = 0.']] },
     { id: 'why', text: 'Why does it matter when you write the \\(+\\,C\\)?', model: 'C appears when you find the antiderivatives. Solving for y then changes everything on that side, so C ends up inside: \\(y = -\\dfrac{1}{x^2 + C}\\). Adding C at the end slides the curve up or down instead. Here the slopes depend on height, so a solution that has been moved up is no longer a solution.' } ],
-    hints: ['A solution has to match the field at every point, not only at one.'] },
+    hints: [['which', 'A solution has to match the field at every point, not only at one.']] },
   { id: 'gone', role: 'stress', title: 'What happens at x = 2?', scene: 'gone', items: [
     { html: '<p>You have a formula for the walker who starts at (0, 1): \\(y = \\dfrac{1}{1 - x^2}\\).</p>' },
     { id: 'at2', number: 'What does the formula give at \\(x = 2\\)?', answer: -1 / 3, fb: [[1 / 3, 'Check the sign of 1 − 4.']], sol: '\\(\\dfrac{1}{1 - 4} = -\\dfrac13\\)' },
@@ -129,7 +129,7 @@ const steps = [
     { html: () => table(['x', 'Height'], [.9, .99, .999].map(x => [fmt(x, 3), fixed(path(1)(x), 2)])) },
     { id: 'tell', text: 'What happened to this walker? The formula gives −1/3 at \\(x = 2\\). What does that number have to do with this walker?', model: 'The path climbs without bound as x gets close to 1, so the walker never gets as far as x = 1. The formula also has values beyond x = 1, but those points are on a separate piece of the graph. No path from (0, 1) leads there.' },
     { id: 'int', choice: 'On what interval does this walker’s solution exist?', right: 'mid', opts: [['mid', '\\(-1 < x < 1\\)', 'It is the longest interval around the starting point where the formula has no break.'], ['all', 'all x', 'The formula has no value at x = 1 or x = −1.'], ['not', 'all x except 1 and −1', 'That is the domain of the formula. The walker’s path is one unbroken piece through (0, 1).'], ['left', '\\(x < 1\\)', 'Follow the path to the left as well.']] } ],
-    hints: ['A solution curve is one connected path through the starting point.'] },
+    hints: [['int', 'A solution curve is one connected path through the starting point.']] },
   { id: 'rest', role: 'stress', title: 'The other two walkers', scene: 'rest', items: [
     { html: '<p>Same equation, same family: \\(-\\dfrac1y = x^2 + C\\).</p>' },
     solver('neg', 'Find the formula for the walker who starts at \\((0, -1)\\).', 'Only C changed, from −1 to 1.', '\\(-\\tfrac{1}{-1} = 0 + C\\), so C = 1 and \\(y = -\\dfrac{1}{x^2 + 1}\\).'),
@@ -141,7 +141,7 @@ const steps = [
     { id: 'span', optional: true, choice: 'If you have time: drag the start. Which starting heights give a path that covers every \\(x\\)?', right: 'le', opts: [['le', '0 and below', 'A start at k > 0 has the path \\(k/(1 - kx^2)\\), which ends at \\(x = \\pm 1/\\sqrt{k}\\).'], ['lt', 'only below 0', 'What about 0 itself?'], ['small', 'any height close enough to 0', 'Try 0.05. Its path runs off the sides of the graph, but read the interval below the graph.']] } ],
     hints: [['neg', 'Put x = 0 and y = −1 into −1/y = x² + C.'], ['zero', 'What is the slope at (0, 0)? What is the slope a little to the right?'], ['line', 'Which step does something that is not allowed when y = 0?']] },
   { id: 'name', role: 'formalize', title: 'Give these things names', scene: 'hand', items: [
-    { html: lab => '<p>Your test for whether the method works:</p>' + quote(lab, 'test', 'You have not written one yet. It is in step 4.') },
+    { html: lab => '<p>Your test for whether an equation can be separated:</p>' + quote(lab, 'test', 'You have not written one yet. It is in step 4.') },
     { idea: true, html: '<h3>Separable equation</h3><p>An equation that can be written \\(y\' = g(x)\\,f(y)\\): a function of x times a function of y.</p><p><span class="kind der">Derived from the chain rule:</span> where \\(f(y) \\ne 0\\), \\[\\frac{1}{f(y)}\\,\\frac{dy}{dx} = g(x)\\] gives \\[\\int \\frac{1}{f(y)}\\,dy = \\int g(x)\\,dx.\\] Write \\(+\\,C\\) here, before solving for y.</p>' },
     { idea: true, html: '<h3>General and particular solutions</h3><p>The <b>general solution</b> is the family with C in it, together with any constant solutions that dividing lost. An initial condition picks out one <b>particular solution</b>. It lives on one interval that contains the starting x, with no breaks.</p>' },
     { idea: true, html: '<h3>Constant solutions</h3><p>If \\(f(k) = 0\\), then \\(y = k\\) is a solution, and dividing by \\(f(y)\\) can lose it. Look for these first.</p>' },

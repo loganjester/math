@@ -87,11 +87,12 @@ Eight AI agents played the labs through the screen only, two per kind of student
 
 ## Browser tests
 
-All nine pass (2026-12-29): `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`, `saving`, `guidance`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
+All ten pass (2026-12-29): `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`, `saving`, `guidance`, `canvas`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
 
 ## Not tested
 
 - Students. All timings are estimates.
+- The real Canvas. `canvas.mjs` uses a stand-in page on another address.
 - A real phone, tablet, projector or screen reader, and browsers other than Chromium.
 
 ## Live site

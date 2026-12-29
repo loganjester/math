@@ -132,8 +132,8 @@ label.f input[type=text]{width:7.5em}
 .idea>:last-child{margin-bottom:0}
 .kind{font-weight:700}
 .kind.obs{color:var(--ochre)}.kind.der{color:var(--primary)}.kind.thm{color:var(--teal)}
-.hints{border-top:1px solid var(--line-soft);padding-top:10px;margin-top:22px}
-.hints ol{margin:8px 0 0;padding-left:1.3em}
+.hints{margin-top:12px}
+.hints ol{margin:0 0 8px;padding-left:1.3em}
 .hints li{margin-bottom:8px}
 .quote{border-radius:8px;background:var(--panel-low);padding:8px 12px;font-style:italic;overflow-wrap:anywhere}
 .tw{overflow-x:auto;margin:0 0 12px}

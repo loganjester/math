@@ -70,7 +70,7 @@ const sketcher = { id: 'sketched', need: 'press “Check my curve”', label: 'M
 
 /* ---- panel pieces ---- */
 const flagTable = { mount: (n, lab) => () => { const L = F(lab).list; n.innerHTML = L.length ? table(['x', 'y', 'Slope'], L.map(([x, y]) => [fmt(x, 1), fmt(y, 1), fmt(f(x, y), 1)])) : ''; }, done: () => true, label: 'My flags (x, y): slope', record: lab => F(lab).list.map(([x, y]) => `(${fmt(x, 1)}, ${fmt(y, 1)}): ${fmt(f(x, y), 1)}`).join('\n') };
-const ruleForm = { need: 'type a rule and press “Try this rule”', label: 'My rule', record: lab => RU(lab).tries.map(t => 'slope = ' + t).join('\n') + (ruled(lab) ? '\nThe last rule passed every test' : '') + (RU(lab).caught ? '\nThe lab planted a flag that broke one rule' : '') + (F(lab).extra ? `\nAsked for ${F(lab).extra} extra flags` : ''), done: lab => RU(lab).from != null && fits(lab).every(Boolean),
+const ruleForm = { id: 'ruled', need: 'type a rule and press “Try this rule”', label: 'My rule', record: lab => RU(lab).tries.map(t => 'slope = ' + t).join('\n') + (ruled(lab) ? '\nThe last rule passed every test' : '') + (RU(lab).caught ? '\nThe lab planted a flag that broke one rule' : '') + (F(lab).extra ? `\nAsked for ${F(lab).extra} extra flags` : ''), done: lab => RU(lab).from != null && fits(lab).every(Boolean),
   mount(node, lab) { const r = RU(lab), inp = el('input', { type: 'text', value: r.t, placeholder: '?', style: 'width:10em', 'aria-label': 'Rule for the slope', autocomplete: 'off', spellcheck: 'false', onkeydown: e => e.key === 'Enter' && set() }), msg = el('div', { class: 'say', 'aria-live': 'polite' });
     const set = () => { try { rule(inp.value); } catch (e) { msg.className = 'say no'; msg.textContent = e.message + ' Use x, y and numbers.'; return; } if (r.from != null && inp.value.trim() === r.t) return; r.t = inp.value.trim(); r.from = F(lab).list.length; r.tries.push(r.t); scene.spot(); lab.changed(); };
     node.append(el('div', { class: 'row' }, el('label', { class: 'f' }, 'slope =', inp), el('button', { class: 'btn primary', onclick: set }, 'Try this rule')), msg);
@@ -98,14 +98,14 @@ const steps = [
     { id: 'spread', choice: 'By \\(x = 5\\), the three will be…', opts: [['same', 'still about a tenth apart'], ['close', 'closer together'], ['far', 'a little farther apart'], ['very', 'very far apart']] } ] },
   { id: 'flags', role: 'explore', title: 'Spend your flags', scene: 'flags', items: [
     { html: `<p>You have 12 flags. A flag measures the slope where you plant it. Click the plane or drag the dot to choose a place. Then press <b>Plant a flag</b>. The dot moves on by itself, ready for the next one.</p><p>Look for a pattern in the slopes. Keep at least two flags for later.</p>` },
-    { todo: 'Plant at least 5 flags.', done: lab => F(lab).list.length >= 5 }, flagTable,
+    { id: 'plant', todo: 'Plant at least 5 flags.', done: lab => F(lab).list.length >= 5 }, flagTable,
     { id: 'notice', text: 'What do you notice about the slopes?' } ],
-    hints: ['Plant two flags side by side, at the same height. What changed?', 'Now plant two, one above the other. What changed?'] },
+    hints: [['plant', 'Plant two flags side by side, at the same height. What changed?'], ['plant', 'Now plant two, one above the other. What changed?']] },
   { id: 'rule', role: 'conjecture', title: 'What sets the slopes?', scene: 'rule', items: [
     { html: '<p>One rule gives the slope at every point. Write it using \\(x\\) and \\(y\\).</p>' }, ruleForm,
     { todo: lab => `Test your rule: plant 2 new flags at points where it might fail. (${Math.min(2, Math.max(0, fresh(lab)))} of 2)`, done: ruled }, flagTable,
     { id: 'sure', choice: 'Your rule passed every test. Does that prove it is the rule everywhere?', right: 'no', opts: [['yes', 'Yes', 'You checked a handful of points out of infinitely many. What could still go wrong?'], ['no', 'No, but it is good evidence', 'Tests can only fail to break a rule. (This one does hold: \\(y\' = x + y\\).)']] } ],
-    hints: ['Look at flags on the x-axis, where y = 0. How does the slope compare with x?', 'Now flags on the y-axis, where x = 0.', 'Put those two patterns together and check a flag that is on neither axis.'] },
+    hints: [['ruled', 'Look at flags on the x-axis, where y = 0. How does the slope compare with x?'], ['ruled', 'Now flags on the y-axis, where x = 0.'], ['ruled', 'Put those two patterns together and check a flag that is on neither axis.']] },
   { id: 'lines', role: 'guide', title: 'No more flags needed', scene: 'lines', items: [
     { html: '<p>The rule is \\(y\' = x + y\\). An equation like this, relating a function to its own derivative, is a <b>differential equation</b>. Now you can find slopes without planting anything.</p><p>When you draw a line, the short marks on it show the slope at those points.</p>' },
     lineForm('two', 'Write the equation of a line where the slope from the rule is 2 at <b>every</b> point.', L => { const a = along(L); return a ? [false, a] : Math.abs(L.lo - 2) > 1e-9 ? [false, `Every slope on that line is ${fmt(L.lo, 2)}. Close idea, but it should be 2.`] : [true, 'Every mark on that line has slope 2.']; }),
@@ -138,7 +138,7 @@ const steps = [
     { todo: 'Send the walkers.', done: lab => lab.w.lev.sent }, { todo: 'Drag the dot to try other starts.', done: lab => !!lab.w.lev.moved },
     { id: 'heights', number: 'At which two heights does a walker never move up or down?', fields: [{ label: 'lower', answer: 0 }, { label: 'upper', answer: 2 }], fb: [[1, 'At height 1 the slope is ½.']], sol: 'The slope is 0 when y = 0 and when y = 2.' },
     { id: 'eq', text: 'How could you have found those two heights from the equation alone? What makes them different from each other?', model: 'Set the slope to zero: \\(y(2 - y) = 0\\) gives y = 0 and y = 2. Constant solutions like these are called <b>equilibrium solutions</b>. Nearby walkers move toward 2 and away from 0.' } ],
-    hints: ['Where are the marks flat?', 'Between those two heights, are the slopes positive or negative? Above 2? Below 0?'] },
+    hints: [['heights', 'Where are the marks flat?'], ['eq', 'Between those two heights, are the slopes positive or negative? Above 2? Below 0?']] },
   { id: 'match', role: 'transfer', title: 'Match the fields', scene: 'match', items: [
     { html: '<p>Four fields, four equations. In each picture, find one thing that tells you which equation it is. You should need very little arithmetic.</p>' }, matcher,
     { id: 'feature', text: 'Pick one of the fields, A to D, and write about it. What do you see there that fits only one of the four equations?', model: 'Good features: marks that match along whole rows (the slope depends only on y), marks that match down whole columns (only on x), places where the marks are flat, and places where they are vertical.' } ],

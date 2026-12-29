@@ -37,7 +37,7 @@ Dates, meeting lengths, topics and homework are from the teacher's one-page summ
 | 27 | Fri Feb 26 | 75 | REVIEW for TEST 4 | REVIEW for TEST 4 | – |
 | 28 | Mon Mar 1 | 80 | Test 4: Cumulative Final Exam | Enjoy the break! | – |
 
-Lesson 16 is labeled "PART 2"; no Part 1 appears on the summary. No classes on January 18, February 1 or February 15. The Lesson 13 and 14 homework entries look swapped (HW 11 on the review day, "Review for Test 2" on the test day), which may be intended.
+Lesson 16 is labeled "PART 2"; the teacher confirmed that students can separate variables by then. No classes on January 18, February 1 or February 15. The Lesson 13 and 14 homework entries look swapped (HW 11 on the review day, "Review for Test 2" on the test day), which may be intended.
 
 ## Alignment
 

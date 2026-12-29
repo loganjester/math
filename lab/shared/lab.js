@@ -37,9 +37,9 @@ export function readCopy(t, def, blank) { let f; try { f = JSON.parse(t); } catc
 
 /**
  * def = { id, version, title, when, scene(stage, lab) -> { enter(step), refresh?() }, steps: [step] }
- * step = { id, role, title, optional?, items: [item], hints?: [html] }
+ * step = { id, role, title, optional?, items: [item], hints?: [[item id, html]] }
  * Items appear one after another: an item stays hidden until every earlier item in the step is done.
- * A hint may be [item id, html]: it is offered only while that item is on screen and not finished.
+ * A hint is [item id, html]. It sits under that item, and is offered only until the item is finished.
  *   { html }                     text, or a function (lab) => html, redrawn on every change
  *   { id, choice: q, opts: [[key, label, feedback?]], right?, sol? }   no `right` = a prediction: locks, never graded
  *   { id, number: q, fields?: [{label, answer, tol, x?: true if it may contain x}], answer?, tol?, fb?: [[value | (v)=>bool, html]], sol?, unit? }   no answer = prediction
@@ -49,7 +49,7 @@ export function readCopy(t, def, blank) { let f; try { f = JSON.parse(t); } catc
  * Any item may have when: lab => bool. `idea: true` on an html item copies it to My work.
  */
 export function createLab(def) {
-  const qs = new URLSearchParams(location.search), present = qs.has('present'), open = present || qs.has('open');
+  const qs = new URLSearchParams(location.search), framed = window.top !== window, present = qs.has('present'), open = present || qs.has('open');
   const KEY = `lab:${def.id}:v${def.version}${present ? ':present' : open ? ':open' : ''}`, root = document.documentElement;
   let work, canSave = true, wiped = false; const blank = () => ({ step: 0, reached: 0, a: {}, w: {}, hints: {}, skip: {}, name: '' });
   try { work = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); localStorage.setItem(KEY + ':t', '1'); localStorage.removeItem(KEY + ':t'); } catch { work = blank(); canSave = false; }
@@ -70,7 +70,9 @@ export function createLab(def) {
     changed() { save(); refresh(); }, say(t) { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 30); },
     go, get step() { return steps[work.step]; }
   };
-  const isDone = i => { if (i.html != null || i.optional) return true; if (i.when && !i.when(lab)) return true; if (i.done) return !!i.done(lab); return ['locked', 'right', 'shown', 'saved'].includes(work.a[i.id]?.s); };
+  /** The student has dealt with this item. An optional one can be unanswered and still not hold up the step (isDone). */
+  const answered = i => i.done ? !!i.done(lab) : ['locked', 'right', 'shown', 'saved'].includes(work.a[i.id]?.s);
+  const isDone = i => i.html != null || !!i.optional || !!(i.when && !i.when(lab)) || answered(i);
   const stepDone = s => s.items.every(isDone);
 
   /* ---- frame ---- */
@@ -83,28 +85,29 @@ export function createLab(def) {
   const more1 = el('button', { class: 'btn', onclick: () => { peek[lab.step.id] = (peek[lab.step.id] || 0) + 1; refresh(); } }, 'Show next part'), peek = {};
   const notice = el('p', { class: 'notice', hidden: canSave }, 'This browser is not saving your work. Download it from My work before you close the page.');
   const left = el('button', { class: 'left', hidden: true, onclick: () => { const k = undone(); if (!k) return; k.node.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); k.node.querySelector('input:not([disabled]):not([readonly]),textarea:not([readonly]),select,button:not([hidden]):not([disabled])')?.focus({ preventScroll: true }); } });
-  const undone = () => live_items.find(k => !k.node.hidden && !isDone(k.i) && !k.i.optional) || live_items.find(k => !k.node.hidden && k.i.optional && k.i.id && !work.a[k.i.id]?.s);
+  const undone = () => live_items.find(k => !k.node.hidden && !isDone(k.i) && !k.i.optional) || live_items.find(k => !k.node.hidden && k.i.optional && !answered(k.i));
   /** Says what is still to do in this step, so a gray Next button is never a mystery. */
   function sayLeft() { const k = open ? null : undone(), i = k?.i; left.hidden = !k; if (!k) return; const a = i.id && work.a[i.id], part = i.fields || i.number ? a?.d?.some(x => x.trim()) : i.choice ? a?.v : a?.d?.trim();
     left.textContent = 'To do: ' + (i.todo ? 'the task marked with an empty circle' : i.choice || i.number ? part && !a?.s ? `press “${(i.choice ? i.right == null : (i.fields || [i]).every(f => f.answer == null)) ? 'Lock in my prediction' : 'Check'}”` : (i.choice ? 'choose an answer' : 'fill in your answer') + (i.optional ? ' (optional)' : '') : i.text ? (part ? 'press “Save”' : 'write your answer, then press “Save”') + (i.optional ? ' (optional)' : '') : (typeof i.need === 'function' ? i.need() : i.need) || 'finish the question above'); }
-  const saved = el('p', { class: 'saved', hidden: true }, 'Your work saves by itself on this device. To move it or turn it in, open My work.');
+  const saved = el('p', { class: 'saved', hidden: true }, framed ? 'Your work saves by itself in this browser. If you stop before you finish, open My work and save a copy, to be safe.' : 'Your work saves by itself on this device. To move it or turn it in, open My work.');
+  const full = framed && document.fullscreenEnabled ? el('button', { class: 'btn', onclick: () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen().catch(() => {}) }, 'Full screen') : null; if (full) document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
   const themeB = el('button', { class: 'btn icon', onclick: () => { const d = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; root.dataset.theme = d ? 'light' : 'dark'; try { localStorage.setItem('lab-theme', root.dataset.theme); } catch {} }, 'aria-label': 'Switch between light and dark' }, '◐');
   const workB = el('button', { class: 'btn', onclick: () => showWork(!document.body.classList.contains('at-work')) }, 'My work');
   const workEl = el('main', { id: 'work' });
-  document.body.append(el('div', { id: 'lab' }, el('header', { class: 'bar' }, el('h1', {}, def.title), el('span', { class: 'when' }, def.when), el('span', { class: 'sp' }), workB, themeB), stage,
+  document.body.append(el('div', { id: 'lab' }, el('header', { class: 'bar' }, el('h1', {}, def.title), el('span', { class: 'when' }, def.when), el('span', { class: 'sp' }), full, workB, themeB), stage,
     el('section', { class: 'panel', 'aria-label': 'Steps and questions' }, nav, scroll, saved, left, notice, el('div', { class: 'foot' }, back, el('span', { class: 'sp' }), more1, skip, next))), workEl, live);
   if (open) work.reached = steps.length - 1;
   steps.forEach((s, n) => nav.append(el('li', {}, el('button', { onclick: () => go(n) }))));
 
-  const scene = def.scene(stage, lab); let live_items = [], hintsNow = null;
+  const scene = def.scene(stage, lab); let live_items = [];
 
   /* ---- one step ---- */
   function go(n, quiet) {
     n = Math.max(0, Math.min(steps.length - 1, n)); work.step = n; work.reached = Math.max(work.reached, n); save(); showWork(false, true);
     const s = steps[n]; scroll.replaceChildren(); live_items = [];
     const h2 = el('h2', { tabindex: -1 }, s.title); scroll.append(el('div', { class: 'role' }, ROLE[s.role], el('span', { class: 'n' }, `Step ${n + 1} of ${steps.length}${s.optional ? ', optional' : ''}`)), h2);
-    s.items.forEach(i => { const node = el('div', { class: 'item' }); scroll.append(node); live_items.push({ i, node, refresh: mount(i, node) }); });
-    hintsNow = s.hints ? hintBox(s) : null; if (hintsNow) scroll.append(hintsNow); typeset(scroll); scene.enter?.(s); refresh();
+    s.items.forEach(i => { const node = el('div', { class: 'item' }); scroll.append(node); const refresh = mount(i, node), hints = i.id && s.hints?.some(h => h[0] === i.id) ? hintBox(s, i) : null; if (hints) node.append(hints); live_items.push({ i, node, refresh, hints }); });
+    typeset(scroll); scene.enter?.(s); refresh();
     saved.hidden = n > 0 || present || !canSave;
     if (!quiet) { h2.focus({ preventScroll: true }); scroll.scrollTop = 0; if (matchMedia('(max-width:860px)').matches) scrollTo(0, 0); }
     if (!present || quiet) history.replaceState(null, '', '#' + (n + 1));
@@ -115,13 +118,12 @@ export function createLab(def) {
     more1.hidden = !open || !waiting;
     const s = lab.step, ok = stepDone(s); if (ok) delete work.skip[s.id]; next.textContent = work.step === steps.length - 1 ? 'See my work' : 'Next'; next.disabled = !ok && !open && !s.optional; skip.hidden = !next.disabled; back.disabled = work.step === 0;
     [...nav.querySelectorAll('button')].forEach((b, k) => { const t = steps[k], can = k <= work.reached; b.disabled = !can; b.className = can && k < work.reached + 1 && stepDone(t) ? 'done' : work.skip[t.id] ? 'skip' : ''; b.setAttribute('aria-label', `Step ${k + 1}${can ? ': ' + t.title + (stepDone(t) ? ', done' : work.skip[t.id] ? ', skipped' : '') : ', not open yet'}`); k === work.step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
-    scene.refresh?.(s); sayLeft(); hintsNow?.redraw();
+    scene.refresh?.(s); sayLeft(); live_items.forEach(k => k.hints?.redraw());
   }
-  function hintBox(s) {
-    const box = el('div', { class: 'hints' }), H = s.hints.map(h => Array.isArray(h) ? { id: h[0], h: h[1] } : { h }); let last;
-    const seen = () => { const v = work.hints[s.id]; return Array.isArray(v) ? v : []; }, now = h => { if (!h.id) return true; const k = live_items.find(x => x.i.id === h.id); return !!k && !k.node.hidden && !isDone(k.i); };
-    const draw = () => { const S = seen(), L = H.map((h, n) => n).filter(n => now(H[n])), shown = L.filter(n => S.includes(n)), more = L.filter(n => !S.includes(n)), key = shown + '|' + more; if (key === last) return; last = key; box.replaceChildren();
-      if (more.length) box.append(el('button', { class: 'btn', onclick: () => { work.hints[s.id] = [...S, more[0]]; save(); draw(); } }, shown.length ? 'Another hint' : 'Give me a hint')); if (shown.length) box.append(typeset(el('ol', {}, ...shown.map(n => el('li', { html: H[n].h }))))); };
+  function hintBox(s, i) {
+    const box = el('div', { class: 'hints' }), mine = s.hints.map((h, n) => n).filter(n => s.hints[n][0] === i.id); let last;
+    const draw = () => { const S = Array.isArray(work.hints[s.id]) ? work.hints[s.id] : [], L = answered(i) ? [] : mine, shown = L.filter(n => S.includes(n)), more = L.filter(n => !S.includes(n)), key = shown + '|' + more; if (key === last) return; last = key; box.hidden = !L.length; box.replaceChildren();
+      if (shown.length) box.append(typeset(el('ol', {}, ...shown.map(n => el('li', { html: s.hints[n][1] }))))); if (more.length) box.append(el('button', { class: 'btn', onclick: () => { work.hints[s.id] = [...S, more[0]]; save(); draw(); box.querySelector('button')?.focus({ preventScroll: true }); } }, shown.length ? 'Another hint' : 'Give me a hint')); };
     box.redraw = draw; return box; }
 
   /* ---- items ---- */
@@ -171,27 +173,36 @@ export function createLab(def) {
       const a = i.id && work.a[i.id]; if (!a || i.html != null || i.todo) continue; const q = i.choice || i.number || i.text; if (!q || !a.s) continue; const A = i.fields ? i.fields.map((f, k) => `${toText(f.label)}: ${a.v[k]}`).join('; ') : lab.recall(i.id);
       const first = i.choice && a.first != null ? { ...a, first: toText(i.opts.find(o => o[0] === a.first)?.[1] ?? '') } : a; out.push({ q, a: A + (a.more ? `\nSecond thought: ${a.more}` : ''), m: [STAT[a.s]?.(first), a.s === 'shown' ? toText(i.sol || '') : ''].filter(Boolean).join('. ') }); }
     const h = work.hints[s.id]?.length; if (h) out.push({ m: `Hints opened: ${h} of ${s.hints.length}` }); if (work.skip[s.id]) out.push({ m: 'Moved on before finishing this step.' }); return out; }
-  const swap = el('div', { class: 'say', 'aria-live': 'polite' }), file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, 'aria-label': 'Saved copy', onchange: async () => { const f = file.files[0]; file.value = ''; if (!f) return; let w; try { w = readCopy(await f.text(), def, blank()); } catch (e) { swap.className = 'say no'; swap.textContent = e.message; return; }
-    const load = () => { try { localStorage.setItem(KEY, JSON.stringify(w)); } catch { swap.className = 'say no'; swap.textContent = 'This browser would not save that copy.'; return; } clearTimeout(timer); wiped = true; history.replaceState(null, '', location.pathname + location.search + '#' + (w.step + 1)); location.reload(); };
-    if (!Object.keys(work.a).length && !work.reached) return load(); const stay = el('button', { class: 'btn', onclick: () => { swap.className = 'say'; swap.textContent = ''; } }, 'Keep the work I have here');
-    swap.className = 'say no'; swap.replaceChildren(el('p', {}, `The copy${w.name ? ` belongs to ${w.name} and` : ''} stops at step ${w.reached + 1}. Opening it replaces the work on this page.`), el('div', { class: 'row' }, el('button', { class: 'btn primary', onclick: load }, 'Replace with the copy'), stay)); stay.focus(); } });
+  const swap = el('div', { class: 'say swap', 'aria-live': 'polite' }), file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, 'aria-label': 'Saved copy', onchange: async () => { const f = file.files[0]; file.value = ''; if (!f) return; let w; try { w = readCopy(await f.text(), def, blank()); } catch (e) { swap.className = 'say swap no'; swap.textContent = e.message; return; }
+    const load = () => { try { localStorage.setItem(KEY, JSON.stringify(w)); } catch { swap.className = 'say swap no'; swap.textContent = 'This browser would not save that copy.'; return; } clearTimeout(timer); wiped = true; history.replaceState(null, '', location.pathname + location.search + '#' + (w.step + 1)); location.reload(); };
+    if (!Object.keys(work.a).length && !work.reached) return load(); const stay = el('button', { class: 'btn', onclick: () => { swap.className = 'say swap'; swap.textContent = ''; } }, 'Keep the work I have here');
+    swap.className = 'say swap no'; swap.replaceChildren(el('p', {}, `The copy${w.name ? ` belongs to ${w.name} and` : ''} stops at step ${w.reached + 1}. Opening it replaces the work on this page.`), el('div', { class: 'row' }, el('button', { class: 'btn primary', onclick: load }, 'Replace with the copy'), stay)); stay.focus(); } });
   const give = (text, type, ext) => { const u = URL.createObjectURL(new Blob([text], { type })), a = el('a', { href: u, download: `${def.id}${work.name.trim() ? '-' + work.name.trim().replace(/[^\p{L}\p{N}]+/gu, '-') : ''}.${ext}` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1e4); };
-  const saveCopy = () => { give(JSON.stringify({ app: 'calculus-discovery-lab', lab: def.id, version: def.version, title: def.title, work }), 'application/json', 'json'); swap.className = 'say'; swap.textContent = 'Copy saved to your downloads. Open it from this lab, on any device.'; };
+  const saveCopy = () => { give(JSON.stringify({ app: 'calculus-discovery-lab', lab: def.id, version: def.version, title: def.title, work }), 'application/json', 'json'); swap.className = 'say swap'; swap.textContent = 'Copy saved to your downloads. Open it from this lab, on any device.'; };
   function showWork(on, quiet) {
     document.body.classList.toggle('at-work', on); workB.textContent = on ? 'Back to the lab' : 'My work'; if (!on) { if (!quiet) go(work.step, true); return; }
     const name = el('input', { type: 'text', class: 'name', id: 'who', value: work.name, oninput: () => { work.name = name.value; save(); } });
     const reset = el('button', { class: 'btn danger', onclick: () => { if (!reset.classList.contains('armed')) { reset.classList.add('armed'); reset.textContent = 'Click again to erase everything'; setTimeout(() => { reset.classList.remove('armed'); reset.textContent = 'Start over'; }, 4000); return; } wiped = true; try { localStorage.removeItem(KEY); } catch {} location.hash = ''; location.reload(); } }, 'Start over');
     workEl.replaceChildren(el('h2', {}, 'My work'), el('p', {}, `${def.title}${/[?!.]$/.test(def.title) ? '' : '.'} ${def.when}`), el('div', { class: 'row' }, el('label', { class: 'f', for: 'who' }, 'Name', name)),
-      el('section', { class: 'noprint keep' }, el('h3', {}, 'Turn it in'), el('p', {}, 'Type your name above first. Then make a PDF or a text file, and turn it in the way your teacher asks.'),
-        el('div', { class: 'tools' }, el('button', { class: 'btn primary', onclick: () => print() }, 'Print or save as PDF'), el('button', { class: 'btn', onclick: download }, 'Download as text')),
-        el('h3', {}, 'Finish it later'), el('p', {}, canSave ? 'On this device, in this browser: close the page and come back. Your work will be here. In a private window, or on a device you share, save a copy too.' : 'This browser is not saving your work. Turn it in or print it before you close the page.'),
+      el('section', { class: 'noprint keep' }, el('h3', {}, 'Turn it in'), el('p', {}, 'Type your name above. Press “Copy my work.” Then go to the assignment in Canvas, start your submission, choose Text Entry, paste, and submit.'),
+        el('div', { class: 'tools' }, el('button', { class: 'btn primary', onclick: copyWork }, 'Copy my work'), el('button', { class: 'btn', onclick: () => print() }, 'Print or save as PDF'), el('button', { class: 'btn', onclick: download }, 'Download as text')), copied,
+        el('h3', {}, 'Finish it later'), el('p', {}, canSave ? framed ? 'Come back to this page in the same browser, and your work should be here. Some browsers, such as Safari, erase it when you quit, so save a copy too.' : 'On this device, in this browser: close the page and come back. Your work will be here. In a private window, or on a device you share, save a copy too.' : 'This browser is not saving your work. Turn it in or print it before you close the page.'),
         canSave ? el('p', {}, 'On another device: save a copy, move the file there, open this lab, and choose “Open a saved copy”.') : null,
         el('div', { class: 'tools' }, el('button', { class: 'btn', onclick: saveCopy }, 'Save a copy'), canSave ? el('button', { class: 'btn', onclick: () => file.click() }, 'Open a saved copy') : null, file, reset), swap));
     steps.slice(0, work.reached + 1).forEach((s, n) => { const E = entries(s); if (!E.length) return; workEl.append(el('h3', {}, `${n + 1}. ${s.title}`), ...E.map(e => e.idea ? el('div', { class: 'idea', html: e.idea }) : el('div', { class: 'entry' }, e.q ? el('p', { class: 'q', html: e.q }) : null, e.a ? el('p', { class: 'a' }, e.a) : null, e.m ? el('p', { class: 'm' }, e.m) : null))); });
     typeset(workEl); scrollTo(0, 0); workEl.querySelector('h2').tabIndex = -1; workEl.querySelector('h2').focus({ preventScroll: true });
   }
-  function download() { const L = [def.title, def.when, 'Name: ' + (work.name || ''), '']; steps.slice(0, work.reached + 1).forEach((s, n) => { const E = entries(s); if (!E.length) return; L.push('', `${n + 1}. ${s.title.toUpperCase()}`); E.forEach(e => { if (e.idea) L.push('', 'Key idea: ' + toText(e.idea)); else { L.push(''); if (e.q) L.push(toText(e.q)); if (e.a) L.push('  > ' + e.a.replace(/\n/g, '\n  > ')); if (e.m) L.push('  (' + e.m + ')'); } }); });
-    give(L.join('\r\n'), 'text/plain;charset=utf-8', 'txt'); }
+  /** My work as plain lines: [kind, text], where kind is h (heading), q (question), a (answer) or m (note). */
+  function lines() { const need = steps.filter(s => !s.optional), n = need.filter(s => steps.indexOf(s) <= work.reached && stepDone(s)).length, L = [['h', def.title], ['m', def.when], ['m', 'Name: ' + (work.name || '')], ['m', `Finished ${n} of ${need.length} required steps.`]];
+    steps.slice(0, work.reached + 1).forEach((s, n) => { const E = entries(s); if (!E.length) return; L.push(['h', `${n + 1}. ${s.title}`]); E.forEach(e => { if (e.idea) L.push(['m', 'Key idea: ' + toText(e.idea)]); else { if (e.q) L.push(['q', toText(e.q)]); if (e.a) L.push(['a', e.a]); if (e.m) L.push(['m', e.m]); } }); }); return L; }
+  const asText = () => lines().map(([k, t]) => k === 'h' ? '\r\n' + t.toUpperCase() : k === 'q' ? '\r\n' + t : k === 'a' ? '  > ' + t.replace(/\n/g, '\r\n  > ') : t).join('\r\n').trim();
+  const asHtml = () => lines().map(([k, t]) => { const h = esc(t).replace(/\n/g, '<br>'); return k === 'h' ? `<h3>${h}</h3>` : k === 'q' ? `<p><strong>${h}</strong></p>` : k === 'a' ? `<blockquote>${h}</blockquote>` : `<p>${h}</p>`; }).join('');
+  const copied = el('div', { class: 'say', 'aria-live': 'polite' });
+  /* The copy event works inside a Canvas page, where the newer clipboard call may be blocked. */
+  async function copyWork() { const text = asText(), html = asHtml(); let ok = false; const put = e => { e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', text); e.preventDefault(); e.stopImmediatePropagation(); ok = true; };
+    document.addEventListener('copy', put, true); try { ok = document.execCommand('copy') && ok; } catch { ok = false; } document.removeEventListener('copy', put, true); if (!ok) try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+    if (ok) { copied.className = 'say yes'; copied.textContent = 'Copied. In Canvas, start your submission, choose Text Entry, paste, and submit.'; } else { const t = el('textarea', { readonly: true, 'aria-label': 'My work as text' }); t.value = text; copied.className = 'say no'; copied.replaceChildren('This browser blocked copying. Select all of the text in this box and copy it.', t); t.focus(); t.select(); } }
+  function download() { give(asText(), 'text/plain;charset=utf-8', 'txt'); }
 
   const want = parseInt(location.hash.slice(1), 10); go(want >= 1 && (open || want - 1 <= work.reached) ? want - 1 : work.step, true);
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n >= 1 && n - 1 !== work.step && (open || n - 1 <= work.reached)) go(n - 1); });

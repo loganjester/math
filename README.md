@@ -71,12 +71,12 @@ A self-guided discovery lesson for AP Calculus BC (Lesson 8, Jan 6), for student
 | 6 · Deciding without computing | Comparison and the Basel staircase (optional, beyond the AP exam; previews the Integral Test) |
 | 7 · Gabriel's horn | Finite volume, infinite surface area |
 | 8 · Pitfall gallery | Ten mixed checkpoint problems |
-| My work | Everything the student did, with download, print-to-PDF and reset |
+| My work | Everything the student did, with copy for Canvas, download, print-to-PDF and reset |
 
 - Link straight to a station by adding its number to the address, e.g. `improper-integrals/#s3`.
 - Answers can be typed exactly (`pi/2`, `1/ln(2)`, `3+3*2^(1/3)`) or as decimals; `inf` means diverges.
-- Progress and writing save automatically, but only in each student's browser on that device; nothing is sent anywhere. Some browsers don't save data for pages embedded in another site, so link to this one in a new tab rather than embedding it in Canvas.
-- **Keeping notes:** the My work page (last item in the station list) collects every prediction, reflection and table-discussion note, plus (optionally) each check with the student's answer, whether it was correct, the worked solution once reached, and each station's key ideas (definitions, pitfalls, beauty callouts). Students can **download it as a text file** (math written out in plain symbols, e.g. `∫[1 to ∞] 1/x^2 dx`) or **print / save as PDF** (typeset math).
+- Progress and writing save automatically, but only in each student's browser on that device; nothing is sent anywhere. Inside a Canvas page, Safari erases saved work when the browser quits, so a link to its own tab is safer for work done over several days.
+- **Keeping notes:** the My work page (last item in the station list) collects every prediction, reflection and table-discussion note, plus (optionally) each check with the student's answer, whether it was correct, the worked solution once reached, and each station's key ideas (definitions, pitfalls, beauty callouts). Students can **copy it and paste it into Canvas**, **download it as a text file** (math written out in plain symbols, e.g. `∫[1 to ∞] 1/x^2 dx`) or **print / save as PDF** (typeset math).
 - **Reset everything:** only on the My work page. It asks for a second click, then erases all saved answers, writing and the name in that browser (the light/dark choice is kept).
 - Has a light/dark toggle in the top bar. Math is typeset with KaTeX (from jsDelivr) and fonts come from Google Fonts; if those are blocked, formulas show as raw code and the page falls back to system fonts.
 - Pacing notes for the 75-minute block are at the bottom of the My work page.
@@ -90,18 +90,18 @@ Six labs for MTH 590B, each matched to a class meeting. One large graph fills th
 |---|---|---|
 | [Twelve flags](https://loganjester.github.io/math/twelve-flags/) | Lesson 11, Wed Jan 13: slope fields | Measure slopes with 12 flags, find the equation behind them, and explain why walkers who start a tenth apart end up nearly 30 apart. Then sketch a solution and match other fields. |
 | [Walk in the fog](https://loganjester.github.io/math/fog-walk/) | Lesson 12, Fri Jan 15: Euler’s method | Walk by local slope, write a rule for a robot (it runs whatever is typed, right or wrong), shrink the steps, lift the fog, and find a step size that breaks “concave up means too low.” |
-| [The lost solution](https://loganjester.github.io/math/lost-solution/) | Lesson 16, Wed Jan 27: separable equations | Run implicit differentiation backward to solve a differential equation, see typed formulas drawn on the slope field, and find out why one path stops at x = 1 and which solution the method loses. |
+| [The lost solution](https://loganjester.github.io/math/lost-solution/) | Lesson 16, Wed Jan 27: separable equations | For students who can already separate variables. See typed formulas drawn on the slope field, find out which equations can be separated, why one path stops at x = 1, and which solution the method loses. |
 | [One point](https://loganjester.github.io/math/one-point/) | Lesson 21, Wed Feb 10: intro to Taylor series | Build a copy of a sealed function from its derivatives at one point, and find out where the factorials come from. |
-| [How far can you trust it?](https://loganjester.github.io/math/how-far/) | Lesson 22, Fri Feb 12: Taylor polynomials centered at x = a | Find where more terms help and where they hurt, then choose a center that makes an estimate cheap. |
+| [How far can you trust it?](https://loganjester.github.io/math/how-far/) | Lesson 22, Fri Feb 12: Taylor polynomials centered at x = a | Find where more terms help and where they hurt, then choose a center that makes an estimate easier. |
 | [Two throttles](https://loganjester.github.io/math/two-throttles/) | Lessons 1–2: parametric derivatives; also review | Steer a car with separate horizontal and vertical rates, and find what working settings have in common. |
 
-- **Steps:** an item appears when the one before it is done. “Move on anyway” is always available and is noted on My work. Hints open one at a time and belong to the question on screen. A “To do” line above the buttons says what is left and jumps to it.
+- **Steps:** an item appears when the one before it is done. “Move on anyway” is always available and is noted on My work. Hints open one at a time, directly under the question they belong to. A “To do” line above the buttons says what is left and jumps to it.
 - **Feedback:** predictions are locked but never graded. Checked questions respond to common mistakes, and offer the answer after two misses. Writing is saved, not graded; students can compare it with a sample answer and add a second thought.
-- **My work:** collects predictions, first and final answers, number of tries, trials from the graph, writing and key ideas. It is the only place with print, download and Start over.
-- **Saving:** work saves by itself, only in the student’s own browser. To hand it in, students print My work, save it as a PDF, or download it as text. To finish on another device, or on a shared one, they press **Save a copy** and later **Open a saved copy**. A copy opens only in the lab it came from.
+- **My work:** collects predictions, first and final answers, number of tries, trials from the graph, writing and key ideas. It is the only place with copy, print, download and Start over.
+- **Saving:** work saves by itself, only in the student’s own browser. To hand it in, students press **Copy my work** and paste into a Canvas Text Entry submission, or print it, save a PDF or download text. To finish on another device, or on a shared one, they press **Save a copy** and later **Open a saved copy**. A copy opens only in the lab it came from.
 - **Link to a step** by number, e.g. `fog-walk/#3`. Students can open only steps they have reached.
 - **For teachers:** `teacher/` has the course calendar, a 75-minute plan for each lab, the matching sections of Stewart (9th edition), likely misconceptions, questions to ask and answers. No student page links to it, but the site is public. Add `?present=1` to a lab’s address for projector mode (larger type, “Show next part” in place of answering) or `?open=1` to preview every step. Both keep their data separate.
-- **Use a new tab** rather than embedding in Canvas. Some browsers don’t save data for embedded pages, and the graph needs the room.
+- **In Canvas:** make an assignment that accepts Text Entry, and paste the lab’s embed code into the description’s HTML view. The teacher page has a **Copy Canvas code** button for each lab. A lab in Canvas and the same lab in its own tab save separately, and Safari erases embedded work when the browser quits, so students who stop partway should save a copy.
 - **Keyboard:** every draggable point can be moved with the arrow keys (Shift for bigger steps).
 - The labs share code in `lab/shared/`, so they must be opened from the website, not by double-clicking a file. Tests are in `tests/` (`node tests/fog-walk.mjs`, and so on; they need Playwright).
 
