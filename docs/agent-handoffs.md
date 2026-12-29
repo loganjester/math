@@ -11,6 +11,7 @@ Role definitions are in `.claude/agents/`. The main session is the orchestrator:
 | UX designer | `ux-designer` | `lab/shared/lab.css`, `teacher/index.html` |
 | Platform engineer | `platform-engineer` | `docs/architecture.md`, `lab/shared/lab.js`, `lab/shared/math.js` |
 | Student critic | `student-critic` | Findings in `docs/quality-report.md` |
+| Simulated students | `student-struggling`, `student-typical`, `student-strong`, `student-literal` | Nothing; they play through `tests/playtest/play.mjs` and report |
 | QA engineer | `qa-engineer` | `tests/`, results in `docs/quality-report.md` |
 | Orchestrator | main session | `docs/product-vision.md`, `roadmap.md`, `decisions.md`, `progress.md`, this file, `README.md` |
 
@@ -40,3 +41,5 @@ Shared modules come first and are built by one role at a time. After that, inves
 | 2026-12-28 | Orchestrator | Checked labs and course map against Stewart 9e; proposed The Lost Solution |
 | 2026-12-29 | Orchestrator | Built The lost solution, its test, checks and teacher notes |
 | 2026-12-29 | Student critic | Played The lost solution; 12 findings, all addressed (`quality-report.md`) |
+| 2026-12-29 | Simulated students, eight runs | Four kinds of student played all six labs; times and findings in `quality-report.md` |
+| 2026-12-29 | Orchestrator | Reworded all six labs, added saved copies, tied hints and the “To do” line |

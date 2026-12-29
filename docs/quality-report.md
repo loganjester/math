@@ -54,13 +54,38 @@ One independent critic played it as a careful student, a guesser, a student who 
 | P2 | Misleading messages for rounded and near-zero answers; a definition of general solution that step 8 contradicts; a curve drawn short of its ends; the walk's readout leaking into the next step; the transfer question giving away the lost solution | Fixed |
 | P2 | Too long for 75 minutes | Two prompts are optional; the teacher notes name a stopping point after step 9. **Still full; watch it in class** |
 
+## Playtests by simulated students (2026-12-29)
+
+Eight AI agents played the labs through the screen only, two per kind of student. **This is not evidence about real students.** Minutes combine assumed reading, typing and pointing speeds with the agents' own guesses for paper work. They leave out class discussion, and were taken **before** the changes below. Models know more calculus than the students they play, so difficulty is probably understated.
+
+| Lab | Strong | Typical | Struggling | Careful reader learning English |
+|---|---|---|---|---|
+| Twelve flags | 30 | 63 | 43, skipped steps | 75 |
+| Walk in the fog | 29 | 64 | 54, skipped a step | 72 |
+| The lost solution | 34 | 84 | 71, skipped parts | 92 |
+| One point | 24 | 46 | 89 | 94 |
+| How far can you trust it? | 34 | 65 | 91 | 108 |
+| Two throttles | 29 | 55 | 104 | 101 |
+
+| Found | Changed |
+|---|---|
+| Hints for finished questions, or for things not yet shown | Hints are tied to questions |
+| Gray Next with no visible reason | “To do” line that names what is missing and goes there |
+| Tasks that did not name the button, the goal or the form of the answer | Reworded in all six labs |
+| Idioms and undefined words: jammed, sealed, microscope, suspect, cheapest | Plainer words, mostly; “seal” remains as a button name |
+| Boxes refusing honest answers such as unsimplified expressions or √ | Accepted, with messages that name the box |
+| Labs too long for slower students | More optional steps (`decisions.md`) |
+| On a phone, My work opened to an empty screen | Fixed; tested in `saving.mjs` |
+
+**Still open:** strong students finish in about half an hour, and slower ones may not finish in 75 minutes. The shortened labs have not been timed again.
+
 ## Mathematical checks
 
 `python3 docs/verification/run_all.py`: all six scripts pass (2026-12-29). Each lab test also checks the numbers its lab uses.
 
 ## Browser tests
 
-All seven pass (2026-12-29): `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
+All nine pass (2026-12-29): `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`, `saving`, `guidance`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
 
 ## Not tested
 

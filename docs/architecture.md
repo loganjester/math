@@ -37,6 +37,7 @@ How to write a lab: `building-a-lab.md`.
 ## State and privacy
 
 - `localStorage` under `lab:<id>:v<version>` (raise the version when saved data would no longer fit), wrapped in try/catch. If storage is blocked, the page works and says that work will not be saved.
+- **Save a copy** writes the saved state to a JSON file; **Open a saved copy** checks the app, lab and version, neutralizes HTML in it, and asks before replacing work (`readCopy`, `tame` in `lab.js`).
 - Nothing is sent anywhere. A teacher sees student work only when students download or print **My work**.
 - Presentation mode uses a separate key, so a demonstration never overwrites saved work.
 
@@ -49,6 +50,9 @@ The site is static and public. Teacher notes can be kept out of a student's *way
 | Layer | Tool | Covers |
 |---|---|---|
 | Mathematics | `docs/verification/run_all.py` | The numbers and claims the labs rely on |
+| Saving | `node tests/saving.mjs` | Copies for every lab; wrong, damaged and doctored files |
+| Guidance | `node tests/guidance.mjs` | Every hint names a real question; the “To do” line |
+| Playtests | `tests/playtest/` | Simulated students; not a pass or fail test |
 | Labs | `node tests/<lab>.mjs` | A complete run with common wrong answers, resuming after reload, console errors, every step at 390 px in light and dark |
 
 Playwright is a development-time tool only. KaTeX still comes from cdn.jsdelivr.net, pinned. The cloud sandbox blocks that host, so page tests serve the same KaTeX version from npm.

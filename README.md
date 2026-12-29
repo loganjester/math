@@ -95,16 +95,17 @@ Six labs for MTH 590B, each matched to a class meeting. One large graph fills th
 | [How far can you trust it?](https://loganjester.github.io/math/how-far/) | Lesson 22, Fri Feb 12: Taylor polynomials centered at x = a | Find where more terms help and where they hurt, then choose a center that makes an estimate cheap. |
 | [Two throttles](https://loganjester.github.io/math/two-throttles/) | Lessons 1–2: parametric derivatives; also review | Steer a car with separate horizontal and vertical rates, and find what working settings have in common. |
 
-- **Steps:** an item appears when the one before it is done. “Move on anyway” is always available and is noted on My work. Hints open one at a time.
+- **Steps:** an item appears when the one before it is done. “Move on anyway” is always available and is noted on My work. Hints open one at a time and belong to the question on screen. A “To do” line above the buttons says what is left and jumps to it.
 - **Feedback:** predictions are locked but never graded. Checked questions respond to common mistakes, and offer the answer after two misses. Writing is saved, not graded; students can compare it with a sample answer and add a second thought.
-- **My work:** collects predictions, first and final answers, number of tries, trials from the graph, writing and key ideas. It is the only place with download, print and Start over. Work is saved only in the student’s own browser.
+- **My work:** collects predictions, first and final answers, number of tries, trials from the graph, writing and key ideas. It is the only place with print, download and Start over.
+- **Saving:** work saves by itself, only in the student’s own browser. To hand it in, students print My work, save it as a PDF, or download it as text. To finish on another device, or on a shared one, they press **Save a copy** and later **Open a saved copy**. A copy opens only in the lab it came from.
 - **Link to a step** by number, e.g. `fog-walk/#3`. Students can open only steps they have reached.
 - **For teachers:** `teacher/` has the course calendar, a 75-minute plan for each lab, the matching sections of Stewart (9th edition), likely misconceptions, questions to ask and answers. No student page links to it, but the site is public. Add `?present=1` to a lab’s address for projector mode (larger type, “Show next part” in place of answering) or `?open=1` to preview every step. Both keep their data separate.
 - **Use a new tab** rather than embedding in Canvas. Some browsers don’t save data for embedded pages, and the graph needs the room.
 - **Keyboard:** every draggable point can be moved with the arrow keys (Shift for bigger steps).
 - The labs share code in `lab/shared/`, so they must be opened from the website, not by double-clicking a file. Tests are in `tests/` (`node tests/fog-walk.mjs`, and so on; they need Playwright).
 
-The class plans are estimates. The labs have not been used with students yet.
+The class plans are estimates. The labs have not been used with students yet. AI agents playing four kinds of student have worked through all six (`tests/playtest/`). Their times are in the teacher notes and `docs/quality-report.md`, and they are a rough guide only.
 
 ## Planning documents
 

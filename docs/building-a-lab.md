@@ -10,5 +10,9 @@ Each lab is a folder with `index.html` (the same for every lab except its `<titl
 - **Wrong answers get feedback about the thinking**, not just "wrong". After two misses "Show me" appears, so every checked item needs `sol` or feedback on its right option.
 - **Dragging** uses `plane.handle`, which also gives keyboard control. Anything done by clicking the canvas needs a keyboard route too.
 - **Text:** plain, short sentences, at most two short paragraphs before the student does something. Never name or state the rule before students have written theirs. "Name it" steps separate what was *observed*, *derived* and a *theorem* with its hypotheses. Items with `idea: true` are copied to My work.
+- **Say what to do.** Name the button to press and where it is. Ask one question at a time, and make clear what an answer looks like. Avoid idioms and undefined words (“throttle” gets a definition).
+- **Hints** are strings, or `[itemId, html]` to offer one only while that item is on screen and unfinished. Prefer the second form.
+- **The “To do” line** writes itself. A custom item should add `need: 'what is missing'`, and an `id` if a hint refers to it.
+- **Number boxes** may set `x: true` to accept an expression in x that simplifies to a constant.
 - **Colors by role:** `region` teal for the true or main object, `focus` blue for what the student controls, `slice` amber for references and comparisons, `hot` red for errors.
 - **Test:** a file in `tests/` that plays the whole lab, including the common wrong answers, then checks every step at 390 px in light and dark. Set `KATEX_DIR` to a local `katex@0.16.9/dist` where the CDN is blocked, and `SHOTS` to a folder for screenshots. Look at the screenshots.

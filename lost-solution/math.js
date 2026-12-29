@@ -29,13 +29,13 @@ export const bare = t => { const m = /^([^=]*)=(.*)$/.exec(String(t)); if (!m) r
 export const formula = t => { const g = only(bare(t).replace(/√/g, 'sqrt'), 'x'); return x => g({ x }); };
 /** Is y = t the solution? Returns { ok, starts, follows, bad: x where the slope is wrong, msg }. */
 export function check(t, { f, at, xs }) {
-  const g = formula(t), y0 = at && g(at[0]), starts = !at || (Number.isFinite(y0) && Math.abs(y0 - at[1]) < 1e-6 * (1 + Math.abs(at[1])));
+  const g = formula(t), paren = /\/[^()]*[+-]/.test(t) ? ' If the whole denominator belongs together, put parentheses around it.' : '', y0 = at && g(at[0]), starts = !at || (Number.isFinite(y0) && Math.abs(y0 - at[1]) < 1e-6 * (1 + Math.abs(at[1])));
   const bad = xs.find(x => { const y = g(x), m = slope(g, x); return !Number.isFinite(y) || !Number.isFinite(m) || !same(m, f(x, y)); }), follows = bad == null, r = { ok: starts && follows, starts, follows, bad };
   if (r.ok) return r;
-  if (at && !Number.isFinite(y0)) r.msg = `At x = ${n(at[0])} this formula has no value, so it can’t start at (${n(at[0])}, ${n(at[1])}).` + (/\/[^()]*[+-]/.test(t) ? ' If the whole denominator belongs together, put parentheses around it.' : '');
+  if (at && !Number.isFinite(y0)) r.msg = `At x = ${n(at[0])} this formula has no value, so it can’t start at (${n(at[0])}, ${n(at[1])}).` + paren;
   else if (!starts && follows && at[1] && Math.abs(y0 - at[1]) < .01) r.msg = 'Right idea, but rounded. Use an exact value, such as ln(2) or 2/3.';
   else if (!starts) r.msg = `At x = ${n(at[0])} it gives ${fmt(y0, 4)}, but the start is ${n(at[1])}.` + (follows && at[1] ? ' It does follow the field, so it is a solution, just not this one.' : '');
-  else { const y = g(bad), m = slope(g, bad); r.msg = Number.isFinite(y) && Number.isFinite(m) ? `${at ? 'It starts in the right place, but' : 'Not a solution:'} at x = ${n(bad)} your curve has slope ${n(m)}, and the field there says ${n(f(bad, y))}.` : `At x = ${n(bad)} this formula has no value, but the path is there.`; }
+  else { const y = g(bad), m = slope(g, bad); r.msg = Number.isFinite(y) && Number.isFinite(m) ? `${at ? 'It starts in the right place, but' : 'Not a solution:'} at x = ${n(bad)} your curve has slope ${n(m)}, and the field there says ${n(f(bad, y))}.${paren}` : `At x = ${n(bad)} this formula has no value, but the path is there.`; }
   return r;
 }
 const SPOTS = [[1, 1], [.5, 2], [1.5, .5], [-1, 1.5], [2, -1], [-.5, -2]];

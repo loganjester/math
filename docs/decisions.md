@@ -31,4 +31,8 @@
 | 2026-12-28 | Keep y′ = x + y in Twelve flags although Stewart 9.2 opens with it | The line y = −x − 1 makes the lab work; the teacher notes say to assign the reading after class |
 | 2026-12-29 | The lost solution avoids y′ = x/y | It is Exercise 21 in Stewart 9.3, which may be assigned homework |
 | 2026-12-29 | The lost solution assumes students have not yet separated variables | The calendar says “PART 2” but shows no Part 1; the teacher notes give a shorter route |
+| 2026-12-29 | Students move work between devices with a file, not an account | Keeps “nothing is sent anywhere” true; the file is checked and cleaned before it opens |
+| 2026-12-29 | Hints are tied to a question | Simulated students kept getting hints for finished questions or ones not yet shown |
+| 2026-12-29 | A “To do” line says why Next is gray | Students could not see an unfinished question below the fold |
+| 2026-12-29 | Optional now: Lost solution steps 6 and 10, How far step 10, One point card B | Slower simulated students needed 70 to 108 minutes |
 | 2026-12-28 | Say “direction field” and “Taylor’s Inequality” once each, beside the AP names | They are the book's names |

@@ -8,7 +8,7 @@ const CONST = { pi: Math.PI, e: Math.E };
 
 export function compile(src, vars = []) {
   const s = String(src).trim().toLowerCase().replace(/^[a-z'′ ]*=\s*/, '').replace(/π/g, 'pi').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/÷/g, '/')
-    .replace(/²/g, '^2').replace(/³/g, '^3').replace(/½/g, '(1/2)').replace(/\*\*/g, '^');
+    .replace(/²/g, '^2').replace(/³/g, '^3').replace(/½/g, '(1/2)').replace(/√/g, 'sqrt').replace(/\*\*/g, '^');
   const words = [...Object.keys(FN), ...Object.keys(CONST), ...vars].sort((a, b) => b.length - a.length);
   const tk = [];
   for (let i = 0; i < s.length;) {
