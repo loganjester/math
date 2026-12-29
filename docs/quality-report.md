@@ -52,4 +52,7 @@ All six pass (2026-12-28): `twelve-flags`, `fog-walk`, `one-point`, `how-far`, `
 
 - Students. All timings are estimates.
 - A real phone, tablet, projector or screen reader, and browsers other than Chromium.
-- Fonts and KaTeX from their live addresses. The build environment blocks both, so tests used KaTeX 0.16.9 from npm and fallback fonts.
+
+## Live site
+
+Checked 2026-12-29 after merging to `main`: the home page, all five labs, the teacher page and `improper-integrals/` load without errors, with the real fonts and KaTeX.
