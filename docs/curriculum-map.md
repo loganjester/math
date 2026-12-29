@@ -1,6 +1,6 @@
 # Curriculum map: MTH 590B, Winter 2027
 
-Textbook: Stewart, *Calculus: Early Transcendentals*, 7th edition. The same data, in machine-readable form, is in `docs/curriculum.json`.
+Textbook: Stewart, *Calculus: Early Transcendentals*, 9th edition. The same data, in machine-readable form, is in `docs/curriculum.json`.
 
 Dates, meeting lengths, topics and homework are from the teacher's one-page summary (Periods 1 and 2). Discovery targets, prerequisites and misconceptions are proposals based on the mathematics, not on classroom data.
 
@@ -41,32 +41,32 @@ Lesson 16 is labeled "PART 2"; no Part 1 appears on the summary. No classes on J
 
 ## Alignment
 
-Numbers without a star were seen with their titles in a search excerpt from a named source. A star (\*) means not confirmed. See "How the numbers were checked".
+Stewart sections were read from the 9th edition’s contents page. AP numbers without a star were seen with their titles in a search excerpt from a named source; a star (\*) means not confirmed. See "How the numbers were checked".
 
-| Lesson | Topic | Strand | Builds on | AP topics | Stewart 7e | Existing tool |
+| Lesson | Topic | Strand | Builds on | AP topics | Stewart 9e | Existing tool |
 |---|---|---|---|---|---|---|
 | 1 | Parametric equations, differential calculus, arc length (shared across 1–2) | A | – | 9.1, 9.2 | 10.1, 10.2 | – |
 | 2 | Parametric equations, differential calculus, arc length (shared across 1–2); Introduction to vectors | A | 1 | 9.3, 9.4 | 10.2, 12.2 | – |
 | 3 | Velocity and acceleration vectors | A | 1, 2 | 9.4, 9.5\*, 9.6 | 13.1, 13.2, 13.4 | `vector-explorer/` |
-| 4 | Differential calculus of polar coordinates | B | 1 | 9.7 | 10.3 | – |
-| 5 | Area bounded by polar curves | B | 4 | 9.8, 9.9 | 10.4\* | `polar-area/` |
+| 4 | Differential calculus of polar coordinates | B | 1 | 9.7 | 10.3, 10.4 | – |
+| 5 | Area bounded by polar curves | B | 4 | 9.8, 9.9 | 10.4 | `polar-area/` |
 | 6 | Review | – | – | – | – | – |
 | 7 | Assessment | – | – | – | – | – |
-| 8 | Improper integrals, Part 1; Improper integrals, Part 2 | C | – | 6.13 | 7.8\* | `improper-integrals/` |
-| 9 | Arc length; Average value | C | 2 | 8.1, 8.13 | 6.5\*, 8.1\* | – |
-| 10 | Introduction to differential equations | C | – | 7.1, 7.2 | 9.1\* | – |
-| 11 | Slope fields | C | 10 | 7.3, 7.4 | 9.2\* | – |
-| 12 | Euler's method | C | 11 | 7.5 | 9.2\* | – |
+| 8 | Improper integrals, Part 1; Improper integrals, Part 2 | C | – | 6.13 | 7.8 | `improper-integrals/` |
+| 9 | Arc length; Average value | C | 2 | 8.1, 8.13 | 6.5, 8.1 | – |
+| 10 | Introduction to differential equations | C | – | 7.1, 7.2 | 9.1 | – |
+| 11 | Slope fields | C | 10 | 7.3, 7.4 | 9.2 | – |
+| 12 | Euler's method | C | 11 | 7.5 | 9.2 | – |
 | 13 | Review | – | – | – | – | – |
 | 14 | Assessment | – | – | – | – | – |
 | 15 | Tentative placeholder, left empty | – | – | – | – | – |
-| 16 | Separable differential equations; Initial value problems | D | 10, 11 | 7.6, 7.7 | 9.3\* | – |
-| 17 | Exponential growth and decay | D | 16 | 7.8 | 3.8\*, 9.3\*, 9.4\* | – |
-| 18 | Logistic growth | D | 11, 16, 17 | 7.9 | 9.4\* | – |
-| 19 | Geometric series; Power series | E | 8 | 10.1, 10.2, 10.13, 10.15 | 11.2\*, 11.8\*, 11.9\* | – |
-| 20 | Differentiation of power series; Integration of power series | E | 19 | 10.15, 10.13 | 11.9\* | – |
-| 21 | Introduction to Taylor series | E | 20 | 10.14, 10.15 | 11.10\* | – |
-| 22 | Taylor polynomials centered at x = a | E | 21 | 10.11, 10.12 | 11.10\*, 11.11\* | – |
+| 16 | Separable differential equations; Initial value problems | D | 10, 11 | 7.6, 7.7 | 9.3 | – |
+| 17 | Exponential growth and decay | D | 16 | 7.8 | 3.8, 9.3, 9.4 | – |
+| 18 | Logistic growth | D | 11, 16, 17 | 7.9 | 9.4 | – |
+| 19 | Geometric series; Power series | E | 8 | 10.1, 10.2, 10.13, 10.15 | 11.2, 11.8, 11.9 | – |
+| 20 | Differentiation of power series; Integration of power series | E | 19 | 10.15, 10.13 | 11.9 | – |
+| 21 | Introduction to Taylor series | E | 20 | 10.14, 10.15 | 11.10 | – |
+| 22 | Taylor polynomials centered at x = a | E | 21 | 10.11, 10.12 | 11.10, 11.11 | – |
 | 23 | Review | – | – | – | – | – |
 | 24 | Assessment | – | – | – | – | – |
 | 25 | Review | – | – | – | – | – |
@@ -277,7 +277,7 @@ The exam-scope statements here are from general knowledge and were not checked a
 - **Order.** The course starts with AP Unit 9 material (parametric, vectors, polar), then moves to parts of Units 6 and 8, then 7, then 10. Parametric length therefore comes before y = f(x) length, so Lesson 9 can present the second as a special case.
 - **Series gap.** The topic list goes from geometric and power series to Taylor. It does not name the convergence tests (within AP 10.3–10.9), alternating series error (10.10), interval of convergence (10.13) or the Lagrange error bound (10.12). These are on the BC exam. They may be taught in another course or in lessons not described here.
 - **Logistic.** BC expects students to interpret the equation: limiting value, and size at fastest growth. Deriving the full formula with partial fractions goes further than the exam usually asks.
-- **Polar arc length** is in the same Stewart section as polar area\* but is not a BC topic. The brief lists only area for Lesson 5.
+- **Polar arc length** is in the same Stewart section as polar area but is not a BC topic. The brief lists only area for Lesson 5.
 - **Comparison for improper integrals** and **surface area** (Gabriel's horn) are in the existing Lesson 8 tool. Neither is tested. The tool already labels comparison as beyond the exam.
 - **Vectors.** The exam uses plane motion only. Stewart Chapter 13 works in space, so restrict examples to two components.
 
@@ -286,10 +286,11 @@ The exam-scope statements here are from general knowledge and were not checked a
 The College Board and WebAssign pages could not be opened from this session because the network policy blocks them. Checks used web-search excerpts instead.
 
 - **AP topics:** titles match listings on Flipped Math, Teaching Calculus and a posted Unit 9 overview. These are secondary sources, so small wording differences from the College Board are possible. Topic 9.5 was not confirmed.
-- **Stewart 7e:** 10.1, 10.2, 10.3, 12.2, 13.1, 13.2 and 13.4 matched course documents or WebAssign listings for the 7th edition. All starred sections still need a check against the book's contents page. Sections 9.1–9.4 were seen only in an 8th edition listing.
+- **Stewart 9e:** all section numbers and titles were read from the contents page of the teacher’s copy on 2026-12-28. In the 9th edition, tangents to polar curves (Lesson 4) are in 10.4, with area and arc length, not in 10.3.
+- **Series gap in the book:** the convergence tests are 11.3–11.7, interval of convergence is 11.8, and the error bound (Taylor’s Inequality) is in 11.10 and 11.11.
 
 ## Needs teacher review
 
 1. Where convergence tests, interval of convergence and error bounds are taught. The Lesson 8 tool tells students the Integral Test and p-series come "Lesson 19 on", but the topic list does not mention them.
 2. Lesson 15: still a placeholder, so nothing is planned for it.
-3. The starred Stewart sections and AP 9.5.
+3. AP topic 9.5.

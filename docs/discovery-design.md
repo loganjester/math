@@ -178,3 +178,37 @@ Scores 1–5; judgment, not measurement. *Gap* is how poorly existing tools serv
 | Power Series Laboratory (20) | 3 | 4 | 3 | 3 | |
 | Radar Sweep (4) | 4 | 3 | 5 | 2 | Cheap once Two Throttles exists |
 | Polar Area additions (5) | 2 | 3 | 1 | 1 | Mostly built |
+
+---
+
+# Part 3. Proposal: The Lost Solution (Lesson 16, Wed Jan 27, 75 min)
+
+**Status: proposed 2026-12-28, not built.** Stewart 9.3; AP 7.6 and 7.7. The solutions below are checked in `verification/d_remaining.py`.
+
+**Target.** If the rate is a function of x times a function of y, the equation can be undone like a chain rule. The starting point then picks the constant, the branch and the interval, and dividing can lose a solution.
+
+### Designs considered
+
+| | Interaction | Verdict |
+|---|---|---|
+| A | **Undo it.** Differentiate curves such as y² = x² + C, then get only the differential equation and work back to the curves | **Chosen for the first half.** Students find the method themselves, and it explains why dy and dx can be "separated" |
+| B | **Your formula against the field.** Drag a start point, type C, and see the student's formula drawn over the true path | **Chosen for the second half.** Wrong C, wrong branch and the lost solution all show up on the graph |
+| C | Drag algebra tiles to separate the variables | Rejected. It practices the steps without giving a reason for them |
+
+### Steps
+
+1. **Hook.** Three starting points for y′ = 2xy²: (0, 1), (0, −1) and (0, 0). Sketch where each path goes.
+2. **Explore.** Differentiate y² = x² + C and get y′ = x/y. Then the reverse: given a new equation, find the curves it came from.
+3. **Conjecture.** Sort four equations into "can be undone this way" and "cannot," including y′ = x + y from Twelve flags. Write the test in your own words.
+4. **Guide.** Undo y′ = 2xy². The student's own formula is drawn on the field. Adding C at the end visibly misses the field.
+5. **Predict, stress.** From (0, 1) the formula is 1/(1 − x²). It gives −1/3 at x = 2. Does the path get there? It does not: it leaves the graph at x = 1.
+6. **Stress.** From (0, −1) the same equation gives −1/(1 + x²), good for every x. From (0, 0) no value of C works. Find that solution, and the line of algebra that lost it.
+7. **Name it.** Separable equation, general and particular solution, interval of the solution. By hand, with work shown.
+8. **Transfer.** y′ = (y − 3)cos x with y(0) = 1. The absolute value matters: y = 3 − 2e^(sin x). Which constant solution was lost?
+9. **Reflect.** Leads to Lesson 17: what if the rate depends only on y?
+
+**Compared with the book.** Section 9.3 justifies the method with the chain rule after stating it, and mentions the lost solution y = 0 in one example. The lab makes both of these the students' own discoveries. None of its equations is a worked example in 9.3.
+
+**Reuses** the slope field and equation reader. New: drawing a typed solution that stops at its interval's end.
+
+**Teacher to decide:** the calendar calls Lesson 16 "PART 2." If Part 1 (perhaps in Lesson 10) already taught separating variables, steps 2 to 4 become a five-minute warm-up and the time goes to steps 5 to 8.

@@ -1,7 +1,7 @@
 {
   "course": "MTH 590B",
   "term": "Winter 2027",
-  "textbook": "Stewart, Calculus: Early Transcendentals, 7th edition",
+  "textbook": "Stewart, Clegg and Watson, Calculus: Early Transcendentals, 9th edition",
   "meetingLengthsMinutes": [
     40,
     75,
@@ -18,7 +18,7 @@
   "strandNote": "Strand names and membership are as given in the project brief.",
   "verification": {
     "checkedOn": "2026-12-28",
-    "meaning": "verified true: the number and title appeared together in a search-result excerpt from sourceUrl. No source page was opened, because the network policy blocked them. AP sources are secondary listings, not the College Board. verified false: from general knowledge, not confirmed. checkAgainst gives the page to use."
+    "meaning": "verified true: the number and title appeared together in a search-result excerpt from sourceUrl. No source page was opened, because the network policy blocked them. AP sources are secondary listings, not the College Board. Stewart sections were read from the 9th edition contents page. verified false: from general knowledge, not confirmed. checkAgainst gives the page to use."
   },
   "toolsNotOnCourseList": [
     "volumes-by-slicing"
@@ -68,13 +68,13 @@
           "number": "10.1",
           "title": "Curves Defined by Parametric Equations",
           "verified": true,
-          "sourceUrl": "https://www.math.uci.edu/sites/math.uci.edu/files/syllabus/lower_division/2D_syllabus.doc"
+          "source": "9th edition, contents page"
         },
         {
           "number": "10.2",
           "title": "Calculus with Parametric Curves",
           "verified": true,
-          "sourceUrl": "https://www.webassign.net/features/textbooks/scalcet7m/details.html"
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -128,13 +128,13 @@
           "number": "10.2",
           "title": "Calculus with Parametric Curves",
           "verified": true,
-          "sourceUrl": "https://www.webassign.net/features/textbooks/scalcet7m/details.html"
+          "source": "9th edition, contents page"
         },
         {
           "number": "12.2",
           "title": "Vectors",
           "verified": true,
-          "sourceUrl": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -192,19 +192,19 @@
           "number": "13.1",
           "title": "Vector Functions and Space Curves",
           "verified": true,
-          "sourceUrl": "https://www.math.uakron.edu/~norfolk/hw223.pdf"
+          "source": "9th edition, contents page"
         },
         {
           "number": "13.2",
           "title": "Derivatives and Integrals of Vector Functions",
           "verified": true,
-          "sourceUrl": "https://www.math.uakron.edu/~norfolk/hw223.pdf"
+          "source": "9th edition, contents page"
         },
         {
           "number": "13.4",
           "title": "Motion in Space: Velocity and Acceleration",
           "verified": true,
-          "sourceUrl": "https://www.math.uakron.edu/~norfolk/hw223.pdf"
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [
@@ -249,7 +249,13 @@
           "number": "10.3",
           "title": "Polar Coordinates",
           "verified": true,
-          "sourceUrl": "https://www.math.uci.edu/sites/math.uci.edu/files/syllabus/lower_division/2D_syllabus.doc"
+          "source": "9th edition, contents page"
+        },
+        {
+          "number": "10.4",
+          "title": "Calculus in Polar Coordinates",
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -296,10 +302,9 @@
       "stewartSections": [
         {
           "number": "10.4",
-          "title": "Areas and Lengths in Polar Coordinates",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "title": "Calculus in Polar Coordinates",
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [
@@ -386,9 +391,8 @@
         {
           "number": "7.8",
           "title": "Improper Integrals",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [
@@ -444,16 +448,14 @@
         {
           "number": "6.5",
           "title": "Average Value of a Function",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         },
         {
           "number": "8.1",
           "title": "Arc Length",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -504,9 +506,8 @@
         {
           "number": "9.1",
           "title": "Modeling with Differential Equations",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -554,9 +555,8 @@
         {
           "number": "9.2",
           "title": "Direction Fields and Euler's Method",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -600,9 +600,8 @@
         {
           "number": "9.2",
           "title": "Direction Fields and Euler's Method",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -720,9 +719,8 @@
         {
           "number": "9.3",
           "title": "Separable Equations",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -764,23 +762,20 @@
         {
           "number": "3.8",
           "title": "Exponential Growth and Decay",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         },
         {
           "number": "9.3",
           "title": "Separable Equations",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         },
         {
           "number": "9.4",
           "title": "Models for Population Growth",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -824,9 +819,8 @@
         {
           "number": "9.4",
           "title": "Models for Population Growth",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -888,23 +882,20 @@
         {
           "number": "11.2",
           "title": "Series",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         },
         {
           "number": "11.8",
           "title": "Power Series",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         },
         {
           "number": "11.9",
           "title": "Representations of Functions as Power Series",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -953,9 +944,8 @@
         {
           "number": "11.9",
           "title": "Representations of Functions as Power Series",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -1003,9 +993,8 @@
         {
           "number": "11.10",
           "title": "Taylor and Maclaurin Series",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],
@@ -1055,16 +1044,14 @@
         {
           "number": "11.10",
           "title": "Taylor and Maclaurin Series",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         },
         {
           "number": "11.11",
           "title": "Applications of Taylor Polynomials",
-          "verified": false,
-          "sourceUrl": null,
-          "checkAgainst": "https://www.webassign.net/features/textbooks/scalcet7/details.html"
+          "verified": true,
+          "source": "9th edition, contents page"
         }
       ],
       "existingTools": [],

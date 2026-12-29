@@ -56,3 +56,7 @@ All six pass (2026-12-28): `twelve-flags`, `fog-walk`, `one-point`, `how-far`, `
 ## Live site
 
 Checked 2026-12-29 after merging to `main`: the home page, all five labs, the teacher page and `improper-integrals/` load without errors, with the real fonts and KaTeX.
+
+## Check against the textbook
+
+2026-12-28, on the teacher's Mac: labs compared with Stewart, 9th edition, Sections 9.2, 10.2, 11.10 and 11.11 (text only, not figures). No mathematical conflicts found. Two names added to match the book: “direction field” in Twelve flags and “Taylor’s Inequality” in How far can you trust it? After those edits, all six browser tests and all five verification scripts passed.

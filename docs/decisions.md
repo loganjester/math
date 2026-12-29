@@ -10,7 +10,7 @@
 | Layout | Whatever makes sense; consult the design and pedagogy roles as needed |
 | Schedule | Supplied. Each lab matches that day's topic, so the two-part designs became one lab per class meeting |
 
-**Open:** where convergence tests, interval of convergence and error bounds are taught. The textbook will be supplied later; problems may be used or adapted from it.
+**Open:** where convergence tests, interval of convergence and error bounds are taught. The class uses Stewart, 9th edition; problems may be used or adapted from it.
 
 ## Made
 
@@ -28,3 +28,5 @@
 | 2026-12-28 | Projector and preview modes reveal one part at a time | Showing a whole step at once gave away the reveals |
 | 2026-12-28 | Sample answers open on request, after the student saves | Showing them at once turned writing into a toll gate |
 | 2026-12-28 | Lagrange error bound is an optional step in Lesson 22 | It is not in the topic list |
+| 2026-12-28 | Keep y′ = x + y in Twelve flags although Stewart 9.2 opens with it | The line y = −x − 1 makes the lab work; the teacher notes say to assign the reading after class |
+| 2026-12-28 | Say “direction field” and “Taylor’s Inequality” once each, beside the AP names | They are the book's names |

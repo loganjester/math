@@ -63,7 +63,7 @@ eq(integrate(x**2, (x, 0, 3))/3, 3); eq(2/(R(1, 30) + R(1, 60)), 40); eq(integra
 eq(integrate(sin(x)**2, (x, 0, pi))/pi, R(1, 2)); near(4/pi**2, .405285)                # avg(f^2) != (avg f)^2
 # 7 SEPARABLE
 def ode(y, rhs): eq(diff(y, x), rhs(x, y))
-ode(1/(1 - x**2), lambda x, y: 2*x*y**2); ode(-1/(1 + x**2), lambda x, y: 2*x*y**2); ode(sqrt(25 - x**2), lambda x, y: -x/y)
+ode(3 - 2*exp(sin(x)), lambda x, y: (y - 3)*cos(x)); ode(-sqrt(x**2 + 4), lambda x, y: x/y); ode(1/(1 - x**2), lambda x, y: 2*x*y**2); ode(-1/(1 + x**2), lambda x, y: 2*x*y**2); ode(sqrt(25 - x**2), lambda x, y: -x/y)
 ode(-2*exp(x**2/2), lambda x, y: x*y); assert simplify(diff(exp(x) + 1, x) - (exp(x) + 1)) != 0
 # 8 LOGISTIC
 Lg = lambda P0, K, s: K/(1 + (K/P0 - 1)*mm.exp(-s))
