@@ -38,3 +38,5 @@ Shared modules come first and are built by one role at a time. After that, inves
 | 2026-12-28 | Lab builders, two in parallel | One point and How far; Two throttles. Told not to edit shared files; reported problems there instead |
 | 2026-12-28 | Student critics, three | Played all five labs; findings and fixes in `quality-report.md` |
 | 2026-12-28 | Orchestrator | Checked labs and course map against Stewart 9e; proposed The Lost Solution |
+| 2026-12-29 | Orchestrator | Built The lost solution, its test, checks and teacher notes |
+| 2026-12-29 | Student critic | Played The lost solution; 12 findings, all addressed (`quality-report.md`) |

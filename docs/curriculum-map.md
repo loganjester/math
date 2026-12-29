@@ -23,7 +23,7 @@ Dates, meeting lengths, topics and homework are from the teacher's one-page summ
 | 13 | Wed Jan 20 | 75 | REVIEW for Test 2 (MLK 1/18) | HW 11 WebAssign | – |
 | 14 | Fri Jan 22 | 75 | TEST 2 | REVIEW for TEST 2 | – |
 | 15 | Mon Jan 25 | 75 | HOS Day? Place holder….we will adjust… | – | – |
-| 16 | Wed Jan 27 | 75 | Solving a Separable Differential Equation and Initial Value Problems PART 2 | HW 12 WebAssign | – |
+| 16 | Wed Jan 27 | 75 | Solving a Separable Differential Equation and Initial Value Problems PART 2 | HW 12 WebAssign | `lost-solution/` |
 | 17 | Fri Jan 29 | 75 | Exponential Growth and Decay | HW 13 WebAssign | – |
 | 18 | Wed Feb 3 | 75 | Logistic Growth Models (Dept Day 2/1) | HW 14 WebAssign | – |
 | 19 | Fri Feb 5 | 75 | Introductions to Geometric Series and Power Series | HW 15 Amplify | – |

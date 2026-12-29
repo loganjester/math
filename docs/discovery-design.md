@@ -181,9 +181,9 @@ Scores 1–5; judgment, not measurement. *Gap* is how poorly existing tools serv
 
 ---
 
-# Part 3. Proposal: The Lost Solution (Lesson 16, Wed Jan 27, 75 min)
+# Part 3. The Lost Solution (Lesson 16, Wed Jan 27, 75 min)
 
-**Status: proposed 2026-12-28, not built.** Stewart 9.3; AP 7.6 and 7.7. The solutions below are checked in `verification/d_remaining.py`.
+**Status: approved and built 2026-12-29** as `lost-solution/`, with 11 steps. Stewart 9.3; AP 7.6 and 7.7. Checked in `verification/f_lost_solution.py`. This is the design as proposed; the build differs in two ways. The family in step 2 is y² = x³ + C and the equation to undo is y′ = −4x/y, because y′ = x/y through (0, 2) is Exercise 21 in Section 9.3. Adding C at the end has its own step.
 
 **Target.** If the rate is a function of x times a function of y, the equation can be undone like a chain rule. The starting point then picks the constant, the branch and the interval, and dividing can lose a solution.
 

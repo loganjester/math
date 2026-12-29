@@ -1,12 +1,11 @@
 # Roadmap
 
-**Status:** phases 1 to 3 are done: plan, shared code, and the three approved investigations, built as five labs so that each matches one class meeting. The teacher's own play-through comes next, then the backlog.
+**Status:** phases 1 to 3 are done: plan, shared code, and the three approved investigations, built as five labs so that each matches one class meeting. The lost solution (Lesson 16) followed. The teacher's own play-through comes next, then the backlog.
 
 ## Backlog, by class date
 
 | Lab idea | Lesson | Date | Reuses |
 |---|---|---|---|
-| The Lost Solution | 16, separable equations | Jan 27 | Slope field from Twelve flags |
 | Equal Times, Equal Factors | 17, exponential growth | Jan 29 | |
 | Growth Model Arena | 18, logistic | Feb 3 | Slope field; step 8 of Twelve flags |
 | Infinite Sum Machine | 19, geometric and power series | Feb 5 | Prepares for One point |

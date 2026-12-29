@@ -40,13 +40,27 @@ Independent critics played each built lab in a browser as a fast clicker, a stud
 - Two throttles does not cover arc length or vectors, which share Lessons 1 and 2.
 - The fixes were tested by the builder. No critic has played the labs again since.
 
+## Critique 3: The lost solution (2026-12-29)
+
+One independent critic played it as a careful student, a guesser, a student who knows the method, on a phone, and by keyboard. No P0; 5 P1 and 7 P2, all addressed, most with a test. It is a simulation, not student evidence.
+
+| Level | Problem | Fix |
+|---|---|---|
+| P1 | The success message in step 3 stated the method just before students write it | It now confirms the curves only; the method is in “Show me” and the sample answer |
+| P1 | `C - 4x^2` refused with wrong advice | C is accepted at either end |
+| P1 | Unreadable answers never unlocked “Show me” | They count as tries |
+| P1 | `x = 3` accepted as the constant solution y = 3 | Only `y =` or `y(x) =` may come before the formula |
+| P1 | The first prediction accepted only numbers, so “never gets there” was refused | Words are allowed |
+| P2 | Misleading messages for rounded and near-zero answers; a definition of general solution that step 8 contradicts; a curve drawn short of its ends; the walk's readout leaking into the next step; the transfer question giving away the lost solution | Fixed |
+| P2 | Too long for 75 minutes | Two prompts are optional; the teacher notes name a stopping point after step 9. **Still full; watch it in class** |
+
 ## Mathematical checks
 
-`python3 docs/verification/run_all.py`: all five scripts pass (2026-12-28). Each lab test also checks the numbers its lab uses.
+`python3 docs/verification/run_all.py`: all six scripts pass (2026-12-29). Each lab test also checks the numbers its lab uses.
 
 ## Browser tests
 
-All six pass (2026-12-28): `twelve-flags`, `fog-walk`, `one-point`, `how-far`, `two-throttles`, `teacher`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
+All seven pass (2026-12-29): `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
 
 ## Not tested
 
@@ -55,7 +69,7 @@ All six pass (2026-12-28): `twelve-flags`, `fog-walk`, `one-point`, `how-far`, `
 
 ## Live site
 
-Checked 2026-12-29 after merging to `main`: the home page, all five labs, the teacher page and `improper-integrals/` load without errors, with the real fonts and KaTeX.
+Checked 2026-12-29 after merging to `main`: the home page, the five labs built by then, the teacher page and `improper-integrals/` load without errors, with the real fonts and KaTeX.
 
 ## Check against the textbook
 

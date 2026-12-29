@@ -10,6 +10,7 @@ Interactive, single-page tools for calculus classes. Each tool lives in its own 
 | Improper integrals: taming infinity (discovery lesson) | `improper-integrals/` | https://loganjester.github.io/math/improper-integrals/ |
 | Twelve flags: slope fields (lab, Lesson 11, Jan 13) | `twelve-flags/` | https://loganjester.github.io/math/twelve-flags/ |
 | Walk in the fog: Euler’s method (lab, Lesson 12, Jan 15) | `fog-walk/` | https://loganjester.github.io/math/fog-walk/ |
+| The lost solution: separable equations (lab, Lesson 16, Jan 27) | `lost-solution/` | https://loganjester.github.io/math/lost-solution/ |
 | One point: introduction to Taylor series (lab, Lesson 21, Feb 10) | `one-point/` | https://loganjester.github.io/math/one-point/ |
 | How far can you trust it?: Taylor polynomials centered at x = a (lab, Lesson 22, Feb 12) | `how-far/` | https://loganjester.github.io/math/how-far/ |
 | Two throttles: parametric derivatives (lab, Lessons 1–2 and review) | `two-throttles/` | https://loganjester.github.io/math/two-throttles/ |
@@ -83,12 +84,13 @@ A self-guided discovery lesson for AP Calculus BC (Lesson 8, Jan 6), for student
 
 ## Calculus Discovery labs
 
-Five labs for MTH 590B, each matched to a class meeting. One large graph fills the page, with one step at a time beside it. Students predict, try things, write their own version of the rule, test it on a case chosen to break it, and only then see the formal version.
+Six labs for MTH 590B, each matched to a class meeting. One large graph fills the page, with one step at a time beside it. Students predict, try things, write their own version of the rule, test it on a case chosen to break it, and only then see the formal version.
 
 | Lab | Class | What students do |
 |---|---|---|
 | [Twelve flags](https://loganjester.github.io/math/twelve-flags/) | Lesson 11, Wed Jan 13: slope fields | Measure slopes with 12 flags, find the equation behind them, and explain why walkers who start a tenth apart end up nearly 30 apart. Then sketch a solution and match other fields. |
 | [Walk in the fog](https://loganjester.github.io/math/fog-walk/) | Lesson 12, Fri Jan 15: Euler’s method | Walk by local slope, write a rule for a robot (it runs whatever is typed, right or wrong), shrink the steps, lift the fog, and find a step size that breaks “concave up means too low.” |
+| [The lost solution](https://loganjester.github.io/math/lost-solution/) | Lesson 16, Wed Jan 27: separable equations | Run implicit differentiation backward to solve a differential equation, see typed formulas drawn on the slope field, and find out why one path stops at x = 1 and which solution the method loses. |
 | [One point](https://loganjester.github.io/math/one-point/) | Lesson 21, Wed Feb 10: intro to Taylor series | Build a copy of a sealed function from its derivatives at one point, and find out where the factorials come from. |
 | [How far can you trust it?](https://loganjester.github.io/math/how-far/) | Lesson 22, Fri Feb 12: Taylor polynomials centered at x = a | Find where more terms help and where they hurt, then choose a center that makes an estimate cheap. |
 | [Two throttles](https://loganjester.github.io/math/two-throttles/) | Lessons 1–2: parametric derivatives; also review | Steer a car with separate horizontal and vertical rates, and find what working settings have in common. |
