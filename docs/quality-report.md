@@ -79,6 +79,8 @@ Eight AI agents played the labs through the screen only, two per kind of student
 
 **Still open:** strong students finish in about half an hour, and slower ones may not finish in 75 minutes. The shortened labs have not been timed again.
 
+**Replay after rewording.** One careful-reader agent went back to 15 of the steps that had caused trouble. Four were fully clear and the rest had smaller problems: a formula shown as raw code in One point (introduced by the rewording, never live), some unclear phrases, and hints or “To do” lines that did not fit. The unclear instructions, hints and “To do” lines were then fixed. The lab tests now stop if raw math code shows. That last round has not been replayed.
+
 ## Mathematical checks
 
 `python3 docs/verification/run_all.py`: all six scripts pass (2026-12-29). Each lab test also checks the numbers its lab uses.

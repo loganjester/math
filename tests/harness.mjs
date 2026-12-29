@@ -13,7 +13,7 @@ const vis = p => p.locator('.panel');
 export const pick = async (p, key) => { await vis(p).locator(`label[data-k="${key}"]:visible`).last().click(); };
 export const click = (p, name) => p.getByRole('button', { name, exact: true }).locator('visible=true').last().click();
 export const write = async (p, t = 'Because of the evidence I saw in the graph.') => { await vis(p).locator('textarea:visible:not([readonly])').last().fill(t); await click(p, 'Save'); };
-export const next = async p => { const b = p.locator('.foot .primary'); if (await b.isDisabled()) throw new Error('Next is disabled on: ' + await p.locator('.scroll h2').innerText() + ' :: ' + (await p.locator('.scroll').innerText()).slice(-300)); await b.click(); };
+export const next = async p => { const raw = (await p.locator('body').innerText()).match(/.{0,40}\\[([].{0,40}/); if (raw) throw new Error('math shown as raw code: ' + raw[0]); const b = p.locator('.foot .primary'); if (await b.isDisabled()) throw new Error('Next is disabled on: ' + await p.locator('.scroll h2').innerText() + ' :: ' + (await p.locator('.scroll').innerText()).slice(-300)); await b.click(); };
 export const title = p => p.locator('.scroll h2').innerText();
 export const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 export const assert = (c, m) => { if (!c) throw new Error(m); };
