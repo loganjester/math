@@ -87,13 +87,34 @@ Eight AI agents played the labs through the screen only, two per kind of student
 
 **The new endings.** A careful reader and a struggling student each played four of them (2026-12-29), without playing the lab first. The two steps took them 19 to 29 minutes, against 12 in the plans. Afterward the summary went from two boxes to one, How far’s Problem 1 got shorter, and unclear wording was fixed. Not timed again. No wrong mathematics and no correct answer refused. Known limit: the main ideas appear one step before the problems, so students can go back to them.
 
+**The Lesson 9 and 10 labs.** Played on 2026-12-30 by four simulated students, one run each, with no discussion. Minutes:
+
+| Lab | Strong | Typical | Careful reader learning English | Struggling |
+|---|---|---|---|---|
+| Straight rods | 25 | 41 | 61 | 102 |
+| Level the sand | 19 | 35 | 54 | 106 |
+| What does an equation know? | 19 | 35 | 60 | 89 |
+
+| Found | Changed |
+|---|---|
+| Two rod joints close together could not be pulled apart, and one student had to skip the step | Joints push each other; tested |
+| A correct answer typed as 4 2/3 was refused | Mixed numbers and √3 without parentheses work in every lab |
+| “The stairs get as close to the trail as the rods do” is false | “as close as you like” |
+| “You cannot just add C” had no condition (false for y′ = 2x) | Limited to equations with y on the right side |
+| A “wrong” choice, the slope at every point, does pick out one curve | Replaced |
+| Problem 1 of Lesson 10 never said “find,” beside a graph of a different equation | Reworded; empty graph |
+| Wrong choices too easy to rule out; a graph or feedback that gave an answer away | Rewritten in seven questions |
+| Four feedback messages that were wrong or could never appear | Fixed; `guidance.mjs` now looks for hidden feedback in number questions in every lab |
+
+The mathematics researcher checked the finished labs and found no wrong answer key. The labs have not been replayed since the fixes. **Open:** struggling students need about twice the class time.
+
 ## Mathematical checks
 
-`python3 docs/verification/run_all.py`: all nine scripts pass (2026-12-30). Each lab test also checks the numbers its lab uses.
+`python3 docs/verification/run_all.py`: all ten scripts pass (2026-12-30). Each lab test also checks the numbers its lab uses.
 
 ## Browser tests
 
-All thirteen pass (2026-12-30): `endless-region`, `hidden-wall`, `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`, `saving`, `guidance`, `canvas`, `sheet`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
+All sixteen pass (2026-12-30): `endless-region`, `hidden-wall`, `straight-rods`, `level-sand`, `what-it-knows`, `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`, `saving`, `guidance`, `canvas`, `sheet`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
 
 ## Not tested
 

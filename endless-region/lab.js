@@ -3,7 +3,7 @@ import { closing, wrote, guessed, mistake } from '../lab/shared/closing.js';
 import { Plane } from '../lab/shared/plane.js';
 import { fixed, fmt } from '../lab/shared/math.js';
 import { shade, upright, legend, slider, big, ten, shy, formula } from '../lab/shared/area.js';
-import { tail, STOPS, FAR, wave, net } from './math.js';
+import { tail, STOPS, FAR, wave, net, hard, RATIO } from './math.js';
 
 let L;
 const T = () => L.data('tail', { c: 'sq', v: .3, top: { sq: 0, one: 0 } });          // v: b = 10^v
@@ -32,9 +32,10 @@ function scene(stage, lab) { L = lab; const host = el('div'), controls = el('div
     if (mode === 'power') { const p = W().p; shade(P, pow(p), 1, P.x1, 'focus', .2); P.fn(pow(1), .3, P.x1, 'slice', 2, [7, 5]); P.fn(pow(p), .3, P.x1, 'focus', 3.5); upright(P, 1, '', 'muted'); legend(P, [[`p = ${p}`, 'focus', 3.5], ['p = 1', 'slice', 2, [7, 5]]]); }
     if (mode === 'both') { const [a, b] = ends(); shade(P, wave, Math.max(a, P.x0), 0, 'hot', .24); shade(P, wave, 0, b, 'region', .28); P.fn(wave, P.x0, P.x1, 'focus', 3); if (a >= P.x0) upright(P, a, '', 'slice'); if (b <= P.x1) upright(P, b, '', 'slice'); P.text('counts as positive', 5, .12, { dx: 0, dy: 34, align: 'center', col: 'region' }); P.text('counts as negative', -5, -.12, { dx: 0, dy: -34, align: 'center', col: 'hot' }); }
     if (mode === 'name') { const f = x => x <= 0 ? NaN : 6 / x ** 3; shade(P, f, 2, P.x1, 'region', .28); P.fn(f, .6, P.x1, 'region', 3.5); upright(P, 2, 'x = 2', 'muted'); legend(P, [['y = 6/x³', 'region', 3.5]]); }
+    if (mode === 'compare') { shade(P, hard, 1, P.x1, 'region', .28); P.fn(hard, 1, P.x1, 'region', 3.5); upright(P, 1, '', 'muted'); const known = lab.done('like') || lab.open; if (known) P.fn(pow(2), .3, P.x1, 'slice', 2.5, [7, 5]); legend(P, [['y = (2x + 1)/(x³ + 5)', 'region', 3.5], ...(known ? [['y = 1/x²', 'slice', 2.5, [7, 5]]] : [])]); }
     if (mode === 'more') { P.fn(Math.cos, 0, P.x1, 'slice', 2.5); shade(P, x => x * Math.exp(-x), 0, P.x1, 'region', .28); P.fn(x => x * Math.exp(-x), 0, P.x1, 'region', 3.5); legend(P, [['y = cos x', 'slice', 2.5], ['y = xe⁻ˣ', 'region', 3.5]]); } };
   const VIEW = { both: { x0: -12, x1: 12, y0: -.75, y1: .75 }, more: { x0: -.8, x1: 14, y0: -1.3, y1: 1.5 } };
-  const D = { hook: 'The curves y = 1/x and y = 1/x² to the right of x = 1. Both regions continue to the right forever.', tail: 'The region under the chosen curve from 1 to the finish line b.', power: 'The curve y = 1/x to the power p, with y = 1/x dashed for comparison.', both: 'The curve y = x/(1 + x²), shaded between two ends that move outward. The left side is below the axis and the right side is above.', name: 'The curve y = 6/x³, shaded to the right of x = 2.', more: 'The curves y = cos x and y = x e to the −x.' };
+  const D = { hook: 'The curves y = 1/x and y = 1/x² to the right of x = 1. Both regions continue to the right forever.', tail: 'The region under the chosen curve from 1 to the finish line b.', power: 'The curve y = 1/x to the power p, with y = 1/x dashed for comparison.', both: 'The curve y = x/(1 + x²), shaded between two ends that move outward. The left side is below the axis and the right side is above.', name: 'The curve y = 6/x³, shaded to the right of x = 2.', compare: 'The curve y = (2x + 1)/(x³ + 5) to the right of x = 1, with y = 1/x² dashed. Both get close to the x-axis.', more: 'The curves y = cos x and y = x e to the −x.' };
   return { enter(s) { mode = s.scene; P.want = VIEW[mode] || { x0: -.8, x1: 12, y0: -.12, y1: 1.15 }; out.innerHTML = ''; controls.replaceChildren(...({ tail: [pick.node, bS.node, out], power: [pS.node, tryB, out], both: [way.node, eS.node, out] }[mode] || [])); P.describe(D[mode]); ui(); }, refresh: ui }; }
 
 /* ================= the lesson ================= */
@@ -91,6 +92,15 @@ const steps = [
     { id: 'cos', choice: '\\(\\displaystyle\\int_0^{\\infty}\\cos x\\,dx\\)', right: 'osc', opts: [['zero', 'converges to 0', 'The area from 0 to b is sin b. Does sin b stay close to 0 as b grows?'], ['inf', 'diverges, because the area grows without limit', 'The area from 0 to b is sin b, which is never more than 1.'], ['osc', 'diverges, because the area never gets close to one number', 'The area from 0 to b is sin b, which keeps moving between −1 and 1. Not every divergent integral is infinite.']] },
     { id: 'parts', number: '\\(\\displaystyle\\int_0^{\\infty} xe^{-x}\\,dx\\)', answer: 1, fb: [[-1, 'Check your signs. The region is above the axis.'], [0, 'The part at b goes to 0. What about the part at 0?']], sol: 'By parts, \\(\\left[-xe^{-x} - e^{-x}\\right]_0^b = 1 - \\dfrac{b}{e^b} - \\dfrac{1}{e^b}\\). By L’Hôpital’s Rule, \\(b/e^b\\) goes to 0, so the area is 1.', yes: 'The key limit is \\(b/e^b \\to 0\\).' } ],
     hints: [['cos', 'Find the area from 0 to b first.'], ['parts', 'Use integration by parts with u = x.'], ['parts', 'Write \\(be^{-b}\\) as \\(b/e^b\\), then use L’Hôpital’s Rule.']] },
+  { id: 'compare', role: 'transfer', title: 'Too hard to integrate', optional: true, scene: 'compare', items: [
+    { html: '<p>Does \\(\\displaystyle\\int_1^{\\infty}\\frac{2x + 1}{x^3 + 5}\\,dx\\) converge? This one is very hard to integrate by hand. You can still decide.</p>' },
+    { id: 'like', choice: 'When x is very large, \\(\\dfrac{2x + 1}{x^3 + 5}\\) acts most like…', right: 'two', opts: [['two', '\\(\\dfrac{2}{x^2}\\)', 'For large x, the 1 and the 5 hardly matter, and \\(\\dfrac{2x}{x^3} = \\dfrac{2}{x^2}\\).'], ['one', '\\(\\dfrac{2}{x}\\)', 'Keep the largest part of the top and of the bottom. What is \\(2x\\) divided by \\(x^3\\)?'], ['three', '\\(\\dfrac{2}{x^3}\\)', 'The largest part of the top is 2x, not 2.'], ['fifth', '\\(\\dfrac15\\)', 'That is the value at x = 0. Look at large x.']] },
+    { html: () => '<p>Now divide the function by \\(\\dfrac{1}{x^2}\\), the simple power:</p>' + table(['x', 'function ÷ (1/x²)'], RATIO.map(x => [big(x), fixed(hard(x) * x * x, 4)])) },
+    { id: 'ratio', number: 'What number is this ratio getting close to?', answer: 2, tol: .001, sol: 'It gets close to 2.', yes: 'For large x, the function is about 2 times \\(1/x^2\\).' },
+    { id: 'cmprule', text: 'You know that \\(\\displaystyle\\int_1^{\\infty}\\frac{1}{x^2}\\,dx\\) converges. Does the integral of the harder function converge too? Explain why the ratio helps you decide.', model: 'It converges. For large x, the harder function is about 2 times 1/x², so it stays below 3 times 1/x². Three times a finite area is still finite. The part before that is an ordinary finite area.' },
+    { idea: true, html: '<h3>Limit comparison test</h3><p><span class="kind thm">Theorem:</span> let \\(f\\) and \\(g\\) be continuous and positive for \\(x \\ge a\\). If</p>\\[\\lim_{x\\to\\infty}\\frac{f(x)}{g(x)} = L \\quad\\text{and}\\quad 0 \\lt L \\lt \\infty,\\]<p>then \\(\\displaystyle\\int_a^{\\infty} f(x)\\,dx\\) and \\(\\displaystyle\\int_a^{\\infty} g(x)\\,dx\\) both converge or both diverge. The test does not give the value.</p>' },
+    { id: 'uselct', choice: 'Use the test. Which of these converge?<br>A. \\(\\displaystyle\\int_1^{\\infty}\\frac{\\sqrt{x}}{x^2 + 1}\\,dx\\) &nbsp; B. \\(\\displaystyle\\int_1^{\\infty}\\frac{x + 1}{\\sqrt{x^4 + 3}}\\,dx\\)', right: 'a', opts: [['a', 'only A', 'A acts like \\(1/x^{3/2}\\), and 3/2 > 1. B acts like \\(1/x\\).'], ['b', 'only B', 'For large x, \\(\\sqrt{x^4 + 3}\\) is close to \\(x^2\\). So which power is B like?'], ['both', 'both', 'For large x, \\(\\sqrt{x^4 + 3}\\) is close to \\(x^2\\). So which power is B like?'], ['none', 'neither', 'For large x, \\(\\dfrac{\\sqrt{x}}{x^2} = \\dfrac{1}{x^{3/2}}\\). Is 3/2 more than 1?']] } ],
+    hints: [['like', 'Try x = 1000. How much does the 1 change 2x + 1?'], ['ratio', 'Read down the table.'], ['cmprule', 'If one region is about 2 times another, can one be finite and the other infinite?'], ['uselct', 'Keep only the largest part of the top and the largest part of the bottom.']] },
   ...closing({ scene: 'hook', about: 'regions that never end',
     earlier: lab => (lab.done('gsq') && lab.done('gone') ? `<p>At the start you said that \\(1/x^2\\) has ${esc(lab.recall('gsq'))} and \\(1/x\\) has ${esc(lab.recall('gone'))}.</p>` : '') + wrote(lab, 'rule', 'In step 3'),
     ideas: ['To find the area of a region that never ends, stop at \\(b\\), find the area, and take the limit as \\(b \\to \\infty\\).', 'It is not enough that the curve goes to 0. For \\(1/x^p\\), to the right of 1, the area is finite only when \\(p > 1\\).', 'If a region goes on forever to the left and to the right, each side must converge by itself.'],
@@ -107,15 +117,16 @@ const sheet = {
     r`<b>Type I</b>: the interval never ends. If \(f\) is continuous for \(x \ge a\), then \(\displaystyle\int_a^\infty f(x)\,dx = \lim_{b\to\infty}\int_a^b f(x)\,dx\).`,
     r`If the limit is a number, the integral <b>converges</b> to it. If not, the integral <b>diverges</b>.`,
     r`<b>Power test</b>: \(\displaystyle\int_1^\infty \frac{1}{x^p}\,dx\) converges to \(\dfrac{1}{p-1}\) when \(p>1\). It diverges when \(p\le 1\). Starting at another positive number changes the value, but not whether it converges.`,
-    r`<b>Infinite both ways</b>: split at any number \(c\). Both sides must converge by themselves.` ],
+    r`<b>Infinite both ways</b>: split at any number \(c\). Both sides must converge by themselves.`,
+    r`<b>Limit comparison test</b>: let \(f\) and \(g\) be continuous and positive for \(x \ge a\). If \(\displaystyle\lim_{x\to\infty}\frac{f(x)}{g(x)}=L\) and \(0 \lt L \lt \infty\), then \(\displaystyle\int_a^\infty f\,dx\) and \(\displaystyle\int_a^\infty g\,dx\) both converge or both diverge. If the limit is 0 or infinite, this form does not decide.` ],
   how: 'How to choose', ordered: true, choose: [
     r`Infinite both ways? Split first.`,
     r`A number times \(1/x^p\)? The power test tells you whether it converges.`,
-    r`Anything else? Find the integral from \(a\) to \(b\). Then take the limit.` ],
+    r`Can you integrate it? Find the integral from \(a\) to \(b\). Then take the limit.`,
+    r`Too hard to integrate, and positive? Keep the largest parts for large \(x\), and use the limit comparison test.` ],
   example: r`\(\displaystyle\int_3^\infty \frac{3}{x^2}\,dx = \lim_{b\to\infty}\left[-\frac3x\right]_3^b = \lim_{b\to\infty}\left(1-\frac{3}{b}\right) = 1\). It converges.`,
   watch: [
     r`A curve that goes to 0 is not enough: \(\displaystyle\int_1^\infty \frac1x\,dx\) diverges.`,
     r`Do not plug in \(\infty\). Write the limit.`,
-    r`Two infinite areas do not cancel.` ],
-  also: r`Coming later, with sequences and series: <b>comparison</b>, a test for integrals and series that you cannot work out exactly.` };
+    r`Two infinite areas do not cancel.` ] };
 createLab({ id: 'endless-region', version: 1, title: 'The region that never ends', when: 'Lesson 8, Wednesday, January 6. Part 1', steps, sheet, scene });

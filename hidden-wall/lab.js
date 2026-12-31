@@ -128,15 +128,16 @@ const sheet = {
     r`<b>Wall at the left end</b>, \(a\), and \(f\) continuous on the rest of the interval: \(\displaystyle\int_a^b f(x)\,dx=\lim_{t\to a^+}\int_t^b f(x)\,dx\).`,
     r`<b>Wall at the right end</b>, \(b\): \(\displaystyle\int_a^b f(x)\,dx=\lim_{t\to b^-}\int_a^t f(x)\,dx\).`,
     r`<b>Wall inside</b>, at \(c\): split at \(c\). Both pieces must converge.`,
-    r`<b>Power test at a wall</b>: \(\displaystyle\int_0^1\frac{1}{x^p}\,dx\) converges to \(\dfrac{1}{1-p}\) when \(p<1\). It diverges when \(p\ge1\).` ],
+    r`<b>Power test at a wall</b>: \(\displaystyle\int_0^1\frac{1}{x^p}\,dx\) converges to \(\dfrac{1}{1-p}\) when \(p<1\). It diverges when \(p\ge1\).`,
+    r`<b>Limit comparison test at a wall</b> at \(a\): let \(f\) and \(g\) be continuous and positive on \((a, b]\). If \(\displaystyle\lim_{x\to a^+}\frac{f(x)}{g(x)}=L\) and \(0 \lt L \lt \infty\), then \(\displaystyle\int_a^b f\,dx\) and \(\displaystyle\int_a^b g\,dx\) both converge or both diverge. For a wall at the right end, use \(x\to b^-\).` ],
   how: 'How to choose', ordered: true, choose: [
     r`Check the whole interval for walls.`,
     r`Split at each wall inside. If the interval also never ends, split again, so that each piece has only one problem.`,
     r`A number times \(1/x^p\)? At the wall at 0, it converges when \(p<1\). Going to \(\infty\), it converges when \(p>1\).`,
-    r`Anything else? Write a limit and find it.` ],
+    r`Can you integrate it? Write a limit and find it.`,
+    r`Too hard to integrate, and positive? Use the limit comparison test with \(\dfrac{1}{(\text{distance to the wall})^p}\). Its integral up to the wall converges when \(p \lt 1\).` ],
   example: r`\(\displaystyle\int_0^4\frac{1}{\sqrt x}\,dx=\lim_{t\to0^+}\left[2\sqrt x\right]_t^4=\lim_{t\to0^+}\left(4-2\sqrt t\right)=4\). It converges.`,
   watch: [
     r`The Fundamental Theorem can give a false answer across a wall. \(\displaystyle\int_{-1}^1\frac{1}{x^2}\,dx\) is not \(-2\). It diverges.`,
-    r`A point with no value is not always a wall. \(\dfrac{\sin x}{x}\) has only a hole at 0.` ],
-  also: r`Coming later, with sequences and series: <b>comparison</b>, a test for integrals and series that you cannot work out exactly.` };
+    r`A point with no value is not always a wall. \(\dfrac{\sin x}{x}\) has only a hole at 0.` ] };
 createLab({ id: 'hidden-wall', version: 1, title: 'The hidden wall', when: 'Lesson 8, Wednesday, January 6. Part 2', steps, sheet, scene });

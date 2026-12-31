@@ -49,3 +49,6 @@ Shared modules come first and are built by one role at a time. After that, inves
 | 2026-12-29 | Orchestrator | Built the shared ending and added it to all eight labs |
 | 2026-12-30 | Pedagogy expert | Reviewed the order of all eight labs and drafted the summary sheets. Read-only |
 | 2026-12-30 | Orchestrator | Built the sheets, three naming-step quotes and the Lesson 8 plan |
+| 2026-12-30 | Pedagogy expert, mathematics researcher | Reviewed the designs for Lessons 9 and 10, then the researcher checked the finished build |
+| 2026-12-30 | Simulated students, four | Played the three new labs; findings in `quality-report.md` |
+| 2026-12-30 | Orchestrator | Built Straight rods, Level the sand and What does an equation know?; added limit comparison to Lesson 8 |

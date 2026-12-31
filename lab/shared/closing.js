@@ -5,7 +5,7 @@ const SAY = { wrote: 'I wrote this', left: 'I left this out', part: 'I wrote par
 export const wrote = (lab, id, where) => lab.ans(id)?.s === 'saved' ? `<p>${where} you wrote:</p><p class="quote">${esc(lab.ans(id).v)}</p>` : '';
 export const guessed = (lab, id, where) => lab.ans(id)?.s === 'locked' ? `<p>${where} you predicted: “${esc(lab.recall(id))}”.</p>` : '';
 
-/** c = { scene, about: what to write about, without the rule; earlier: lab => html; ideas: [html]; problems: [item]; hints } */
+/** c = { scene, practice?: another scene for the problems, about: what to write about, without the rule; earlier: lab => html; ideas: [html]; problems: [item]; hints } */
 export function closing(c) {
   const st = lab => lab.data('ending', { m: {} }).m, all = lab => c.ideas.every((_, k) => st(lab)[k]), same = lab => all(lab) && c.ideas.every((_, k) => st(lab)[k] === 'wrote'); let L;
   const compare = { id: 'compared', need: 'choose one answer for each idea', label: 'Main ideas, compared with my summary', done: lab => all(L = lab), record: lab => c.ideas.map((h, k) => st(lab)[k] ? `${toText(h)} (${SAY[st(lab)[k]]})` : '').filter(Boolean).join('\n'),
@@ -18,7 +18,7 @@ export function closing(c) {
       { id: 'sum-fix', once: true, when: lab => !same(lab), text: 'Pick one of these ideas that was missing, incomplete or wrong in your summary. Write it below in your own words.' },
       { id: 'sum-hard', once: true, when: same, text: 'Which idea was the hardest to see? What helped you see it?' } ],
       hints: [['sum-what', 'What surprised you? What can you do now that you could not do before?'], ['sum-what', 'For “because”: what did you see in the graph, in a table or in your work on paper that shows it?']] },
-    { id: 'practice', role: 'transfer', title: 'Try it', scene: c.scene, items: [
+    { id: 'practice', role: 'transfer', title: 'Try it', scene: c.practice || c.scene, items: [
       { html: '<p>Three short problems. They do not all use the same method. Try each one on paper without looking back, and type only your answers. If you are stuck, use the hint first. Then you may open your summary sheet in <b>My work</b>.</p>' }, ...c.problems,
       { html: '<p>You are done. Press <b>See my work</b>. Your summary sheet is at the top: print it, or come back to it, for homework and for the test. Then press <b>Copy my work</b> and paste it into Canvas.</p>' } ], hints: c.hints } ];
 }

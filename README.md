@@ -14,6 +14,9 @@ The order follows the MTH 590B calendar, 2026–27. Lessons without a tool are n
 | Wed Jan 6 | 8, Part 1 | Improper integrals, Type I | [The region that never ends](https://loganjester.github.io/math/endless-region/) (lab) | `endless-region/` |
 | Wed Jan 6 | 8, Part 2 | Improper integrals, Type II | [The hidden wall](https://loganjester.github.io/math/hidden-wall/) (lab) | `hidden-wall/` |
 | After Jan 6 | 8, extra | Improper integrals: review and going further | [Improper integrals: taming infinity](https://loganjester.github.io/math/improper-integrals/) (lesson) | `improper-integrals/` |
+| Fri Jan 8 | 9, Part 1 | Arc length | [Straight rods](https://loganjester.github.io/math/straight-rods/) (lab) | `straight-rods/` |
+| Fri Jan 8 | 9, Part 2 | Average value | [Level the sand](https://loganjester.github.io/math/level-sand/) (lab) | `level-sand/` |
+| Mon Jan 11 | 10 | Introduction to differential equations | [What does an equation know?](https://loganjester.github.io/math/what-it-knows/) (lab) | `what-it-knows/` |
 | Wed Jan 13 | 11 | Slope fields | [Twelve flags](https://loganjester.github.io/math/twelve-flags/) (lab) | `twelve-flags/` |
 | Fri Jan 15 | 12 | Euler’s method | [Walk in the fog](https://loganjester.github.io/math/fog-walk/) (lab) | `fog-walk/` |
 | Wed Jan 27 | 16 | Separable differential equations | [The lost solution](https://loganjester.github.io/math/lost-solution/) (lab) | `lost-solution/` |
@@ -52,7 +55,7 @@ Type θ as `t` or `theta`, e.g. `1+cos(t)`, `2sin(3t)`, limits like `pi/6`. Reco
 
 ## Lesson 8, Part 1 · Wed Jan 6 · The region that never ends
 
-**Improper integrals, Type I.** Move a finish line outward under 1/x² and 1/x, settle with a formula what a table can’t, find the border at p = 1, and see why each end needs its own limit.
+**Improper integrals, Type I.** Move a finish line outward under 1/x² and 1/x, settle with a formula what a table can’t, find the border at p = 1, and see why each end needs its own limit. An optional step leads to the limit comparison test.
 
 ## Lesson 8, Part 2 · Wed Jan 6 · The hidden wall
 
@@ -83,6 +86,18 @@ Type θ as `t` or `theta`, e.g. `1+cos(t)`, `2sin(3t)`, limits like `pi/6`. Reco
 - Has a light/dark toggle in the top bar. Math is typeset with KaTeX (from jsDelivr) and fonts come from Google Fonts; if those are blocked, formulas show as raw code and the page falls back to system fonts.
 - Pacing notes for the 75-minute block are at the bottom of the My work page.
 - Design follows the "Calculus Discovery" design system (from Google Stitch): Space Grotesk, DM Sans and JetBrains Mono; teal for the main region, amber for highlights and pitfalls, red for negative area and errors, blue for comparisons and actions, green for correct answers.
+
+## Lesson 9, Part 1 · Fri Jan 8 · Straight rods
+
+**Arc length.** Lay straight rods along a trail over a hill, find what one short rod is worth, and see why stairs that hug the trail give the wrong length.
+
+## Lesson 9, Part 2 · Fri Jan 8 · Level the sand
+
+**Average value of a function.** Shake a tank of sand flat and find the level: first by eye, then with an integral, then for a curve that goes below the axis.
+
+## Lesson 10 · Mon Jan 11 · What does an equation know?
+
+**Introduction to differential equations.** Test functions against a rule about slope, prove that one follows it at every x, and use a starting value to choose one curve from a family.
 
 ## Lesson 11 · Wed Jan 13 · Twelve flags
 

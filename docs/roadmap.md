@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** phases 1 to 3 are done: plan, shared code, and the three approved investigations, built as five labs so that each matches one class meeting. The lost solution (Lesson 16) followed. The teacher's own play-through comes next, then the backlog.
+**Status:** phases 1 to 3 are done: plan, shared code, and the three approved investigations, built as five labs so that each matches one class meeting. The lost solution (Lesson 16) followed, then Lesson 8 in two parts and the labs for Lessons 9 and 10. The teacher's own play-through comes next, then the backlog.
 
 ## Backlog, by class date
 
@@ -11,7 +11,7 @@
 | Infinite Sum Machine | 19, geometric and power series | Feb 5 | Prepares for One point |
 | Power Series Laboratory | 20, 40 minutes | Feb 8 | Degree control from How far |
 
-For next year: Motion Vector Studio (3), Radar Sweep (4), arc length (2, 9), average value (9), What does an equation know? (10), polar area additions (5).
+For next year: Motion Vector Studio (3), Radar Sweep (4), parametric arc length (2), polar area additions (5).
 
 If time is short, Lessons 18 and 19 matter most: one has no other tool, and the other prepares for the Taylor labs.
 

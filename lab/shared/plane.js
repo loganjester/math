@@ -44,7 +44,7 @@ export class Plane {
     const xs = [], ys = []; for (let i = Math.ceil(this.x0 / sx); i * sx <= this.x1; i++) xs.push(i * sx); for (let i = Math.ceil(this.y0 / sy); i * sy <= this.y1; i++) ys.push(i * sy);
     xs.forEach(x => { c.moveTo(this.X(x), 0); c.lineTo(this.X(x), this.h); }); ys.forEach(y => { c.moveTo(0, this.Y(y)); c.lineTo(this.w, this.Y(y)); }); c.stroke();
     if (axes) { c.strokeStyle = this.color('muted'); c.lineWidth = 1.4; c.beginPath(); c.moveTo(this.X(0), 0); c.lineTo(this.X(0), this.h); c.moveTo(0, this.Y(0)); c.lineTo(this.w, this.Y(0)); c.stroke(); }
-    if (labels) { this.font(12); c.fillStyle = this.color('muted'); const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ay = cl(this.Y(0), 0, this.h - 20), ax = cl(this.X(0), 34, this.w);
+    if (labels) { this.font(12); c.fillStyle = this.color('muted'); const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ay = cl(this.Y(0), 0, this.h - 20), ax = cl(this.X(0), 42, this.w);
       c.textBaseline = 'top'; c.textAlign = 'center'; xs.forEach(x => { if (Math.abs(x) > sx / 9 && this.X(x) > 14 && this.X(x) < this.w - 26) c.fillText(fmt(x, 3), this.X(x), ay + 5); });
       c.textAlign = 'right'; c.textBaseline = 'middle'; ys.forEach(y => { if (Math.abs(y) > sy / 9 && this.Y(y) > 24 && this.Y(y) < this.h - 14) c.fillText(fmt(y, 3), ax - 6, this.Y(y)); });
       c.font = `italic 500 ${this.big ? 20 : 15}px Georgia,serif`; c.fillText(this.xName, this.w - 8, ay + 13); c.textAlign = 'left'; c.fillText(this.yName, ax + 8, 13); }

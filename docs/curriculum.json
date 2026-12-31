@@ -368,7 +368,8 @@
       "date": "2027-01-06",
       "homework": "HW 6 WebAssign, HW 7 WebAssign",
       "sourceNotes": [
-        "Coordinator brief (schedule PDF not supplied)."
+        "Coordinator brief (schedule PDF not supplied).",
+        "Teacher, 2026-12-30: the limit comparison test for improper integrals is covered."
       ],
       "needsTeacherReview": [],
       "prerequisites": [],
@@ -466,7 +467,9 @@
         "durationMinutes": null,
         "source": "from repo notes (\"Friday\"), unconfirmed"
       },
-      "topicAsPrinted": "Arc Length and Average Value"
+      "topicAsPrinted": "Arc Length and Average Value",
+      "lab": "straight-rods",
+      "secondLab": "level-sand"
     },
     {
       "number": 10,
@@ -513,7 +516,8 @@
         }
       ],
       "existingTools": [],
-      "topicAsPrinted": "Introduction to Differential Equations"
+      "topicAsPrinted": "Introduction to Differential Equations",
+      "lab": "what-it-knows"
     },
     {
       "number": 11,

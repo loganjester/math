@@ -1,0 +1,26 @@
+import { serve, browser, open, pick, click, write, next, overflow, ending, assert } from './harness.mjs';
+import * as M from '../what-it-knows/math.js';
+const near = (a, b, d = 1e-3) => assert(Math.abs(a - b) <= d, `${a} should be ${b}`);
+for (const [k, , y, d, ok] of M.CANDS) { const X = [-1, -.5, 0, .5, 1, 1.5, 2, 2.5, 3], gap = X.map(x => Math.abs(d(x) - (3 - y(x)))); for (const x of X) near(d(x), (y(x + 1e-5) - y(x - 1e-5)) / 2e-5, 1e-6); assert(gap.every(g => g < 1e-9) === ok, k); if (k === 'line') assert(gap.filter(g => g < 1e-9).length === 1, '3x matches once'); if (k === 'one') assert(gap.every(g => g > 1.9), 'never matches'); }
+async function play() {
+  await guess('num'); await guess('no'); await snap('start'); await next(p);
+  assert(await panel.getByRole('button', { name: 'Follows the rule' }).first().isDisabled(), 'locked until compared'); for (const name of ['y = 3x', 'y = 3 − 2e⁻ˣ', 'y = 1 + e⁻ˣ', 'y = 3']) { await p.locator('.controls').getByRole('button', { name, exact: true }).click(); for (const x of [0, 1]) { await slide('x', x); await click(p, 'Add this x to the table'); } }
+  await snap('try'); const say = async (...v) => { for (const [i, t] of v.entries()) await panel.locator('.cand').nth(i).getByRole('button', { name: t }).click(); await press(); }; await say('Does not', 'Does not', 'Follows the rule', 'Does not'); await has(/both sides are 0/, 'fb'); await say('Follows the rule', 'Does not', 'Follows the rule', 'Does not'); await check('yes', 'no'); await next(p);
+  await num('5e^(-x)'); await has(/chain rule/, 'slip'); await num('-5e^(-x)'); await num('6-5e^(-x)'); await num('3-(3+5e^(-x))'); await write(p); await snap('prove'); await next(p);
+  await check('add', 'mult'); await num('5'); await has(/starting height/, 'fb'); await num('2'); await slide('C', 2); await readout(/height is 5/, 'start'); await check('none', 'pt'); await num('3'); await snap('pick'); await next(p);
+  await check('t', 'P'); await num('4'); await snap('name'); await next(p);
+  await ending(p, async q => { await q.boxes('1', '4'); await q.has(/starting height/); await q.boxes('-3', '4'); await q.spot(); await q.check('b'); await q.check('a'); }); await snap('end');
+}
+const shots = process.env.SHOTS, s = await serve(), b = await browser(), ID = 'what-it-knows', p = await open(b, s.url + ID + '/'), panel = p.locator('.panel');
+let k = 0; const snap = async n => shots && p.screenshot({ path: `${shots}/what-it-knows-${String(++k).padStart(2, '0')}-${n}.png` });
+const has = async (re, m) => { const t = await panel.innerText(); assert(re.test(t), m + ' :: ' + t.slice(-500)); }, readout = async (re, m) => { const t = await p.locator('.controls .readout').innerText(); assert(re.test(t), m + ' :: ' + t); };
+const slide = (name, v) => p.getByRole('slider', { name, exact: true }).fill(String(v)), press = async () => { await panel.getByRole('button', { name: /^(Check|Lock in my prediction)$/ }).locator('visible=true').last().click(); }, num = async v => { await panel.locator('input[type=text]:visible:not([readonly])').last().fill(v); await press(); }, check = async (...keys) => { for (const x of keys) { await pick(p, x); await press(); } }, guess = check;
+try {
+  await play();
+  await p.locator('.foot .primary').click(); await snap('work'); const w = await p.locator('#work').innerText(); assert(/Summary to keep/.test(w) && !/undefined|NaN|\\\(/.test(w), 'My work :: ' + w);
+  assert(!p.errors.length, p.errors.join('\n')); await p.waitForTimeout(250); const saved = await p.evaluate(k => localStorage.getItem(k), `lab:${ID}:v1`), N = await p.evaluate(() => window.__lab.steps.length); assert(await p.evaluate(() => window.__lab.steps.every(s => s.optional || s.items.every(i => i.html != null || !i.id || window.__lab.done(i.id)))), 'everything is done'); await p.reload(); await p.waitForSelector('.scroll h2'); assert(/Try it/.test(await p.locator('.scroll h2').innerText()), 'resumes');
+  await Promise.all(['light', 'dark'].map(async theme => { const q = await open(b, s.url + ID + '/?open=1', { viewport: { width: 390, height: 844 }, colorScheme: theme }); await q.evaluate(([k, v]) => localStorage.setItem(k, v), [`lab:${ID}:v1:open`, saved]); await q.evaluate(() => { addEventListener('pagehide', e => e.stopImmediatePropagation(), true); }); await q.goto('about:blank'); await q.goto(s.url + ID + '/?open=1'); await q.waitForSelector('.scroll h2');
+    for (let i = 1; i <= N; i++) { await q.evaluate(n => window.__lab.go(n - 1), i); await q.waitForTimeout(60); assert(await overflow(q) <= 0, `sideways scroll, step ${i}`); if (shots) await q.screenshot({ path: `${shots}/what-it-knows-m-${theme}-${i}.png` }); } assert(!q.errors.length, q.errors.join()); }));
+  const pr = await open(b, s.url + ID + '/?present=1', { viewport: { width: 1600, height: 900 } }); for (let i = 1; i <= N; i++) { await pr.evaluate(n => window.__lab.go(n - 1), i); for (let j = 0; j < 9; j++) { const m = pr.getByRole('button', { name: 'Show next part' }); if (await m.isVisible()) await m.click(); } } assert(!pr.errors.length, pr.errors.join());
+  console.log('PASS ' + ID);
+} catch (e) { await snap('FAIL'); console.error('FAIL', e.message, p.errors); process.exitCode = 1; } finally { await b.close(); s.close(); }

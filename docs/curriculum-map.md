@@ -16,8 +16,8 @@ Dates, meeting lengths, topics and homework are from the teacher's one-page summ
 | 6 | Mon Dec 14 | 75 | REVIEW for TEST 1 | REVIEW for TEST 1 | – |
 | 7 | Wed Dec 16 | 75 | TEST 1 | Enjoy the break! | – |
 | 8 | Wed Jan 6 | 75 | Improper Integrals PART 1, PART 2 | HW 6 WebAssign, HW 7 WebAssign | `endless-region/`, `hidden-wall/`; more in `improper-integrals/` |
-| 9 | Fri Jan 8 | 75 | Arc Length and Average Value | HW 8 WebAssign | – |
-| 10 | Mon Jan 11 | 40 | Introduction to Differential Equations | HW 9 WebAssign | – |
+| 9 | Fri Jan 8 | 75 | Arc Length and Average Value | HW 8 WebAssign | `straight-rods/`, `level-sand/` |
+| 10 | Mon Jan 11 | 40 | Introduction to Differential Equations | HW 9 WebAssign | `what-it-knows/` |
 | 11 | Wed Jan 13 | 75 | Slope Fields | HW 10 WebAssign | `twelve-flags/` |
 | 12 | Fri Jan 15 | 75 | Euler's Method | Read materials in Module Lesson 16 | `fog-walk/` |
 | 13 | Wed Jan 20 | 75 | REVIEW for Test 2 (MLK 1/18) | HW 11 WebAssign | – |
@@ -53,8 +53,8 @@ Stewart sections were read from the 9th edition’s contents page. AP numbers wi
 | 6 | Review | – | – | – | – | – |
 | 7 | Assessment | – | – | – | – | – |
 | 8 | Improper integrals, Part 1; Improper integrals, Part 2 | C | – | 6.13 | 7.8 | `endless-region/`, `hidden-wall/`, `improper-integrals/` |
-| 9 | Arc length; Average value | C | 2 | 8.1, 8.13 | 6.5, 8.1 | – |
-| 10 | Introduction to differential equations | C | – | 7.1, 7.2 | 9.1 | – |
+| 9 | Arc length; Average value | C | 2 | 8.1, 8.13 | 6.5, 8.1 | `straight-rods/`, `level-sand/` |
+| 10 | Introduction to differential equations | C | – | 7.1, 7.2 | 9.1 | `what-it-knows/` |
 | 11 | Slope fields | C | 10 | 7.3, 7.4 | 9.2 | – |
 | 12 | Euler's method | C | 11 | 7.5 | 9.2 | – |
 | 13 | Review | – | – | – | – | – |

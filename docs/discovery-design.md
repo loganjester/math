@@ -148,7 +148,7 @@ Every teaching lesson, with at least two different interactions considered.
 | 3 | Motion Vector Studio | Steer a puck using only acceleration | Given a path, place the acceleration arrow, then test it | Steer the puck. Extends `vector-explorer/` |
 | 4 | Radar Sweep | Two throttles again, now dr/dt and dθ/dt | Predict horizontal tangents from the r–θ graph, then check | Throttles: transfer from investigation 3 |
 | 5 | Polar Area | Guess where the ½ comes from using sectors; then find limits that sweep once | Reshape a region without changing its area | `polar-area/` covers most of this. Add predictions, not a new app |
-| 8 | Improper integrals | Built | | Split into two labs 2026-12-29: `endless-region/` (Type I), `hidden-wall/` (Type II) |
+| 8 | Improper integrals | Built | | Split into two labs 2026-12-29: `endless-region/` (Type I), `hidden-wall/` (Type II). Limit comparison added 2026-12-30 |
 | 9 | Average Value | Level sand in a tank by moving one partition | Bid on a height; see surplus and deficit area | Bidding, with signed area as the stress case |
 | 10 | What does an equation know? | Audition candidate functions against a rule | Match real processes to rules about rate | Auditions, then matching |
 | 16 | The Lost Solution | Sort equations by whether x and y can be separated, then find what division lost | One start point at a time: which branch, and where does the solution end? | Combine; equilibrium and domain as stress |

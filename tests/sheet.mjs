@@ -1,6 +1,6 @@
 // The summary sheet: locked until the student has compared, then on My work, printable alone, left out of the copied work; ?sheet=1 shows only the sheet.
 import { serve, browser, open, click, overflow, assert } from './harness.mjs'; import fs from 'node:fs';
-const s = await serve(), b = await browser(), shots = process.env.SHOTS, LABS = ['endless-region', 'hidden-wall', 'twelve-flags', 'fog-walk', 'lost-solution', 'one-point', 'how-far', 'two-throttles'];
+const s = await serve(), b = await browser(), shots = process.env.SHOTS, LABS = ['endless-region', 'hidden-wall', 'straight-rods', 'level-sand', 'what-it-knows', 'twelve-flags', 'fog-walk', 'lost-solution', 'one-point', 'how-far', 'two-throttles'];
 try {
   for (const l of LABS) {
     const p = await open(b, s.url + l + '/'), work = p.locator('#work'); await click(p, 'Go to the ending'); await click(p, 'My work');

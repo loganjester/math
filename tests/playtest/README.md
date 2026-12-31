@@ -11,6 +11,10 @@ Everyone has had a first calculus course: limits, derivatives, the chain rule, i
 | Two throttles (Lessons 1 and 2) | Nothing more | Anything about parametric slopes or arc length |
 | The region that never ends (Lesson 8, Part 1) | Parametric and polar calculus, vectors; integration by parts and L’Hôpital’s Rule | Improper integrals of any kind, the words converge and diverge for integrals, Gabriel’s horn, the p-test |
 | The hidden wall (Lesson 8, Part 2) | The region that never ends, minutes earlier: improper integrals over infinite intervals, converge, diverge, \(1/x^p\) on [1, ∞) | Integrals of functions with vertical asymptotes |
+| The region that never ends, step 8 (limit comparison) | Steps 1 to 7 of the same lab | Any comparison test |
+| Straight rods (Lesson 9, Part 1) | Parametric calculus, including parametric arc length five weeks earlier; improper integrals | Arc length of y = f(x), average value |
+| Level the sand (Lesson 9, Part 2) | Straight rods, minutes earlier | Average value, the Mean Value Theorem for Integrals |
+| What does an equation know? (Lesson 10) | Arc length, average value | Anything about differential equations, slope fields, separation of variables |
 | Twelve flags (Lesson 11) | Parametric and polar calculus, vectors, improper integrals, arc length, average value; one 40-minute introduction to differential equations: what one is, checking a solution, initial conditions | Slope fields, Euler's method, separation of variables |
 | Walk in the fog (Lesson 12) | Slope fields, the day before | Euler's method, separation of variables |
 | The lost solution (Lesson 16) | Euler's method, separation of variables | Exponential and logistic models |
@@ -26,6 +30,10 @@ Everyone has had a first calculus course: limits, derivatives, the chain rule, i
 5. Log `paper` minutes for thinking and hand work, honestly for your student, not for you. Reading, typing and clicking are timed for you.
 6. Log a `note` the moment an instruction is unclear, before working it out. Quote the words. Say what you first took them to mean.
 7. Finish with `report`, then `stop`.
+
+## Commands
+
+`<session>` is a name you choose, and `N` is a number shown in brackets by `look`. `start <session> <lab> slow|typical|fast`, then `<session>` followed by: `look`, `shot`, `click N`, `type N text`, `set N value` (a slider), `keys N ArrowRight 5`, `tap X Y`, `drag X1 Y1 X2 Y2`, `paper <minutes> <what>`, `note <text>`, `report`, `stop`.
 
 ## Report
 

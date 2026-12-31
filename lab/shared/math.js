@@ -7,8 +7,9 @@ const factorial = n => { if (!Number.isInteger(n) || n < 0 || n > 170) return Na
 const CONST = { pi: Math.PI, e: Math.E };
 
 export function compile(src, vars = []) {
-  const s = String(src).trim().toLowerCase().replace(/^[a-z'′ ]*=\s*/, '').replace(/π/g, 'pi').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/÷/g, '/')
-    .replace(/²/g, '^2').replace(/³/g, '^3').replace(/½/g, '(1/2)').replace(/√/g, 'sqrt').replace(/\*\*/g, '^');
+  const s = String(src).trim().toLowerCase().replace(/^[a-z_'′ ]*=\s*/, '').replace(/π/g, 'pi').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/÷/g, '/')
+    .replace(/²/g, '^2').replace(/³/g, '^3').replace(/½/g, '(1/2)').replace(/√\s*(\d+\.?\d*(?![\d.]*\s*[a-z(])|[a-z](?![a-z(]))/g, 'sqrt($1)').replace(/√/g, 'sqrt').replace(/\*\*/g, '^')
+    .replace(/(^|[-+(=])\s*(\d+)\s+(\d+)\s*\/\s*(\d+)(?![\d.])/g, '$1($2+$3/$4)');   // √3, and mixed numbers such as 4 2/3
   const words = [...Object.keys(FN), ...Object.keys(CONST), ...vars].sort((a, b) => b.length - a.length);
   const tk = [];
   for (let i = 0; i < s.length;) {
