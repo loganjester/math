@@ -138,5 +138,5 @@ const sheet = {
   watch: [
     r`The Fundamental Theorem can give a false answer across a wall. \(\displaystyle\int_{-1}^1\frac{1}{x^2}\,dx\) is not \(-2\). It diverges.`,
     r`A point with no value is not always a wall. \(\dfrac{\sin x}{x}\) has only a hole at 0.` ],
-  also: r`Not in this lab: <b>comparison</b>, a test for integrals that you cannot work out. See the end of Section 7.8 in your textbook, or Station 6 of the <a href="../improper-integrals/">longer improper integrals lesson</a>.` };
+  also: r`Coming later, with sequences and series: <b>comparison</b>, a test for integrals and series that you cannot work out exactly.` };
 createLab({ id: 'hidden-wall', version: 1, title: 'The hidden wall', when: 'Lesson 8, Wednesday, January 6. Part 2', steps, sheet, scene });

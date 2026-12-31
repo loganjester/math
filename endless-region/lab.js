@@ -117,5 +117,5 @@ const sheet = {
     r`A curve that goes to 0 is not enough: \(\displaystyle\int_1^\infty \frac1x\,dx\) diverges.`,
     r`Do not plug in \(\infty\). Write the limit.`,
     r`Two infinite areas do not cancel.` ],
-  also: r`Not in this lab: <b>comparison</b>, a test for integrals that you cannot work out. See the end of Section 7.8 in your textbook, or Station 6 of the <a href="../improper-integrals/">longer improper integrals lesson</a>.` };
+  also: r`Coming later, with sequences and series: <b>comparison</b>, a test for integrals and series that you cannot work out exactly.` };
 createLab({ id: 'endless-region', version: 1, title: 'The region that never ends', when: 'Lesson 8, Wednesday, January 6. Part 1', steps, sheet, scene });
