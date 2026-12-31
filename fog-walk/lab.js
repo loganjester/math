@@ -176,4 +176,18 @@ const steps = [
 ];
 function walkText(lab, n) { return lab.w.hand.walks.filter(w => w.n === n).map(w => `landed at ${fixed(w.end, 2)}, average miss ${fixed(w.miss, 0)}°${w.auto ? ' (shown by the lab)' : ''}`).join('\n'); }
 
-createLab({ id: 'fog-walk', version: 1, title: 'Walk in the fog', when: 'Lesson 12, Friday, January 15', steps, scene });
+const r = String.raw;
+/** The summary sheet on My work. Numbers are checked in docs/verification/i_sheets.py. */
+const sheet = {
+  rules: [
+    r`<b>Euler’s method</b> for \(y'=f(x,y)\) with step size \(h\): \(x_{n+1}=x_n+h\) and \(y_{n+1}=y_n+h\,f(x_n,y_n)\).`,
+    r`<b>Error</b>: for small steps, half the step size gives about half the error. This needs a smooth \(f\) and a solution that exists on the whole interval.`,
+    r`<b>Too high or too low</b>: if the solution curves are concave up everywhere the walk goes, the estimate is too low. If they are concave down everywhere, it is too high. If this changes, concavity alone does not tell you.` ],
+  how: 'How to do it', choose: [
+    r`Make a table with these columns: \(x\), \(y\), slope, slope × \(h\), next \(y\).` ],
+  example: r`\(y'=x+y\), \(y(0)=2\), \(h=0.5\). At (0, 2) the slope is 2, so \(y=2+0.5\cdot2=3\) at \(x=0.5\). At (0.5, 3) the slope is 3.5, so \(y=3+0.5\cdot3.5=4.75\) at \(x=1\).`,
+  watch: [
+    r`Multiply the slope by \(h\).`,
+    r`Find the slope again at each new point.`,
+    r`If the answers settle on one number, that alone does not prove the rule is right.` ] };
+createLab({ id: 'fog-walk', version: 1, title: 'Walk in the fog', when: 'Lesson 12, Friday, January 15', steps, sheet, scene });

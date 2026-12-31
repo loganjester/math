@@ -160,6 +160,7 @@ const steps = [
     { html: '<p>Follow one term, \\(c_5x^5\\), and the terms on either side of it. The lab does the outside columns.</p>' }, taps,
     { id: 'lower', choice: 'Look at the \\(c_4x^4\\) column. Why does it add nothing to the fifth derivative?', right: 'a', opts: [['a', 'After four derivatives it is a constant, so the fifth is 0', 'The same happens to every lower power.'], ['b', 'Because we plug in x = 0', 'Look at the last row. It is 0 before anything is plugged in.'], ['c', 'Because c₄ is small', 'The column is 0 whatever c₄ is.']] },
     { id: 'higher', choice: 'And the \\(c_6x^6\\) column?', right: 'b', opts: [['a', 'It is also 0 after five derivatives', 'It still has an x in it.'], ['b', 'An x is left over, and at x = 0 that makes it 0', 'Every higher power also has at least one x left.'], ['c', 'It does add something, so our copy is slightly wrong', 'The meter reads the derivative at x = 0. What is 720·c₆·x there?']] },
+    { html: lab => wrote(lab, 'rule', 'In step 5') },
     { idea: true, html: `<h3>One coefficient, one meter</h3><p><span class="kind der">Derived:</span> let \\(P(x) = c_0 + c_1x + c_2x^2 + \\cdots\\) be a polynomial. In the \\(n\\)th derivative at 0, lower powers are gone and higher powers still carry an \\(x\\). Only one term is left:</p>\\[P^{(n)}(0) = n(n-1)\\cdots 2\\cdot 1\\cdot c_n = n!{}c_n\\]<p>To match \\(f^{(n)}(0)\\), take \\(c_n = \\dfrac{f^{(n)}(0)}{n!}\\).</p>` } ],
     hints: [['tapped', 'The power rule brings the power down in front and lowers it by one.'], ['lower', 'Read the column from top to bottom. When does the x disappear?'], ['higher', 'Read the column from top to bottom. Is there still an x at the end?']] },
   { id: 'open', role: 'explore', title: 'Behind the curtain', scene: 'open', items: [
@@ -175,7 +176,7 @@ const steps = [
     { id: 'only', optional: true, text: 'If you have time: The card allowed only one polynomial of degree 4. Did it allow only one function? Explain how you made your second one.', model: 'No. Adding a term such as x⁵ changes the function but none of its first four derivatives at 0, so the card cannot tell the two apart.' } ],
     hints: [['ca', 'Use your rule from step 5: divide each number on the card by a factorial.'], ['cb', 'Same rule. Keep the signs from the card.'], ['chosen', 'Which function is equal to its own derivative?'], ['chosen', 'What could you add to a function without changing its first four derivatives at 0? Look back at the \\(c_6x^6\\) column in step 6.'], ['chosen', 'Your degree-4 polynomial also fits the card.']] },
   { id: 'name', role: 'formalize', title: 'Give it its name', scene: 'end', items: [
-    { html: lab => { const r = lab.ans('rule')?.v; return (r ? `<p>You wrote:</p><p class="quote">${esc(r)}</p>` : '') + `<p>Use the rule by hand once more.</p>`; } },
+    { html: '<p>Use the rule by hand once more.</p>' },
     { id: 'sine', number: 'Build the cubic for \\(f(x) = \\sin x\\) from its derivatives at 0.', fields: coefFields(RIVAL), fb: [[like(0, 1, 0, -1), 'The third derivative at 0 is −1. What do you still have to divide by?'], [like(0, 1, 0, 1 / 6), 'Check the sign. The derivatives go cos x, −sin x, −cos x.'], [like(0, 1, 0, -1 / 3), 'Divide by 3!, not by 3.'], [like(1, 0, -.5, 0), 'That is cos x. Start with sin 0.']], yes: 'And \\(x - \\frac{x^3}{6}\\) is the rival copy from step 2.', sol: 'sin 0 = 0, cos 0 = 1, −sin 0 = 0, −cos 0 = −1. Dividing by 0!, 1!, 2!, 3! gives 0, 1, 0, −1/6. This is the rival copy from step 2.' },
     { id: 'more', number: 'You can keep going past degree 3. What are the next two terms of \\(x - \\dfrac{x^3}{6} + \\cdots\\) that are not 0? Give their coefficients.', fields: [{ label: '\\(c_5\\)', answer: 1 / 120, tol: 2e-5 }, { label: '\\(c_7\\)', answer: -1 / 5040, tol: 5e-7 }], fb: [[like(1, -1), 'Those are the derivatives. Divide each by its factorial.'], [x => Math.abs(x[1] - 1 / 5040) < 1e-6, 'The derivatives at 0 go 0, 1, 0, −1, and repeat. Which sign belongs to the seventh?'], [x => Math.abs(x[0] - 1 / 5) < 1e-3, 'Divide by 5!, not by 5.']], yes: 'You can type 5! as well as 120.', sol: 'The derivatives at 0 repeat 0, 1, 0, −1. So \\(c_5 = 1/5! = 1/120\\) and \\(c_7 = -1/7! = -1/5040\\).' },
     { id: 'general', choice: 'If you never stopped, which sum would you be writing?', right: 'a', opts: [['a', '\\(\\displaystyle\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{(2n+1)!}x^{2n+1}\\)', 'n = 0, 1, 2, 3 give the four terms you found.'], ['b', '\\(\\displaystyle\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{n!}x^{n}\\)', 'Put in n = 2. sin x has no x² term.'], ['c', '\\(\\displaystyle\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{2n+1}x^{2n+1}\\)', 'Put in n = 1. That gives −x³/3.'], ['d', '\\(\\displaystyle\\sum_{n=0}^{\\infty} \\frac{1}{(2n+1)!}x^{2n+1}\\)', 'Put in n = 1 and check the sign.']] },
@@ -193,4 +194,20 @@ const steps = [
     hints: [['p1', 'Use the rule: coefficient = derivative ÷ n!.'], ['p2', 'What is the fourth derivative of \\(12x^4\\)?'], ['p3', 'If coefficient = derivative ÷ n!, how do you get the derivative back?'], ['p3', 'What is the coefficient of \\(x^3\\)?']] })
 ];
 
-createLab({ id: 'one-point', version: 1, title: 'One point', when: 'Lesson 21, Wednesday, February 10', steps, scene });
+const r = String.raw;
+/** The summary sheet on My work. Numbers are checked in docs/verification/i_sheets.py. */
+const sheet = {
+  rules: [
+    r`<b>Coefficient rule</b>: if \(f\) has \(n\) derivatives at 0, the coefficient of \(x^n\) is \(c_n=\dfrac{f^{(n)}(0)}{n!}\).`,
+    r`<b>Taylor polynomial at 0</b>: \(T_n(x)=f(0)+f'(0)x+\dfrac{f''(0)}{2!}x^2+\cdots+\dfrac{f^{(n)}(0)}{n!}x^n\).`,
+    r`<b>Maclaurin series</b>: if \(f\) has derivatives of every order at 0, keep going forever.`,
+    r`\(\sin x=x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots\) for every \(x\).` ],
+  how: 'Which way?', choose: [
+    r`From a derivative to a coefficient: divide by \(n!\).`,
+    r`From a coefficient to a derivative: multiply by \(n!\).` ],
+  example: r`\(f(x)=e^{3x}\). The derivatives at 0 are 1, 3, 9 and 27, so \(T_3(x)=1+3x+\dfrac{9}{2}x^2+\dfrac{27}{6}x^3=1+3x+\dfrac92x^2+\dfrac92x^3\).`,
+  watch: [
+    r`Divide by \(n!\), not by \(n\).`,
+    r`The copy is good near 0. It can fail farther away.`,
+    r`Different functions can have the same first few derivatives at 0.` ] };
+createLab({ id: 'one-point', version: 1, title: 'One point', when: 'Lesson 21, Wednesday, February 10', steps, sheet, scene });

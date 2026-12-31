@@ -47,3 +47,5 @@ Shared modules come first and are built by one role at a time. After that, inves
 | 2026-12-29 | Simulated students, two | Played both new labs; findings in `quality-report.md` |
 | 2026-12-29 | Learning consultant | Researched how labs should end; design and per-lab problems used for `closing.js` |
 | 2026-12-29 | Orchestrator | Built the shared ending and added it to all eight labs |
+| 2026-12-30 | Pedagogy expert | Reviewed the order of all eight labs and drafted the summary sheets. Read-only |
+| 2026-12-30 | Orchestrator | Built the sheets, three naming-step quotes and the Lesson 8 plan |

@@ -100,4 +100,22 @@ const steps = [
       { id: 'p3', choice: '<b>Problem 3.</b> Each region starts at \\(x = 1\\) and goes right forever. Which one has a finite area?', right: 'c', opts: [['a', '\\(y = \\dfrac{1}{\\sqrt{x}}\\)', 'It goes to 0, but slowly. Here p = 1/2.'], ['b', '\\(y = \\dfrac{3}{x}\\)', 'This is 3 times \\(1/x\\). The area from 1 to b is \\(3\\ln b\\).'], ['c', '\\(y = \\dfrac{1}{x^{1.01}}\\)', 'p = 1.01 is more than 1. All three curves go to 0, but only this one goes fast enough.']] } ],
     hints: [['p1', 'Write it as \\(5x^{-3/2}\\). Integrate from 4 to b first.'], ['p2', 'Look at the right side alone, from 0 to b.'], ['p3', 'Find p for each curve.']] })
 ];
-createLab({ id: 'endless-region', version: 1, title: 'The region that never ends', when: 'Lesson 8, Wednesday, January 6. Part 1', steps, scene });
+const r = String.raw;
+/** The summary sheet on My work. Numbers are checked in docs/verification/i_sheets.py. */
+const sheet = {
+  rules: [
+    r`<b>Type I</b>: the interval never ends. If \(f\) is continuous for \(x \ge a\), then \(\displaystyle\int_a^\infty f(x)\,dx = \lim_{b\to\infty}\int_a^b f(x)\,dx\).`,
+    r`If the limit is a number, the integral <b>converges</b> to it. If not, the integral <b>diverges</b>.`,
+    r`<b>Power test</b>: \(\displaystyle\int_1^\infty \frac{1}{x^p}\,dx\) converges to \(\dfrac{1}{p-1}\) when \(p>1\). It diverges when \(p\le 1\). Starting at another positive number changes the value, but not whether it converges.`,
+    r`<b>Infinite both ways</b>: split at any number \(c\). Both sides must converge by themselves.` ],
+  how: 'How to choose', ordered: true, choose: [
+    r`Infinite both ways? Split first.`,
+    r`A number times \(1/x^p\)? The power test tells you whether it converges.`,
+    r`Anything else? Find the integral from \(a\) to \(b\). Then take the limit.` ],
+  example: r`\(\displaystyle\int_3^\infty \frac{3}{x^2}\,dx = \lim_{b\to\infty}\left[-\frac3x\right]_3^b = \lim_{b\to\infty}\left(1-\frac{3}{b}\right) = 1\). It converges.`,
+  watch: [
+    r`A curve that goes to 0 is not enough: \(\displaystyle\int_1^\infty \frac1x\,dx\) diverges.`,
+    r`Do not plug in \(\infty\). Write the limit.`,
+    r`Two infinite areas do not cancel.` ],
+  also: r`Not in this lab: <b>comparison</b>, a test for integrals that you cannot work out. See the end of Section 7.8 in your textbook, or Station 6 of the <a href="../improper-integrals/">longer improper integrals lesson</a>.` };
+createLab({ id: 'endless-region', version: 1, title: 'The region that never ends', when: 'Lesson 8, Wednesday, January 6. Part 1', steps, sheet, scene });

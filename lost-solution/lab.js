@@ -163,4 +163,23 @@ const steps = [
       { id: 'p3', choice: '<b>Problem 3.</b> Which of these can be separated?<br>A. \\(y\' = xy - 3y\\) &nbsp; B. \\(y\' = x^2 - y\\) &nbsp; C. \\(y\' = e^{x+y}\\)', right: 'ac', opts: [['a', 'only A', 'A works: it is \\(y(x - 3)\\). Look at C again. What is \\(e^{x+y}\\) as a product?'], ['ac', 'A and C', '\\(xy - 3y = y(x - 3)\\) and \\(e^{x+y} = e^x e^y\\). A plus or minus sign does not always stop you.'], ['none', 'none of them', 'Try to factor A.'], ['all', 'all three', 'Can you write \\(x^2 - y\\) as a function of x times a function of y?']] } ],
     hints: [['p1', 'Separate: \\(\\dfrac{1}{y^2}\\,y\' = 3x^2\\). Integrate, then use the starting point to find C.'], ['p1', 'Where is the denominator of your formula 0?'], ['p2', 'What did the classmate divide by? When is that 0?'], ['p3', 'Try to write each one as a product: (only x) times (only y).']] })
 ];
-createLab({ id: 'lost-solution', version: 1, title: 'The lost solution', when: 'Lesson 16, Wednesday, January 27', steps, scene });
+const r = String.raw;
+/** The summary sheet on My work. Numbers are checked in docs/verification/i_sheets.py. */
+const sheet = {
+  rules: [
+    r`<b>Separable equation</b>: \(y'=g(x)\,f(y)\), a function of x times a function of y.`,
+    r`Where \(f(y)\ne0\): \(\displaystyle\int\frac{1}{f(y)}\,dy=\int g(x)\,dx\).`,
+    r`<b>Constant solutions</b>: if \(f(k)=0\), then \(y=k\) is a solution. Dividing by \(f(y)\) can lose it.`,
+    r`<b>Particular solution</b>: it lives on one interval, with no breaks, that contains the starting \(x\).` ],
+  how: 'Steps', ordered: true, choose: [
+    r`Factor the right side. If you cannot write it as (only \(x\)) times (only \(y\)), this method does not work.`,
+    r`Find the constant solutions.`,
+    r`Separate and integrate. Write \(+\,C\) now.`,
+    r`Use the starting point to find \(C\).`,
+    r`Solve for \(y\). Choose the sign that fits the starting point.`,
+    r`State the interval.` ],
+  example: r`\(y'=2xy\), \(y(0)=3\). Then \(\ln|y|=x^2+C\) and \(C=\ln3\), so \(y=3e^{x^2}\) for all \(x\). Dividing by \(y\) left out the solution \(y=0\).`,
+  watch: [
+    r`Do not wait until the end to add \(C\).`,
+    r`A formula can have values at places that the solution never reaches.` ] };
+createLab({ id: 'lost-solution', version: 1, title: 'The lost solution', when: 'Lesson 16, Wednesday, January 27', steps, sheet, scene });

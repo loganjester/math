@@ -206,4 +206,19 @@ const steps = [
     hints: [['p1', 'Each coefficient is a derivative at 2 divided by a factorial.'], ['p1', 'For the estimate, what is \\(x - 2\\) when x = 2.2?'], ['p2', 'How far is 2 from the center? How far can you go for this function?'], ['p3', 'For each center, compare its distance to 2.5 with its distance to 0.']] })
 ];
 
-createLab({ id: 'how-far', version: 1, title: 'How far can you trust it?', when: 'Lesson 22, Friday, February 12', steps, scene });
+const r = String.raw;
+/** The summary sheet on My work. Numbers are checked in docs/verification/i_sheets.py. */
+const sheet = {
+  rules: [
+    r`<b>Taylor polynomial at \(a\)</b>, if \(f\) has \(n\) derivatives at \(a\): \(T_n(x)=f(a)+f'(a)(x-a)+\dfrac{f''(a)}{2!}(x-a)^2+\cdots+\dfrac{f^{(n)}(a)}{n!}(x-a)^n\).`,
+    r`<b>Radius of convergence</b>, \(R\): a power series centered at \(a\) converges when \(|x-a|\lt R\) and diverges when \(|x-a|>R\). Check the two ends separately. (Some series converge for every \(x\), and some only at \(a\).)`,
+    r`For \(\ln x\) and \(\sqrt x\) centered at \(a>0\), \(R=a\).` ],
+  how: 'How to choose a center', ordered: true, choose: [
+    r`You must know the function and its derivatives there.`,
+    r`For \(\ln x\) and \(\sqrt x\), find (distance from \(x\) to \(a\)) ÷ \(a\). Smaller is better. If it is more than 1, the center does not work.` ],
+  example: r`\(f(3)=2\), \(f'(3)=4\), \(f''(3)=-6\). Then \(T_2(x)=2+4(x-3)-3(x-3)^2\), so \(f(3.1)\approx2+0.4-0.03=2.37\).`,
+  watch: [
+    r`Use powers of \((x-a)\), not of \(x\).`,
+    r`More terms do not always help.`,
+    r`A few good or bad degrees do not tell you what happens in the long run.` ] };
+createLab({ id: 'how-far', version: 1, title: 'How far can you trust it?', when: 'Lesson 22, Friday, February 12', steps, sheet, scene });

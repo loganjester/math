@@ -5,10 +5,10 @@ export const ROOT = path.resolve(import.meta.dirname, '..'); const T = { '.html'
 export async function serve() { const s = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(f)] || 'text/plain' }); r.end(e ? '' : d); }); }); await new Promise(k => s.listen(0, k)); return { url: `http://localhost:${s.address().port}/`, close: () => s.close() }; }
 export async function browser() { return chromium.launch(); }
 /** opts: Playwright context options. page.errors collects console errors and exceptions. */
-export async function open(b, url, opts = {}) { const ctx = await b.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce', ...opts }); const K = process.env.KATEX_DIR;
+export async function open(b, url, opts = {}, ready = '.scroll h2') { const ctx = await b.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce', ...opts }); const K = process.env.KATEX_DIR;
   await ctx.route('https://cdn.jsdelivr.net/**', r => { const f = K && path.join(K, new URL(r.request().url()).pathname.split('/dist/')[1]); return f && fs.existsSync(f) ? r.fulfill({ path: f, contentType: T[path.extname(f)] }) : r.abort(); });
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ body: '', contentType: 'text/css' }));
-  const p = await ctx.newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) p.errors.push(m.text()); }); await p.goto(url); await p.waitForSelector('.scroll h2'); return p; }
+  const p = await ctx.newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) p.errors.push(m.text()); }); await p.goto(url); await p.waitForSelector(ready); return p; }
 const vis = p => p.locator('.panel');
 export const pick = async (p, key) => { await vis(p).locator(`label[data-k="${key}"]:visible`).last().click(); };
 export const click = (p, name) => p.getByRole('button', { name, exact: true }).locator('visible=true').last().click();

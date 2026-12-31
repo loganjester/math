@@ -102,6 +102,7 @@ const steps = [
     { html: () => '<p>Your steps from step 3:</p>' + quote('rule', 'You have not written them yet. They are in step 3.') },
     { idea: true, html: '<h3>Improper integral, Type II</h3><p>The function goes up or down without limit at one end. Stop at \\(t\\), then take a one-sided limit. For a wall at \\(a\\):</p>\\[\\int_a^b f(x)\\,dx = \\lim_{t\\to a^+}\\int_t^b f(x)\\,dx\\]<p>For a wall at \\(b\\), integrate from \\(a\\) to \\(t\\) and let \\(t \\to b^-\\). If the limit is a number, the integral <b>converges</b>. If not, it <b>diverges</b>.</p>' },
     { idea: true, html: '<h3>A wall inside the interval</h3><p>Split at the wall \\(c\\):</p>\\[\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx\\]<p>It converges only if <b>both</b> pieces converge.</p>' },
+    { html: () => '<p>Compare that with what you wrote in step 5:</p>' + quote('fix', 'You have not written that yet. It is in step 5.') },
     { idea: true, html: '<h3>Powers of x</h3><p><span class="kind der">Derived:</span> \\(\\displaystyle\\int_0^1 \\frac{1}{x^p}\\,dx\\) converges when \\(p < 1\\), to \\(\\dfrac{1}{1-p}\\). It diverges when \\(p \\ge 1\\). This is the other way around from \\(\\displaystyle\\int_1^{\\infty}\\frac{1}{x^p}\\,dx\\).</p>' },
     { id: 'h1', optional: true, number: '<p>Work these out on paper. Write the limit each time. The first one is optional.</p>\\(\\displaystyle\\int_0^{9}\\frac{1}{\\sqrt{9-x}}\\,dx\\)', answer: 6, fb: [[-6, 'Check the sign that the chain rule gives you. The curve is above the axis.'], [3, 'Differentiate \\(-\\sqrt{9-x}\\). Do you get the whole function, or half of it?'], [1.5, 'The derivative of \\(-2\\sqrt{9-x}\\) is \\(1/\\sqrt{9-x}\\).']], sol: '\\(\\displaystyle\\lim_{t\\to9^-}\\left[-2\\sqrt{9-x}\\right]_0^t = 0 + 2\\sqrt9 = 6\\)', yes: 'The wall is at the top limit, 9, so the limit is \\(t \\to 9^-\\).' },
     { id: 'h2', number: '\\(\\displaystyle\\int_0^{9}\\frac{1}{(x-1)^{2/3}}\\,dx\\)<p>Split it at the wall. Give the area of each piece.</p>', fields: [{ label: 'Left piece', answer: 3 }, { label: 'Right piece', answer: 6 }], fb: [[x => Math.abs(x[0] + 3) < .01, 'An antiderivative is \\(3(x-1)^{1/3}\\). Its value at 0 is −3, and you subtract that.'], [x => Math.abs(x[0] - 1) < .01 || Math.abs(x[1] - 2) < .01, 'An antiderivative is \\(3(x-1)^{1/3}\\). Did you leave out the 3?'], [x => Math.abs(x[0] - 6) < .01 && Math.abs(x[1] - 3) < .01, 'You have the two pieces the wrong way around.']], sol: 'The wall is at 1, and an antiderivative is \\(3(x-1)^{1/3}\\). Left piece: \\(0 - (-3) = 3\\). Right piece: \\(3 \\cdot 2 - 0 = 6\\).', yes: 'Both pieces converge, so the integral converges, to 3 + 6 = 9. Going straight past the wall would give 9 too, but only because both pieces converge. You can’t know that until you check them.' } ],
@@ -119,4 +120,23 @@ const steps = [
       { id: 'p3', choice: '<b>Problem 3.</b> Which two of these converge?<br>A. \\(\\displaystyle\\int_1^{\\infty} x^{-3/2}\\,dx\\) &nbsp; B. \\(\\displaystyle\\int_0^{1} x^{-3/2}\\,dx\\)<br>C. \\(\\displaystyle\\int_0^{1} x^{-2/3}\\,dx\\) &nbsp; D. \\(\\displaystyle\\int_1^{\\infty} x^{-2/3}\\,dx\\)', right: 'ac', opts: [['ab', 'A and B', 'They have the same p, but B has a wall at 0. Is the rule the same there?'], ['ac', 'A and C', 'To the right forever, p must be more than 1. Next to the wall at 0, p must be less than 1.'], ['bd', 'B and D', 'You may have the two rules the wrong way around. Test one of them with a limit.'], ['cd', 'C and D', 'They have the same p, but D never ends. Is the rule the same there?']] } ],
     hints: [['p1', 'Write it as \\(x^{-1/3}\\). Where is the wall?'], ['p1', 'To integrate \\(x^{-1/3}\\), add 1 to the power, then divide by the new power.'], ['p2', 'For which x is the denominator 0?'], ['p3', 'For each one, ask: does it never end, or does it have a wall?']] })
 ];
-createLab({ id: 'hidden-wall', version: 1, title: 'The hidden wall', when: 'Lesson 8, Wednesday, January 6. Part 2', steps, scene });
+const r = String.raw;
+/** The summary sheet on My work. Numbers are checked in docs/verification/i_sheets.py. */
+const sheet = {
+  rules: [
+    r`<b>Type II</b>: the function goes up or down without limit at a point in the interval (a vertical asymptote, or “wall”).`,
+    r`<b>Wall at the left end</b>, \(a\), and \(f\) continuous on the rest of the interval: \(\displaystyle\int_a^b f(x)\,dx=\lim_{t\to a^+}\int_t^b f(x)\,dx\).`,
+    r`<b>Wall at the right end</b>, \(b\): \(\displaystyle\int_a^b f(x)\,dx=\lim_{t\to b^-}\int_a^t f(x)\,dx\).`,
+    r`<b>Wall inside</b>, at \(c\): split at \(c\). Both pieces must converge.`,
+    r`<b>Power test at a wall</b>: \(\displaystyle\int_0^1\frac{1}{x^p}\,dx\) converges to \(\dfrac{1}{1-p}\) when \(p<1\). It diverges when \(p\ge1\).` ],
+  how: 'How to choose', ordered: true, choose: [
+    r`Check the whole interval for walls.`,
+    r`Split at each wall inside. If the interval also never ends, split again, so that each piece has only one problem.`,
+    r`A number times \(1/x^p\)? At the wall at 0, it converges when \(p<1\). Going to \(\infty\), it converges when \(p>1\).`,
+    r`Anything else? Write a limit and find it.` ],
+  example: r`\(\displaystyle\int_0^4\frac{1}{\sqrt x}\,dx=\lim_{t\to0^+}\left[2\sqrt x\right]_t^4=\lim_{t\to0^+}\left(4-2\sqrt t\right)=4\). It converges.`,
+  watch: [
+    r`The Fundamental Theorem can give a false answer across a wall. \(\displaystyle\int_{-1}^1\frac{1}{x^2}\,dx\) is not \(-2\). It diverges.`,
+    r`A point with no value is not always a wall. \(\dfrac{\sin x}{x}\) has only a hole at 0.` ],
+  also: r`Not in this lab: <b>comparison</b>, a test for integrals that you cannot work out. See the end of Section 7.8 in your textbook, or Station 6 of the <a href="../improper-integrals/">longer improper integrals lesson</a>.` };
+createLab({ id: 'hidden-wall', version: 1, title: 'The hidden wall', when: 'Lesson 8, Wednesday, January 6. Part 2', steps, sheet, scene });

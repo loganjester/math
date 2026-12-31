@@ -122,6 +122,7 @@ const steps = [
     { id: 'why', text: 'The top and bottom walkers began only 0.2 apart. Use the slopes to explain how they ended nearly 30 apart.', model: 'The line \\(y = -x - 1\\) divides the plane. Above it the slope is greater than −1, so a walker there climbs away from the line, and the farther away it gets the greater the slope. Below the line it works the other way. The start decides which side you are on.' } ],
     hints: [['second', 'The middle walker stays on your line. Where is that line when x = 5?'], ['second', 'You are not expected to get the other two exactly. Which way does each one go, and does it get steeper?'], ['why', 'As the top walker gets farther above your line, what happens to its slope?']] },
   { id: 'name', role: 'formalize', title: 'Give these things names', scene: 'name', items: [
+    { html: lab => wrote(lab, 'then', 'In step 4, about the three walkers,') + '<p>Here are the usual names for what you used.</p>' },
     { idea: true, html: `<h3>Slope field</h3><p>A picture of \\(y' = f(x, y)\\): at each point \\((x, y)\\), a short segment with slope \\(f(x, y)\\). Your textbook calls it a <b>direction field</b>.</p>` },
     { idea: true, html: `<h3>Solution curve</h3><p>The graph of a function that satisfies the equation. At every point it passes through, it is tangent to the segment there. An <b>initial condition</b> such as \\(y(0) = -0.9\\) picks one curve from the family.</p>` },
     { id: 'sub', number: 'The picture suggests that \\(y = -x - 1\\) is a solution. Prove it. Put \\(-x - 1\\) in for \\(y\\) on each side of \\(y\' = x + y\\), and simplify.', fields: [{ label: 'left side, \\(y\' =\\)', answer: -1, x: true }, { label: 'right side, \\(x + y =\\)', answer: -1, x: true }], yes: 'Both sides are −1 for every x. That is a proof, not just a picture.', sol: 'Left side: the derivative of −x − 1 is −1. Right side: x + (−x − 1) = −1.' },
@@ -158,4 +159,21 @@ const steps = [
       { id: 'p3', choice: '<b>Problem 3.</b> In a slope field, all the marks in the same <b>row</b> are parallel. The slope changes from row to row. Which equation fits?', right: 'y', opts: [['x', '\\(y\' = x - 1\\)', 'Along a row, x changes. So these slopes would change along a row.'], ['y', '\\(y\' = y - 1\\)', 'Along a row, y stays the same, so the slope does too.'], ['xy', '\\(y\' = xy\\)', 'Along the row y = 1, the slope is x, so it changes.']] } ],
     hints: [['p1', 'Put x = 4 and y = 1 into the equation. Then put x = 6 and set the slope equal to 0.'], ['p2', 'Is y a constant?'], ['p3', 'In one row, which letter stays the same?']] })
 ];
-createLab({ id: 'twelve-flags', version: 1, title: 'Twelve flags', when: 'Lesson 11, Wednesday, January 13', steps, scene });
+const r = String.raw;
+/** The summary sheet on My work. Numbers are checked in docs/verification/i_sheets.py. */
+const sheet = {
+  rules: [
+    r`<b>Differential equation</b>: an equation that relates a function to its derivative.`,
+    r`<b>Slope field</b> (direction field) of \(y'=f(x,y)\): at each point, a short mark with slope \(f(x,y)\).`,
+    r`<b>Solution curve</b>: the graph of a solution. It is tangent to the mark at every point it passes through.`,
+    r`<b>Initial condition</b>: a starting point, such as \(y(0)=2\). We use it to pick one curve.` ],
+  how: 'How to read a field', choose: [
+    r`Slopes are equal along each row: \(y'\) depends only on \(y\).`,
+    r`Slopes are equal along each column: \(y'\) depends only on \(x\).`,
+    r`To find the flat marks, solve \(f(x,y)=0\).`,
+    r`To check a formula, put it into both sides of the equation.` ],
+  example: r`Is \(y=3e^{2x}\) a solution of \(y'=2y\)? Left side: \(6e^{2x}\). Right side: \(2\cdot3e^{2x}=6e^{2x}\). Yes.`,
+  watch: [
+    r`Do not integrate \(y\) as if it were a constant.`,
+    r`Solutions that start close together can end far apart.` ] };
+createLab({ id: 'twelve-flags', version: 1, title: 'Twelve flags', when: 'Lesson 11, Wednesday, January 13', steps, sheet, scene });

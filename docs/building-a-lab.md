@@ -27,3 +27,9 @@ Spread `...closing({ scene, about, earlier, ideas, problems, hints })` from `lab
 - Pay for the 12 minutes: remove or make optional some earlier writing.
 
 Removed 2026-12-29: every Look back step, and `habit` (hidden-wall, lost-solution), `words` (fog-walk), `compare` (one-point), `last` (how-far). Made optional: `val`, `h2` (endless-region), `h1` (hidden-wall), `sym`, `feature` (twelve-flags), `whytruth` (fog-walk), `method` (lost-solution), `only` (one-point), `shift` (how-far), `climb` (two-throttles).
+
+## Order and summary sheet
+
+Every lab keeps this order: predict and explore, the student's own written claim, test it, **name it** (quote the student's claim first, then the formal rule, then one problem by hand), use it, then the ending.
+
+Pass `sheet: { rules, how, choose, ordered?, example, watch, also? }` to `createLab`. It appears at the top of My work once the student has compared a summary with the main ideas, and alone at `?sheet=1`. State every condition. Use a new example, check it in `verification/i_sheets.py`, keep it to one printed page, and write `\lt` before a letter in TeX, because `<R` is read as an HTML tag. When the sheet is open, idea boxes from required steps are left out of My work, since the sheet repeats them. `tests/sheet.mjs` checks all of this.

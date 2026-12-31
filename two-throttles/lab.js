@@ -211,4 +211,20 @@ const steps = [
     hints: [['p1', 'Find dx/dt and dy/dt first. Then put in t = 2.'], ['p2', 'Find the slope for each car.'], ['p3', 'Horizontal: which rate must be 0? Vertical: which one?']] })
 ];
 
-createLab({ id: 'two-throttles', version: 1, title: 'Two throttles', when: 'Slope of parametric curves: Lessons 1 and 2, and review', steps, scene: (stage, lab) => scene(stage, theLab = lab) });
+const r = String.raw;
+/** The summary sheet on My work. Numbers are checked in docs/verification/i_sheets.py. */
+const sheet = {
+  rules: [
+    r`<b>Slope</b>: \(\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}\) when \(\dfrac{dx}{dt}\ne0\).`,
+    r`<b>Speed</b>: \(\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}\).`,
+    r`<b>Horizontal tangent</b>: \(\dfrac{dy}{dt}=0\) and \(\dfrac{dx}{dt}\ne0\).`,
+    r`<b>Vertical tangent</b>: \(\dfrac{dx}{dt}=0\) and \(\dfrac{dy}{dt}\ne0\).` ],
+  how: 'What to do when', choose: [
+    r`Both rates are 0: look at the ratio just before and just after.`,
+    r`The curve crosses itself: find each \(t\). Each pass has its own slope.` ],
+  example: r`\(x=t^2\), \(y=t^3+t\), at \(t=1\). The rates are \(dx/dt=2\) and \(dy/dt=4\), so the slope is 2 and the speed is \(\sqrt{20}=2\sqrt5\).`,
+  watch: [
+    r`Slope is not \(y/x\).`,
+    r`Faster does not mean steeper.`,
+    r`\(\frac00\) does not mean slope 0.` ] };
+createLab({ id: 'two-throttles', version: 1, title: 'Two throttles', when: 'Slope of parametric curves: Lessons 1 and 2, and review', steps, sheet, scene: (stage, lab) => scene(stage, theLab = lab) });

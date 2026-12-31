@@ -89,11 +89,11 @@ Eight AI agents played the labs through the screen only, two per kind of student
 
 ## Mathematical checks
 
-`python3 docs/verification/run_all.py`: all eight scripts pass (2026-12-29). Each lab test also checks the numbers its lab uses.
+`python3 docs/verification/run_all.py`: all nine scripts pass (2026-12-30). Each lab test also checks the numbers its lab uses.
 
 ## Browser tests
 
-All twelve pass (2026-12-29): `endless-region`, `hidden-wall`, `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`, `saving`, `guidance`, `canvas`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
+All thirteen pass (2026-12-30): `endless-region`, `hidden-wall`, `twelve-flags`, `fog-walk`, `lost-solution`, `one-point`, `how-far`, `two-throttles`, `teacher`, `saving`, `guidance`, `canvas`, `sheet`. Each lab test plays the lab to the end with common wrong answers, checks My work and console errors, and opens every step at 390 px in light and dark. All but Twelve flags also check resuming after a reload. `teacher` checks that every lab has notes, a README entry and a home page entry, and that no link is broken.
 
 ## Not tested
 

@@ -19,8 +19,8 @@ export function closing(c) {
       { id: 'sum-hard', once: true, when: same, text: 'Which idea was the hardest to see? What helped you see it?' } ],
       hints: [['sum-what', 'What surprised you? What can you do now that you could not do before?'], ['sum-what', 'For “because”: what did you see in the graph, in a table or in your work on paper that shows it?']] },
     { id: 'practice', role: 'transfer', title: 'Try it', scene: c.scene, items: [
-      { html: '<p>Three short problems. They do not all use the same method. Work on paper. Type only your answers.</p>' }, ...c.problems,
-      { html: '<p>You are done. Press <b>See my work</b>. Then press <b>Copy my work</b> and paste it into Canvas.</p>' } ], hints: c.hints } ];
+      { html: '<p>Three short problems. They do not all use the same method. Try each one on paper without looking back, and type only your answers. If you are stuck, use the hint first. Then you may open your summary sheet in <b>My work</b>.</p>' }, ...c.problems,
+      { html: '<p>You are done. Press <b>See my work</b>. Your summary sheet is at the top: print it, or come back to it, for homework and for the test. Then press <b>Copy my work</b> and paste it into Canvas.</p>' } ], hints: c.hints } ];
 }
 /** "Find the mistake": the sample answer opens by itself once the student has saved. */
 export const mistake = (id, claim, model) => ({ id, auto: true, text: `<p><b>Problem 2.</b> A classmate wrote this. It has a mistake.</p><p class="quote">${claim}</p>What is the mistake? Why is it wrong? Write one or two sentences.`, model: `${model}<br><b>Check yours:</b> Did you name the mistake? Did you give a reason?` });
